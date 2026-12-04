@@ -6,7 +6,7 @@ Les demandes explicites de l’utilisateur priment sur ce document.
 
 ## État du projet
 
-Cadrage du 4 décembre 2026 : nom **Fonte**, icône haltère en biais, bleu franc (teinte 250), recherche vérifiée, plan, maquette (`maquette/index.html`). Version 0.1.0 développée localement le 5 décembre 2026 : tous les écrans, 229 exercices, 11 programmes (3 séries par exercice, durées calculées), 21 fiches santé ; Vitest et Playwright au vert (critères d’acceptation du plan § 16 couverts par `tests/e2e/acceptation.spec.ts`). Ajouts du même jour : **Statistiques** (tonnage avec la part du poids du corps, spec 002) et **Programme sur mesure** (générateur, spec 003). **Le dépôt GitHub `gharel/fonte` n’est créé qu’après la validation explicite de l’utilisateur.**
+Cadrage du 4 décembre 2026 : nom **Fonte**, icône haltère en biais, bleu franc (teinte 250), recherche vérifiée, plan, maquette (`maquette/index.html`). Version 0.1.0 développée localement le 5 décembre 2026 : tous les écrans, 229 exercices, 11 programmes (3 séries par exercice, durées calculées), 21 fiches santé ; Vitest et Playwright au vert (critères d’acceptation du plan § 16 couverts par `tests/e2e/acceptation.spec.ts`). Ajouts du même jour : **Statistiques** (tonnage avec la part du poids du corps, spec 002) et **Programme sur mesure** (générateur, spec 003). Dépôt public `gharel/fonte` créé le 5 décembre 2026 après validation de l’utilisateur, publié sur https://gharel.github.io/fonte/.
 
 ## Le produit
 
@@ -75,6 +75,6 @@ docs/                     PLAN.md, RECHERCHE.md, BENCHMARK.md, adr/, specs/
 
 ## Git et publication
 
-- Dépôt `gharel/fonte` créé **après validation**, branche `main`, GitHub Pages par Actions (actions épinglées par SHA ; autoriser `main` dans l’environnement `github-pages`).
+- Dépôt public `gharel/fonte` (licence MIT), branche `main`, GitHub Pages par Actions (`.github/workflows/pages.yml` : `npm run check`, construction, publication ; actions épinglées par SHA ; `main` autorisée dans l’environnement `github-pages`). Chaque push sur `main` publie.
 - Ne pas committer `node_modules/`, `dist/`, `.env`, identifiants ni réglages d’IDE. Fins de ligne LF.
 - Pas de `push --force`, de `reset --hard` ni de réécriture d’historique sans demande explicite.
