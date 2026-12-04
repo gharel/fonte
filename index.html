@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="darkreader-lock" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="Fonte, musculation à la maison : séances guidées, programmes, minuteur de repos, exercices notés et précautions de santé. Vos données restent sur votre appareil."
+    />
+    <title>Fonte</title>
+    <script>
+      // Thème avant le premier affichage, seulement pour un choix explicite (sinon celui du système).
+      (function () {
+        try {
+          var t = JSON.parse(localStorage.getItem('skazy-outils:theme'));
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

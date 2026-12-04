@@ -1,0 +1,153 @@
+import { chargerDonnees, expect, ouvrir, test } from './outils';
+
+test('premier lancement : accueil en quatre étapes puis programme proposé', async ({ page }) => {
+  await ouvrir(page);
+  await page.waitForURL(/#accueil/);
+  await expect(page.locator('main h1')).toHaveText('Votre matériel');
+  await page.getByLabel('Haltères').check();
+  await page.getByLabel('Banc plat').check();
+  await page.getByRole('button', { name: 'Suivant' }).click();
+  await expect(page.locator('main h1')).toHaveText('Votre santé');
+  await page.getByRole('checkbox', { name: 'Mal de dos (lombalgie commune)' }).check();
+  await page.getByRole('button', { name: 'Suivant' }).click();
+  await expect(page.locator('main h1')).toHaveText('Votre objectif');
+  await page.getByRole('button', { name: 'Suivant' }).click();
+  await expect(page.locator('main h1')).toHaveText('Votre programme');
+  await expect(page.getByText('Le plus adapté')).toBeVisible();
+  await page.getByRole('button', { name: 'Choisir ce programme' }).first().click();
+  await page.waitForURL(/#aujourdhui/);
+  await expect(page.getByText('Prochaine séance')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Démarrer' })).toBeVisible();
+  // Le choix est gardé.
+  await page.reload();
+  await expect(page.locator('main h1')).toHaveText('Aujourd’hui');
+});
+
+test('séance complète : série validée, repos, bilan, historique', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#aujourdhui');
+  await page.getByRole('button', { name: 'Démarrer' }).first().click();
+  await page.waitForURL(/#seance/);
+  await page.getByRole('button', { name: 'Passer l’échauffement' }).click();
+  const valider = page.getByRole('button', { name: /série 1 : valider$/ }).first();
+  await valider.click();
+  // Repos lancé seul, réglable.
+  const minuteur = page.getByRole('timer');
+  await expect(minuteur).toBeVisible();
+  const avant = await minuteur.textContent();
+  await page.getByRole('button', { name: '+15 s' }).click();
+  await expect(minuteur).not.toHaveText(avant ?? '');
+  // Reprise après rechargement : la série validée et le repos sont toujours là.
+  await page.reload();
+  await expect(page.getByRole('button', { name: /série 1 : annuler la validation$/ }).first()).toBeVisible();
+  await expect(page.getByRole('timer')).toBeVisible();
+  await page.getByRole('button', { name: 'Passer', exact: true }).click();
+  await expect(page.getByRole('timer')).toHaveCount(0);
+  // Fin de séance.
+  await page.getByRole('button', { name: 'Terminer', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Bilan' })).toBeVisible();
+  await page.getByRole('button', { name: 'Juste' }).click();
+  await page.getByRole('button', { name: 'Enregistrer la séance' }).click();
+  await page.waitForURL(/#progres\/seance\//);
+  await expect(page.getByText(/^1\ssérie$/).first()).toBeVisible();
+  // Plus de séance en cours : pas de mini-lecteur.
+  await ouvrir(page, '#progres');
+  await expect(page.locator('.lecteur')).toHaveCount(0);
+});
+
+test('séance libre : ajouter un exercice et valider une tenue chronométrée', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#aujourdhui');
+  await page.getByRole('button', { name: /Séance libre/ }).click();
+  await page.waitForURL(/#seance/);
+  await page.getByRole('button', { name: 'Ajouter un exercice' }).click();
+  await page.getByRole('searchbox', { name: 'Rechercher' }).fill('planche');
+  await page.getByRole('dialog').getByRole('button').filter({ has: page.locator('.ligne__titre', { hasText: /^Planche sur les avant-bras$/ }) }).click();
+  await expect(page.locator('main h2').filter({ hasText: 'Planche sur les avant-bras' }).first()).toBeVisible();
+  await page.getByRole('button', { name: /série 1 : valider$/ }).first().click();
+  await expect(page.getByRole('button', { name: /série 1 : annuler la validation$/ }).first()).toBeVisible();
+});
+
+test('abandon d’une séance : confirmation puis retour à Aujourd’hui', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#aujourdhui');
+  await page.getByRole('button', { name: /Échauffement seul/ }).click();
+  await page.waitForURL(/#seance/);
+  await expect(page.getByText(/Échauffement\s·\s1\ssur/)).toBeVisible();
+  await page.getByRole('button', { name: 'Abandonner', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Abandonner' }).click();
+  await page.waitForURL(/#aujourdhui/);
+  await expect(page.locator('.lecteur')).toHaveCount(0);
+});
+
+test('santé : un problème déclaré change la fiche et les filtres', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#profil/sante');
+  await page.getByRole('checkbox', { name: 'Épaule douloureuse' }).check();
+  await ouvrir(page, '#exercices/rowing-menton-halteres');
+  await expect(page.getByText('À éviter').first()).toBeVisible();
+  await ouvrir(page, '#exercices');
+  await page.getByRole('button', { name: 'Compatible avec ma santé' }).click();
+  await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('rowing menton');
+  await expect(page.locator('main').getByRole('status')).toHaveText(/Aucun exercice ne correspond/);
+  await ouvrir(page, '#sante/epaule');
+  await expect(page.getByText('Fonte ne remplace pas l’avis d’un professionnel de santé.').first()).toBeVisible();
+  await expect(page.getByText('Consultez sans attendre si')).toBeVisible();
+});
+
+test('exercices : recherche, tier list et note personnelle', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#exercices');
+  await page.getByRole('button', { name: 'Mon matériel' }).click();
+  await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('fente bulgare');
+  await expect(page.getByRole('link', { name: /Fente bulgare aux haltères/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Tier list' }).click();
+  await expect(page.getByLabel('Tier S')).toBeVisible();
+  await page.getByRole('link', { name: 'Fente bulgare aux haltères' }).click();
+  await expect(page.locator('main h1')).toHaveText('Fente bulgare aux haltères');
+  await page.getByText('Ma note', { exact: true }).click();
+  await page.getByLabel('Ma note sur 10').fill('6');
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page.getByText(/votre note \(Fonte\s:\s9,2\)/)).toBeVisible();
+});
+
+test('programme personnel : création, ajout d’un exercice, volume', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#programmes');
+  await page.getByRole('button', { name: 'Programme vide' }).click();
+  await page.waitForURL(/\/modifier$/);
+  await page.getByLabel('Nom', { exact: true }).fill('Mon haut du corps');
+  await page.getByRole('button', { name: 'Ajouter un exercice' }).first().click();
+  await page.getByRole('searchbox', { name: 'Rechercher' }).fill('dips');
+  await page.getByLabel('Seulement avec mon matériel').uncheck();
+  await page.getByRole('dialog').getByRole('button').filter({ has: page.locator('.ligne__titre', { hasText: /^Dips aux barres parallèles$/ }) }).click();
+  await expect(page.getByRole('button', { name: 'Retirer « Dips aux barres parallèles »' })).toBeVisible();
+  await ouvrir(page, '#programmes');
+  await expect(page.getByRole('heading', { name: 'Mes programmes' })).toBeVisible();
+  await expect(page.getByText('Mon haut du corps')).toBeVisible();
+});
+
+test('sauvegarde : un fichier invalide est refusé sans rien changer', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#profil/sauvegarde');
+  await page.locator('#fichier-import').setInputFiles({ name: 'faux.json', mimeType: 'application/json', buffer: Buffer.from('{"application":"autre"}') });
+  await expect(page.getByRole('alert')).toContainText('Ce fichier ne vient pas de Fonte');
+  await ouvrir(page, '#progres');
+  await expect(page.getByRole('link', { name: /Séance [AB]/ }).first()).toBeVisible();
+  // Export JSON.
+  await ouvrir(page, '#profil/sauvegarde');
+  const telechargement = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Tout sauvegarder (JSON)' }).click();
+  const fichier = await telechargement;
+  expect(fichier.suggestedFilename()).toMatch(/^fonte-sauvegarde-\d{4}-\d{2}-\d{2}\.json$/);
+});
+
+test('tout effacer : retour à l’accueil', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#profil/sauvegarde');
+  await page.getByRole('button', { name: 'Tout effacer' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Tout effacer' }).click();
+  await page.waitForURL(/#accueil/);
+  await ouvrir(page, '#progres');
+  await expect(page.getByText('Aucune séance enregistrée pour l’instant.')).toBeVisible();
+});

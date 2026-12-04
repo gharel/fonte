@@ -1,0 +1,80 @@
+# AGENTS.md : Fonte (musculation à la maison)
+
+Consignes pour les agents de code (Claude Code, Codex, Copilot…) et pour les humains qui travaillent sur ce dépôt. Le produit est décrit dans `docs/PLAN.md`, la science qui fonde les réglages dans `docs/RECHERCHE.md`, l’analyse des applis existantes dans `docs/BENCHMARK.md`, les décisions dans `docs/adr/`.
+
+Les demandes explicites de l’utilisateur priment sur ce document.
+
+## État du projet
+
+Cadrage du 4 décembre 2026 : nom **Fonte**, icône haltère en biais, bleu franc (teinte 250), recherche vérifiée, plan, maquette (`maquette/index.html`). Version 0.1.0 développée localement le 5 décembre 2026 : tous les écrans, 229 exercices, 11 programmes (3 séries par exercice, durées calculées), 21 fiches santé ; Vitest et Playwright au vert (critères d’acceptation du plan § 16 couverts par `tests/e2e/acceptation.spec.ts`). Ajouts du même jour : **Statistiques** (tonnage avec la part du poids du corps, spec 002) et **Programme sur mesure** (générateur, spec 003). **Le dépôt GitHub `gharel/fonte` n’est créé qu’après la validation explicite de l’utilisateur.**
+
+## Le produit
+
+Application web installable (PWA), en français, hors ligne, sans compte : séances avec échauffement et étirements, journal des séries (charge, répétitions, RIR), minuteur de repos réglable, programmes fournis et personnels avec progression, bibliothèque de 229 exercices (poids du corps, haltères, banc, élastiques, poulie, barre de traction, anneaux, kettlebell, barre) notée en tier list, précautions par problème de santé, historique et progrès.
+
+## Organisation
+
+```
+index.html                Page unique (thème avant affichage, darkreader-lock)
+src/main.tsx              Démarrage : styles, thème, service worker, application
+src/app/                  Coque, navigation par ancre, état global (signals), composants communs, icônes
+src/ecrans/               Un module par écran (Aujourd’hui, Exercices, Fiche, Programmes, Séance, Progrès, Profil, Santé)
+src/domaine/              Logique pure et testée : notation, santé, progression, volume, tonnage, générateur de programme, échauffement, 1RM, remplacements, minuteur, import
+src/donnees/              Bibliothèque (exercices/), programmes fournis, part du poids du corps par exercice (tonnage.ts), problèmes de santé, carte des muscles, base Dexie
+src/styles/               socle-shadcn.css (copie du maître perso, ne pas modifier ici) puis styles de l’appli
+public/icones/            Icône d’appli et icônes installables
+tests/domaine/, tests/donnees/   Vitest
+tests/e2e/                Playwright et axe-core : parcours, affichage (320 à 1440 px, clair et sombre), acceptation, iPhone ; données de test dans donnees.ts
+outils/carte-musculaire/  Conversion des silhouettes (react-native-body-highlighter, MIT) en JSON
+maquette/index.html       Maquette de référence (données fictives)
+docs/                     PLAN.md, RECHERCHE.md, BENCHMARK.md, adr/, specs/
+```
+
+## Commandes
+
+| Commande | Rôle |
+| --- | --- |
+| `npm ci` | Installer les dépendances |
+| `npm run dev` | Développement |
+| `npm test` | Tests du domaine et des données (Vitest) |
+| `npm run check` | Types, lint, tests |
+| `npm run build` | Construction dans `dist/` |
+| `npm run test:e2e` | Construction puis Playwright (Chromium et iPhone WebKit) |
+| `npm run icones` | Icônes installables depuis `public/favicon.svg` |
+| `CAPTURES=1 LARGEUR=390 npx playwright test captures` | Captures de relecture dans `captures/` (hors Git), après `npm run build` |
+
+## Façon de travailler
+
+1. **Lire avant d’écrire** : `docs/PLAN.md`, la spec concernée et les fichiers touchés.
+2. **Une fonctionnalité nouvelle = une spec courte** (`docs/specs/NNN-nom.md`, modèle dans `docs/specs/README.md`), puis les tests, puis le code.
+3. **Une décision structurante** (dépendance, format de données, API du navigateur) = un ADR dans `docs/adr/`. Pas de nouveau paquet sans besoin concret.
+4. **Logique dans `src/domaine/`** (pure, déterministe, horloge injectée) ; effets de bord aux bords (`app/`, `ecrans/`, `donnees/base.ts`).
+5. **Ce fichier est la mémoire partagée du projet** : le mettre à jour quand une règle ou une commande change. `CLAUDE.md` ne fait que l’importer.
+6. **Rendre compte honnêtement** : ce qui a changé, ce qui a été vérifié, ce qui ne l’a pas été.
+
+## Règles
+
+- **Science** : tout réglage par défaut, conseil ou note renvoie à une entrée de `docs/RECHERCHE.md` (champ `sources` des exercices, texte d’aide). Respecter « Ce que Fonte ne dira jamais ». Une preuve faible est dite faible.
+- **Santé** : outil de bien-être, pas un dispositif médical (ADR 0004). Précautions générales, « à privilégier / à adapter / à éviter », jamais « interdit » ni « soigne ». Chaque fiche santé porte les signes qui imposent de consulter et la mention « Fonte ne remplace pas l’avis d’un professionnel de santé. »
+- **Notation** (ADR 0003) : cinq critères de 0 à 5 (étirement sous charge 30 %, stabilité 20 %, progression 20 %, amplitude 10 %, bénéfice/risque 20 %) ; tiers S ≥ 8,5, A ≥ 7,5, B ≥ 6, C ≥ 4,5, D en dessous ; calcul dans `src/domaine/notation.ts`, jamais un tier écrit à la main.
+- **Programmes** : 3 séries par exercice de force, 6 à 12 répétitions (lourdes) ou 12 à 20 (légères) [15] [18a] ; environ 10 séries par muscle et par semaine [15] [16] ; la durée annoncée d’un programme fourni reste à 10 minutes près de `dureeSeance` (test de cohérence). Le générateur (`src/domaine/generateur.ts`) ouvre les types selon l’expérience [50] (PPL dès l’intermédiaire, split pour les avancés) et conseille le type qui place le plus de séries visées (à 3 points près), puis le plus court par semaine (à 10 % près), puis la préférence de l’expérience (le plus simple, ou le plus spécialisé pour un avancé). Supersets : deux groupes différents, sinon aucun muscle commun [23] [51].
+- **Tonnage** : (charges + part du poids du corps) × répétitions, deux côtés comptés pour l’unilatéral et deux haltères ; parts sourcées dans `src/donnees/tonnage.ts` ([48a] mesurée, [48c] segments, [48d] estimation dite comme telle). Élastiques, exercices en durée et gainage ne comptent qu’en séries.
+- **Exercices** : textes écrits pour Fonte, en français, au vouvoiement ; jamais copiés d’une autre base ou d’une autre appli. Pas de photo ni de vidéo d’une autre source ; jamais le nom d’une appli de référence dans le code, les commits ou les journaux.
+- **Données** : IndexedDB (Dexie), base `fonte` ; export et import JSON versionnés (`format: 1`) ; un import invalide est refusé sans rien écraser ; sauvegarde à chaque série. Aucune télémétrie, aucune requête réseau hors chargement de l’application.
+- **Socle commun des applis perso** (`perso/design.md`) : `src/styles/socle-shadcn.css` est une copie du maître `perso/socle/socle-shadcn.css`, à ne pas modifier ici. Inter, contrôles 36 px (44 px au doigt), rayons 8 / 14 / 12 px, onglets en bas sur téléphone et barre latérale dès 900 px, bouton de thème à trois états (`skazy-outils:theme`), `darkreader-lock`. Fonte ne pose que `--marque: oklch(0.5 0.14 250)` et `--marque-sombre: oklch(0.8 0.104 250)` et ses couleurs de données (tiers, carte des muscles), en jetons définis en clair et en sombre.
+- **Pilules** : rayon égal à la moitié de la hauteur (22 px pour 44 px, 12 px pour une pastille), **jamais 999px**.
+- **Pas d’emoji** : icônes SVG au trait (Lucide, ISC) et icônes de matériel dessinées pour Fonte, d’une seule couleur, décoratives (`aria-hidden`).
+- **Français partout** : identifiants, commentaires, textes affichés, commits (Conventional Commits : `feat(seance): …`). Typographie : ’, « », espaces insécables avant `: ; ! ? » %` et entre un nombre et son unité ; pas de tiret cadratin.
+- **Accessibilité** : WCAG 2.2 AA, une seule `h1` par écran, aucune information par la seule couleur (tier écrit en lettre, chiffre à côté de la couleur), cibles de 44 px, `prefers-reduced-motion`.
+
+## Vérification
+
+- Domaine : résultats observables et cas limites, tests déterministes.
+- Données : identifiants uniques, renvois existants (variantes, sources, muscles, matériel), chaque exercice de force ou de gainage noté sur ses cinq critères.
+- Interface : clair et sombre, 320, 390, 820 et 1440 px avec des données réelles, axe-core sans violation, aucune erreur console, aucun défilement horizontal ; iPhone WebKit.
+
+## Git et publication
+
+- Dépôt `gharel/fonte` créé **après validation**, branche `main`, GitHub Pages par Actions (actions épinglées par SHA ; autoriser `main` dans l’environnement `github-pages`).
+- Ne pas committer `node_modules/`, `dist/`, `.env`, identifiants ni réglages d’IDE. Fins de ligne LF.
+- Pas de `push --force`, de `reset --hard` ni de réécriture d’historique sans demande explicite.
