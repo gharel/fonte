@@ -38,7 +38,7 @@ Cinq onglets en bas sur téléphone, barre latérale dès 900 px (`perso/design.
 
 | Onglet | Rôle |
 |---|---|
-| **Aujourd’hui** | Prochaine séance du programme, démarrer, semaine en cours, raccourcis (échauffement seul, mobilité 10 min, étirements, séance libre) |
+| **Aujourd’hui** | Prochaine séance du programme et sa durée, séance courte du jour, démarrer, semaine en cours, raccourcis (échauffement seul, mobilité 10 min, étirements, séance libre) |
 | **Exercices** | Bibliothèque : recherche, filtres, liste ou tier list ; fiche d’exercice |
 | **Programmes** | Programmes fournis et personnels, programme sur mesure, éditeur, volume hebdomadaire par muscle |
 | **Progrès** | Historique, records, courbes, statistiques (tonnage, volume par muscle), régularité |
@@ -189,6 +189,10 @@ Spec `docs/specs/003-programme-sur-mesure.md`. Quatre réponses : expérience, s
 3. **Retour au calme** (facultatif) : étirements des muscles travaillés, 2 × 20 à 30 s, présentés pour la souplesse et le confort, sans promesse sur les courbatures ni les blessures [30] [31] [A12].
 4. **Bilan** : durée, séries, volume par muscle (carte du corps), records battus, ressenti (facile, juste, dur) et douleur éventuelle (0 à 10, avec lieu) ; une douleur notée 5 ou plus sur un problème déclaré propose de relire sa fiche santé.
 
+### 9.1 bis Séance courte du jour
+
+Spec `docs/specs/004-seance-courte.md`. Sur « Aujourd’hui », la prochaine séance affiche sa propre durée estimée et, si elle dépasse 20 min, « Temps disponible aujourd’hui » propose Complète, 45, 30 ou 20 min (seulement les temps plus courts que la séance). Fonte raccourcit dans cet ordre : retour au calme retiré, exercices enchaînés par paires (supersets : deux groupes différents, sinon aucun muscle commun) [23] [51], puis retrait des exercices les moins prioritaires (étirements et mobilité, gainage, isolation, en dernier les poly-articulaires ; le plus tard dans la séance d’abord). Les 3 séries par exercice et l’échauffement restent ; les exercices retirés sont nommés ; le programme ne change pas.
+
 ### 9.2 Saisie
 
 - Valider une série = un toucher ; un second toucher l’annule ; ajouter ou retirer une série ; séries d’approche (50, 70 et 85 % de la charge) proposées sur le premier exercice d’un muscle, puis séries de travail.
@@ -212,6 +216,7 @@ Spec `docs/specs/003-programme-sur-mesure.md`. Quatre réponses : expérience, s
 - **Historique** : calendrier du mois (jours d’entraînement marqués), liste des séances, détail d’une séance, modification et suppression.
 - **Par exercice** : meilleure série, **1RM estimé** (formule d’Epley, seulement pour 12 répétitions ou moins, avec la mention « estimation »), courbe dans le temps, répétitions maximales au poids du corps, durée maximale en tenue ; records (charge, répétitions, 1RM estimé, volume de séance).
 - **Statistiques** (spec `docs/specs/002-statistiques.md`) : tonnage des 4 dernières semaines et par semaine, par style de mouvement, plus gros tonnages par exercice. Le tonnage d’un exercice au poids du corps compte la part du poids du corps soulevée (pompe 64 % [48a], tractions et dips 95 %, squats et fentes 88 % [48c], estimations de Fonte dites comme telles [48d]) ; il faut un poids du corps, facultatif, dans le profil.
+- **Séries par muscle** (spec `docs/specs/005-series-par-muscle.md`) : séries de travail validées par semaine, en moyenne sur 4 semaines (indirectes comptées 0,5), face à la cible du programme sur mesure (10 séries, 6 pour les mollets et l’arrière des épaules, 4 pour les abdominaux) [15] [16] [51] et à ce que prévoit le programme actif. Constat sans reproche : séances manquées ou écourtées, ou programme qui en prévoit moins, avec un lien vers l’éditeur.
 - **Volume par muscle** : séries par muscle sur 7 jours glissants, en barres et sur la carte du corps (intensité de la couleur de marque, chiffre toujours écrit à côté).
 - **Régularité** : séances par semaine contre l’objectif (défaut 2, repère OMS [26a]), série de semaines tenues. Jamais de reproche ni de note.
 

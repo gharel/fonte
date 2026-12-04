@@ -3,7 +3,7 @@ import { annoncer } from '../app/annonces';
 import { CarteVolume } from '../app/CarteCorps';
 import { BarreDonnee, LigneExercice, PastilleTier, Retour } from '../app/composants';
 import { Confirmation, Dialogue } from '../app/Dialogue';
-import { contexte, datesEntrainement, enregistrerSeance, enregistrerSerie, PAR_ID, profil, seancesFinies, series, supprimerSeance, supprimerSerie } from '../app/etat';
+import { contexte, datesEntrainement, enregistrerSeance, enregistrerSerie, PAR_ID, profil, programmeActif, seancesFinies, series, supprimerSeance, supprimerSerie } from '../app/etat';
 import { Icone } from '../app/icones';
 import { aller, ancre, type Route } from '../app/routage';
 import {
@@ -24,6 +24,7 @@ import { LIBELLES_MOUVEMENT, LIBELLES_MUSCLE } from '../domaine/libelles';
 import type { Seance, Serie } from '../domaine/modele';
 import { notation } from '../domaine/notation';
 import { duree, dureeLongue, nombre, pluriel } from '../domaine/texte';
+import { bilanSeriesMuscles } from '../domaine/series-muscle';
 import { bilanTonnage, tonnageParSemaine } from '../domaine/tonnage';
 import type { Exercice } from '../domaine/types';
 import { classer, lireVolume, REPERES_VOLUME, TEXTES_VOLUME, volumeRealise } from '../domaine/volume';
@@ -672,6 +673,7 @@ function VueStatistiques() {
           )}
         </div>
       </div>
+      <SeriesParMuscle />
       <VueMuscles />
       <section class="carte" aria-labelledby="titre-calcul-tonnage">
         <h2 id="titre-calcul-tonnage">Comment Fonte compte</h2>
@@ -688,6 +690,61 @@ function VueStatistiques() {
 }
 
 /* ---------- Muscles ---------- */
+/** Séries par muscle et par semaine, en moyenne sur 4 semaines, face à la cible et au programme (spec 005). */
+function SeriesParMuscle() {
+  const prog = programmeActif.value;
+  const b = bilanSeriesMuscles(series.value, PAR_ID, prog, Date.now());
+  const max = Math.max(REPERES_VOLUME.decroissant + 4, ...b.lignes.map((l) => l.fait));
+  const nomMuscles = (diag: string) =>
+    b.lignes
+      .filter((l) => l.diagnostic === diag)
+      .map((l) => LIBELLES_MUSCLE[l.muscle].toLowerCase())
+      .join(', ');
+  const seances = nomMuscles('seances');
+  const programme = b.lignes.filter((l) => l.diagnostic === 'programme');
+  const periode = b.semaines === 4 ? '4 semaines' : `${nombre(b.semaines)} semaine${b.semaines >= 2 ? 's' : ''}`;
+  return (
+    <section class="carte" aria-labelledby="titre-series-muscle">
+      <h2 id="titre-series-muscle">Séries par semaine, moyenne sur {periode}</h2>
+      {b.vide ? (
+        <p class="ui-note">Aucune série de musculation depuis le {dateCourte(b.depuis)}.</p>
+      ) : (
+        <>
+          <p>
+            <strong class="chiffres">
+              {b.aLaCible} sur {b.lignes.length}
+            </strong>{' '}
+            muscles à leur cible, à une série près.
+          </p>
+          <ul class="barres">
+            {b.lignes.map((l) => (
+              <BarreDonnee
+                key={l.muscle}
+                libelle={LIBELLES_MUSCLE[l.muscle]}
+                valeur={l.fait}
+                max={max}
+                texte={`${nombre(l.fait)} sur ${l.cible}${l.atteint ? ' · au repère' : l.prevu !== null ? ` · prévu ${nombre(l.prevu)}` : ''}`}
+                reperes={[REPERES_VOLUME.minimum, REPERES_VOLUME.croissance, REPERES_VOLUME.decroissant]}
+              />
+            ))}
+          </ul>
+          {seances && <p class="ui-note">Prévu par le programme mais pas fait : {seances}. Ce sont des séances manquées ou écourtées.</p>}
+          {prog && programme.length > 0 && (
+            <p class="ui-note">
+              « {prog.nom} » en prévoit moins : {programme.map((l) => `${LIBELLES_MUSCLE[l.muscle].toLowerCase()} (${nombre(l.prevu ?? 0)})`).join(', ')}. Ajoutez un exercice ou une série{' '}
+              {prog.origine === 'perso' ? <a href={ancre.modifierProgramme(prog.id)}>dans l’éditeur</a> : <a href={ancre.programme(prog.id)}>en copiant le programme</a>}.
+            </p>
+          )}
+          {!prog && <p class="ui-note">Sans programme actif, Fonte ne peut pas comparer à ce qui est prévu.</p>}
+        </>
+      )}
+      <p class="ui-note">
+        Séries de travail validées des 28 derniers jours, par semaine : directes comptées 1, indirectes 0,5. Cibles du programme sur mesure : 10 séries, 6 pour les mollets et l’arrière des épaules, 4 pour les abdominaux [15] [16] [51].
+      </p>
+    </section>
+  );
+}
+
 function VueMuscles() {
   const depuis = debutJour(ajouterJours(Date.now(), -6));
   const volume = volumeRealise(series.value, PAR_ID, depuis);
