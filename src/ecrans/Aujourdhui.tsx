@@ -5,6 +5,8 @@ import { Icone } from '../app/icones';
 import { aller, ancre } from '../app/routage';
 import { demarrerDuProgramme, demarrerGuidee, lignesDuModele } from '../app/seance-etat';
 import { dateLongue, debutSemaine, joursSemaine, memeJour, NOMS_JOURS_COURTS, semainesTenues } from '../domaine/calendrier';
+import { dureeSeance } from '../domaine/generateur';
+import { minutesProposees, raccourcirSeance } from '../domaine/seance-courte';
 import { pluriel } from '../domaine/texte';
 
 const JOUR = 86_400_000;
@@ -12,6 +14,7 @@ const JOUR = 86_400_000;
 function ProchaineSeance() {
   const prog = programmeActif.value;
   const [occupe, setOccupe] = useState(false);
+  const [temps, setTemps] = useState<number | null>(null);
   if (!prog)
     return (
       <section class="carte carte--accent" aria-labelledby="titre-prochaine">
@@ -30,11 +33,19 @@ function ProchaineSeance() {
       </section>
     );
   const i = Math.min(profil.value.prochaineSeance ?? 0, prog.seances.length - 1);
-  const modele = prog.seances[i];
-  if (!modele) return null;
+  const prevu = prog.seances[i];
+  if (!prevu) return null;
+  // Échauffement et retour au calme comptés seulement s’ils sont prévus dans les réglages.
+  const r = profil.value.reglages;
+  const effectif = { ...prevu, echauffement: r.echauffementAuto ? prevu.echauffement : 'aucun', etirements: r.etirementsAuto ? prevu.etirements : 'aucun' } as const;
+  const complete = dureeSeance(effectif, PAR_ID, r);
+  const proposes = minutesProposees(complete);
+  const courte = temps !== null && proposes.includes(temps) ? raccourcirSeance(effectif, temps, PAR_ID, r) : null;
+  const modele = courte ? courte.modele : prevu;
   const lignes = lignesDuModele(modele);
   const remplaces = lignes.filter((l) => l.remplaceDe).length;
   const noms = lignes.map((l) => PAR_ID.get(l.exerciceId)?.nom ?? l.exerciceId);
+  const retires = courte ? courte.retires.map((cle) => PAR_ID.get(prevu.exercices.find((l) => l.cle === cle)?.exerciceId ?? '')?.nom ?? cle) : [];
   return (
     <section class="carte carte--accent" aria-labelledby="titre-prochaine">
       <div class="carte__entete">
@@ -42,16 +53,39 @@ function ProchaineSeance() {
           <p class="surtitre">Prochaine séance · {prog.nom}</p>
           <h2 id="titre-prochaine">{modele.nom}</h2>
           <p class="ui-note">
-            {pluriel(lignes.length, 'exercice')} · environ {prog.duree} min
+            {pluriel(lignes.length, 'exercice')} · environ {courte ? courte.minutes : complete} min
           </p>
         </div>
       </div>
+      {proposes.length > 0 && (
+        <fieldset class="champ-groupe">
+          <legend class="ui-label">Temps disponible aujourd’hui</legend>
+          <div class="ui-tabs ui-tabs--block ui-tabs--serre">
+            <button type="button" class="ui-tabs__trigger" aria-pressed={!courte} onClick={() => setTemps(null)}>
+              Complète
+            </button>
+            {proposes.map((m) => (
+              <button key={m} type="button" class="ui-tabs__trigger chiffres" aria-pressed={courte !== null && temps === m} aria-label={`${m} minutes`} onClick={() => setTemps(m)}>
+                {m} min
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <ul class="consignes" style={{ listStyle: 'disc' }}>
         {noms.slice(0, 5).map((n, k) => (
           <li key={k}>{n}</li>
         ))}
         {noms.length > 5 && <li>et {pluriel(noms.length - 5, 'autre')}</li>}
       </ul>
+      {courte && (
+        <p class="ui-note">
+          {retires.length > 0 ? `Retirés aujourd’hui : ${retires.join(', ')}. ` : ''}
+          {courte.modele.exercices.some((l) => l.superset) && 'Exercices enchaînés par paires, repos après la paire. '}
+          {courte.depasse ? `Même ainsi, environ ${courte.minutes} min : au-delà des ${temps} min. ` : ''}
+          Le programme ne change pas [23] [51].
+        </p>
+      )}
       {remplaces > 0 && (
         <p class="encart encart--info">
           <Icone nom="echanger" />

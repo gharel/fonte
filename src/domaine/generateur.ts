@@ -9,6 +9,7 @@ import { regleParDefaut } from './progression';
 import type { Contexte } from './recherche';
 import { reposConseille } from './repos';
 import { aRemplacer } from './sante';
+import { apparier, GROUPE_DU_MUSCLE, groupeMusculaire } from './supersets';
 import { dureeLongue, pluriel } from './texte';
 import type { Exercice, Materiel, Mouvement, Muscle } from './types';
 import { volumeHebdo } from './volume';
@@ -248,32 +249,6 @@ interface SeanceTravail {
   supersets: boolean;
 }
 
-type Groupe = 'pousser' | 'tirer' | 'bas' | 'tronc';
-const GROUPES: Record<Muscle, Groupe> = {
-  pectoraux: 'pousser',
-  'deltoide-anterieur': 'pousser',
-  'deltoide-lateral': 'pousser',
-  triceps: 'pousser',
-  'deltoide-posterieur': 'tirer',
-  coiffe: 'tirer',
-  biceps: 'tirer',
-  'avant-bras': 'tirer',
-  trapezes: 'tirer',
-  'grand-dorsal': 'tirer',
-  'haut-du-dos': 'tirer',
-  lombaires: 'tronc',
-  abdominaux: 'tronc',
-  obliques: 'tronc',
-  cou: 'tronc',
-  fessiers: 'bas',
-  'moyen-fessier': 'bas',
-  quadriceps: 'bas',
-  'ischio-jambiers': 'bas',
-  adducteurs: 'bas',
-  mollets: 'bas',
-  tibial: 'bas',
-};
-const groupe = (ex: Exercice): Groupe => GROUPES[ex.muscles.principaux[0] ?? 'abdominaux'];
 
 /** Fourchette d’une ligne : celle demandée ; élastiques en 12-20 [18a] ; abdominaux 10-20 ; gainage 20-45 s. */
 function fourchette(ex: Exercice, charges: StyleCharges): [number, number] {
@@ -283,32 +258,13 @@ function fourchette(ex: Exercice, charges: StyleCharges): [number, number] {
   return FOURCHETTES[charges];
 }
 
-const musclesTouches = (ex: Exercice) => new Set([...ex.muscles.principaux, ...ex.muscles.secondaires]);
-/** Aucun muscle commun, principal ou secondaire : les deux exercices ne se gênent pas [51]. */
-const sansMuscleCommun = (a: Exercice, b: Exercice) => {
-  const ma = musclesTouches(a);
-  return ![...musclesTouches(b)].some((m) => ma.has(m));
-};
-
 /**
  * Lignes ordonnées, avec les lettres de superset : chaque exercice est apparié au suivant d’un autre groupe
  * (agoniste et antagoniste, haut et bas [23]), sinon au suivant sans muscle commun [51].
  */
 function lignesModele(s: SeanceTravail, id: string, charges: StyleCharges): ExerciceModele[] {
   const tri = [...s.lignes].sort((a, b) => a.ordre - b.ordre);
-  const paires: [Ligne, Ligne | null][] = [];
-  if (s.supersets) {
-    const pris = new Set<Ligne>();
-    for (let i = 0; i < tri.length; i++) {
-      const a = tri[i];
-      if (!a || pris.has(a)) continue;
-      pris.add(a);
-      const reste = tri.slice(i + 1).filter((l) => !pris.has(l));
-      const b = reste.find((l) => groupe(l.ex) !== groupe(a.ex)) ?? reste.find((l) => sansMuscleCommun(l.ex, a.ex)) ?? null;
-      if (b) pris.add(b);
-      paires.push([a, b]);
-    }
-  } else for (const l of tri) paires.push([l, null]);
+  const paires: [Ligne, Ligne | null][] = s.supersets ? apparier(tri, (l) => l.ex) : tri.map((l) => [l, null]);
   const lettres = 'ABCDEFGHIJ';
   let n = 0;
   const lignes: ExerciceModele[] = [];
@@ -485,9 +441,9 @@ export function genererProgramme(
       .sort((a, b) => b[1] - (v.get(b[0]) ?? 0) - (a[1] - (v.get(a[0]) ?? 0)))[0];
     if (!manque) break;
     const [m] = manque;
-    const g = GROUPES[m];
+    const g = GROUPE_DU_MUSCLE[m];
     const hote = (s: SeanceTravail) =>
-      s.lignes.some((l) => l.ex.muscles.principaux.includes(m)) ? 0 : s.lignes.some((l) => groupe(l.ex) === g) || g === 'tronc' ? 1 : 2;
+      s.lignes.some((l) => l.ex.muscles.principaux.includes(m)) ? 0 : s.lignes.some((l) => groupeMusculaire(l.ex) === g) || g === 'tronc' ? 1 : 2;
     const ordreSeances = seances
       .map((s) => ({ s, rang: hote(s), d: duree(s) }))
       .filter((x) => x.rang < 2 || demande.type === 'full')
