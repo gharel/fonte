@@ -2112,3 +2112,18 @@ body {
   margin: 0;
   font: 600 var(--text-sm) / 1.4 var(--font-sans);
 }
+
+.proposer-correction {
+  margin: 0;
+}
+.proposer-correction a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+}
+.proposer-correction a:hover {
+  color: var(--primary);
+}

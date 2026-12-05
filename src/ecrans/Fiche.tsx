@@ -298,6 +298,26 @@ export function FicheExercice({ ex }: { ex: Exercice }) {
               <ListeSources cles={ex.sources} />
             </section>
           )}
+          <p class="proposer-correction">
+            <a
+              href={`https://github.com/gharel/fonte/issues/new?${new URLSearchParams({
+                title: `Correction : ${ex.nom}`,
+                body: `Exercice : ${ex.nom} (${ex.id})
+
+Ce qui est à corriger :
+
+Correction proposée :
+
+Source (si possible) :
+`,
+              })}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icone nom="crayon" classe="petite" />
+              Proposer une correction sur GitHub
+            </a>
+          </p>
         </div>
       </div>
     </article>

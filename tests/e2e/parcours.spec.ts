@@ -181,3 +181,11 @@ test('tout effacer : retour à l’accueil', async ({ page }) => {
   await ouvrir(page, '#progres');
   await expect(page.getByText('Aucune séance enregistrée pour l’instant.')).toBeVisible();
 });
+
+test('fiche exercice : lien pour proposer une correction sur GitHub', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#exercices/goblet-squat');
+  const lien = page.getByRole('link', { name: 'Proposer une correction sur GitHub' });
+  await expect(lien).toHaveAttribute('href', /^https:\/\/github\.com\/gharel\/fonte\/issues\/new\?title=Correction/);
+  await expect(lien).toHaveAttribute('href', /goblet-squat/);
+});
