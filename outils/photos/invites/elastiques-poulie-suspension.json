@@ -9,7 +9,7 @@
     "mannequin": true
   },
   "ecarte-elastique-debout": {
-    "pose": "performing a standing band chest fly at the closed position: a long light blue resistance band anchored at shoulder height in a closed door behind him, split stance with one foot forward, arms extended in front of the chest at shoulder height with hands together, elbows slightly bent, band visibly stretched back to the door on both sides",
+    "pose": "performing a standing band chest fly at the closed position: a long light blue resistance band anchored at shoulder height in a closed door behind him, split stance with one foot forward, arms extended in front of the chest at shoulder height with hands together, elbows slightly bent, band visibly stretched back to the door on both sides. The resistance band is one single continuous elastic strip from the anchor to his hands.",
     "vue": "trois-quarts"
   },
   "rowing-elastique-assis": {
@@ -17,15 +17,15 @@
     "vue": "profil"
   },
   "tirage-vertical-elastique": {
-    "pose": "performing a kneeling band lat pulldown at the bottom of the pull: kneeling on a black exercise mat facing a closed door, a long light blue resistance band anchored at the top of the door and visibly stretched up to his hands, hands slightly wider than the shoulders at upper chest height, elbows pulled down to the sides, torso upright",
+    "pose": "performing a kneeling band lat pulldown at the bottom of the pull: kneeling on a black exercise mat facing a closed door, a long light blue resistance band anchored at the top of the door and visibly stretched up to his hands, hands slightly wider than the shoulders at upper chest height, elbows pulled down to the sides, torso upright. The resistance band is one single continuous elastic strip from the anchor to his hands.",
     "vue": "profil"
   },
   "tirage-bras-tendus-elastique": {
-    "pose": "performing a straight-arm band pulldown at the bottom position: standing facing a closed door with torso leaning slightly forward, a long light blue resistance band anchored at the top of the door and stretched down to his hands, both arms straight and pressed down beside the thighs, elbows nearly locked, palms facing the thighs",
+    "pose": "performing a straight-arm band pulldown at the bottom position: standing facing a closed door with torso leaning slightly forward, a long light blue resistance band anchored at the top of the door and stretched down to his hands, both arms straight and pressed down beside the thighs, elbows nearly locked, palms facing the thighs. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
     "vue": "profil"
   },
   "face-pull-elastique": {
-    "pose": "performing a band face pull at the end of the pull: standing, a long light blue resistance band anchored at face height in a closed door in front of him and visibly stretched, hands pulled apart to either side of the face near the ears, elbows high at shoulder height, forearms rotated upward, shoulders low, torso upright",
+    "pose": "performing a band face pull at the finish: facing a closed door with a light blue resistance band anchored at head height, both hands pulling the band ends to each side of the face, elbows high and wide at shoulder height, hands beside the ears, the band one continuous strip from the door to the hands. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
     "vue": "trois-quarts"
   },
   "pull-apart-elastique": {
@@ -47,32 +47,32 @@
     "mannequin": true
   },
   "elevation-laterale-elastique": {
-    "pose": "performing a standing band lateral raise at the top position: the middle of a long light blue resistance band under both feet, hands gripping the band ends, both arms raised out to the sides to shoulder height with elbows slightly bent, shoulders low, torso upright, band visibly stretched",
+    "pose": "performing a standing band lateral raise at the top position: the middle of a long light blue resistance band under both feet, hands gripping the band ends, both arms raised out to the sides to shoulder height with elbows slightly bent, shoulders low, torso upright, band visibly stretched. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
     "vue": "face"
   },
   "curl-elastique": {
-    "pose": "performing a standing band biceps curl at the top position: the middle of a long light blue resistance band under both feet, hands gripping the band ends with palms facing up, elbows bent and pinned against the sides of the torso, hands at shoulder height, torso upright, band visibly stretched",
+    "pose": "performing a standing band biceps curl at the top position: the middle of a long light blue resistance band under both feet, hands gripping the band ends with palms facing up, elbows bent and pinned against the sides of the torso, hands at shoulder height, torso upright, band visibly stretched. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
     "vue": "profil"
   },
   "extension-triceps-nuque-elastique": {
-    "pose": "performing a standing band overhead triceps extension at the top position: a long light blue resistance band under the front foot of a split stance, running up behind the back to both hands, arms fully straight overhead toward the ceiling, upper arms beside the ears, back straight, band visibly stretched",
+    "pose": "performing an overhead band triceps extension at the bottom stretched position: standing with one foot on the end of a long light blue resistance band behind him, both hands holding the other end behind his head, elbows pointing straight up to the ceiling close to the head, forearms folded down behind the head, torso upright, the band one continuous strip from the foot to the hands.",
     "vue": "profil"
   },
   "pushdown-elastique": {
-    "pose": "performing a standing band triceps pushdown at the bottom position: facing a closed door, a long light blue resistance band anchored at the top of the door and stretched down to both hands, elbows pinned against the ribs, arms fully straight pressed down beside the thighs, torso slightly forward",
+    "pose": "performing a standing band triceps pushdown at the bottom position: facing a closed door, a long light blue resistance band anchored at the top of the door and stretched down to both hands, elbows pinned against the ribs, arms fully straight pressed down beside the thighs, torso slightly forward. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
     "vue": "profil"
   },
   "kickback-elastique": {
-    "pose": "performing a right-arm band triceps kickback at the end position: torso bent forward with a flat back, left foot forward on top of one end of a long light blue resistance band, right hand holding the other end, right upper arm tight against the flank, right arm straight back in line with the back, left hand on the left thigh",
+    "pose": "performing a right-arm band triceps kickback at the end position: torso bent forward with a flat back, left foot forward on top of one end of a long light blue resistance band, right hand holding the other end, right upper arm tight against the flank, right arm straight back in line with the back, left hand on the left thigh. The resistance band is one single continuous elastic strip from the anchor to his hands.",
     "vue": "profil",
     "mannequin": true
   },
   "squat-elastique": {
-    "pose": "performing a band squat at the bottom position: the middle of a long light blue resistance band under both feet, feet shoulder-width apart, band ends held at the shoulders with both hands in front of the chest, thighs parallel to the floor, knees over the feet, heels flat, torso leaning slightly forward, back straight",
+    "pose": "performing a band squat at the bottom position: the middle of a long light blue resistance band under both feet, feet shoulder-width apart, band ends held at the shoulders with both hands in front of the chest, thighs parallel to the floor, knees over the feet, heels flat, torso leaning slightly forward, back straight. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
     "vue": "profil"
   },
   "souleve-terre-roumain-elastique": {
-    "pose": "performing a band Romanian deadlift at the bottom position: the middle of a long light blue resistance band under both feet at hip width, hands gripping the band ends and sliding down the thighs to knee level, hips pushed back, knees slightly bent, flat back, torso leaning forward about 45 degrees, band visibly stretched",
+    "pose": "performing a band Romanian deadlift at the bottom position: the middle of a long light blue resistance band under both feet at hip width, hands gripping the band ends and sliding down the thighs to knee level, hips pushed back, knees slightly bent, flat back, torso leaning forward about 45 degrees, band visibly stretched. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
     "vue": "profil"
   },
   "pont-fessier-mini-bande": {
@@ -84,11 +84,11 @@
     "vue": "face"
   },
   "clamshell-mini-bande": {
-    "pose": "performing a clamshell with a mini band at the open position: lying on his left side on a black exercise mat, head on the left arm, hips and knees bent about 45 degrees, feet together, a small light blue fabric mini band around the thighs just above the knees, right knee lifted toward the ceiling, hips stacked vertically",
-    "vue": "trois-quarts"
+    "pose": "doing a clamshell with a light blue mini band above both knees: lying on his left side on a black mat, head on the left arm, hips and knees bent at 45 degrees, both feet together touching, the right knee opened upward like a clamshell while the feet stay together. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
+    "vue": "face"
   },
   "pallof-press-elastique": {
-    "pose": "performing a Pallof press at the extended position: standing sideways to a closed door, a long light blue resistance band anchored at chest height at his left side and visibly stretched, both hands clasped together with arms fully extended straight in front of the chest, hips and shoulders square to the front, knees slightly bent",
+    "pose": "performing a Pallof press at the extended position: standing sideways to a closed door, a long light blue resistance band anchored at chest height at his left side and visibly stretched, both hands clasped together with arms fully extended straight in front of the chest, hips and shoulders square to the front, knees slightly bent. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
     "vue": "face"
   },
   "bucheron-elastique": {
@@ -96,7 +96,7 @@
     "vue": "trois-quarts"
   },
   "leg-curl-elastique": {
-    "pose": "performing a seated band leg curl: sitting upright on a black mat facing a white wall, hands on the mat beside the hips, a light blue resistance band anchored low on the wall and looped around the right ankle, the right knee sharply bent with the right heel pulled in next to the buttocks, the left leg straight on the mat",
+    "pose": "performing a seated band leg curl: sitting upright on a black mat facing a white wall, hands on the mat beside the hips, a light blue resistance band anchored low on the wall and looped around the right ankle, the right knee sharply bent with the right heel pulled in next to the buttocks, the left leg straight on the mat. The resistance band is one single continuous elastic strip from the anchor to his hands.",
     "vue": "profil",
     "mannequin": true
   },
@@ -106,15 +106,15 @@
     "mannequin": true
   },
   "squat-espagnol": {
-    "pose": "performing a Spanish squat hold: a long light blue resistance band looped behind both knees and stretched forward, tied off at knee height to a fixed anchor point in front of him, torso leaning back, shins vertical, thighs at about 90 degrees at the knee, hips low, feet flat shoulder-width apart, hands clasped in front of the chest",
+    "pose": "performing a Spanish squat hold: a long light blue resistance band looped behind both knees and stretched forward, tied off at knee height to a fixed anchor point in front of him, torso leaning back, shins vertical, thighs at about 90 degrees at the knee, hips low, feet flat shoulder-width apart, hands clasped in front of the chest. The resistance band is one single continuous elastic strip from the anchor to his hands.",
     "vue": "profil"
   },
   "traction-assistee-elastique": {
-    "pose": "performing a band-assisted pull-up at the top position: hanging from a black pull-up bar with an overhand grip slightly wider than the shoulders, chin above the bar, elbows pointing down, a long light blue resistance band looped around the bar and under one bent knee, the other leg bent behind, body still",
+    "pose": "performing a band-assisted pull-up at the top position: hanging from a black pull-up bar with an overhand grip slightly wider than the shoulders, chin above the bar, elbows pointing down, a long light blue resistance band looped around the bar and under one bent knee, the other leg bent behind, body still. His chin is clearly higher than the bar and the bar is level with his collarbones.",
     "vue": "profil"
   },
   "dips-assistes-elastique": {
-    "pose": "performing a band-assisted dip at the bottom position: hands gripping black parallel dip bars, elbows bent about 90 degrees close to the body, shoulders low, torso leaning slightly forward, both knees bent and resting in a long light blue resistance band stretched between the two bars below him",
+    "pose": "performing a band-assisted dip at the bottom position: hands gripping black parallel dip bars, elbows bent about 90 degrees close to the body, shoulders low, torso leaning slightly forward, both knees bent and resting in a long light blue resistance band stretched between the two bars below him. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
     "vue": "trois-quarts"
   },
   "elevation-laterale-poulie": {

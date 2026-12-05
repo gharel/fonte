@@ -23,9 +23,8 @@
     "vue": "trois-quarts"
   },
   "pompe-diamant": {
-    "pose": "performing a close-grip push-up at the bottom position: body in a straight plank on the toes, both hands side by side under the chest, almost touching, elbows bent and tucked tight against the ribs, chest just above the hands, seen from the front",
-    "vue": "face",
-    "mannequin": true
+    "pose": "performing a diamond push-up at the bottom position: body in a straight plank on the toes with the feet together, both hands together under the chest with thumbs and index fingers touching to form a diamond, elbows bent and close to the ribs, chest just above the hands",
+    "vue": "profil"
   },
   "pompe-declinee": {
     "pose": "performing a decline push-up at the bottom position: toes resting on the seat of a sturdy wooden chair behind him, hands flat on a black exercise mat slightly wider than the shoulders, elbows bent about 45 degrees, body in one straight line from head to heels sloping slightly downward, chest just above the mat",
@@ -79,19 +78,19 @@
     "vue": "profil"
   },
   "traction-negative": {
-    "pose": "performing a negative pull-up at the top starting position: overhand grip on a black pull-up bar slightly wider than the shoulders, chin above the bar, elbows pointing down toward the hips, shoulders low and away from the ears, knees bent behind him, body still with the feet off the floor",
+    "pose": "performing a negative pull-up at the top starting position: overhand grip on a black pull-up bar slightly wider than the shoulders, chin above the bar, elbows pointing down toward the hips, shoulders low and away from the ears, knees bent behind him, body still with the feet off the floor. His chin is clearly higher than the bar and the bar is level with his collarbones.",
     "vue": "profil"
   },
   "traction-pronation": {
-    "pose": "performing a pull-up at the top position: overhand grip on a black pull-up bar slightly wider than the shoulders, chin above the bar, elbows pulled down toward the hips, chest toward the bar, shoulders low and away from the ears, knees bent with the legs crossed in front, feet off the floor",
+    "pose": "performing a pull-up at the top position: overhand grip on a black pull-up bar slightly wider than the shoulders, chin above the bar, elbows pulled down toward the hips, chest toward the bar, shoulders low and away from the ears, knees bent with the legs crossed in front, feet off the floor. His chin is clearly higher than the bar and the bar is level with his collarbones.",
     "vue": "profil"
   },
   "traction-supination": {
-    "pose": "performing a chin-up at the top position: underhand grip with palms facing him on a black pull-up bar at shoulder width, chin above the bar, elbows pulled down against the ribs, shoulders low and away from the ears, legs slightly forward, body still with the feet off the floor",
+    "pose": "performing a chin-up at the top position: underhand grip with palms facing him on a black pull-up bar at shoulder width, chin above the bar, elbows pulled down against the ribs, shoulders low and away from the ears, legs slightly forward, body still with the feet off the floor. His chin is clearly higher than the bar and the bar is level with his collarbones.",
     "vue": "profil"
   },
   "traction-neutre": {
-    "pose": "performing a neutral grip pull-up at the top position: both hands close together on the black pull-up bar with the palms facing each other, chin above the bar, elbows pulled down against the ribs, shoulders low, knees bent with the lower legs crossed behind him, feet off the floor",
+    "pose": "performing a neutral grip pull-up at the top position: both hands close together on the black pull-up bar with the palms facing each other, chin above the bar, elbows pulled down against the ribs, shoulders low, knees bent with the lower legs crossed behind him, feet off the floor. His chin is clearly higher than the bar and the bar is level with his collarbones.",
     "vue": "profil",
     "mannequin": true
   },
@@ -101,9 +100,8 @@
     "mannequin": true
   },
   "muscle-up": {
-    "pose": "at the top of a muscle-up: supported above a black pull-up bar on straight arms, the bar at the height of his hips, hands gripping the bar, legs hanging straight below the bar, feet far off the floor",
-    "vue": "profil",
-    "mannequin": true
+    "pose": "performing a bar muscle-up at the transition: his chest and shoulders already above a high black pull-up bar, both arms deeply bent with the bar at the bottom of his ribs, wrists on top of the bar, legs straight below, feet far off the floor",
+    "vue": "profil"
   },
   "traction-australienne": {
     "pose": "performing an inverted row at the top position: lying under a black pull-up bar fixed at hip height, overhand grip at shoulder width, chest pulled up to the bar, elbows close to the body, shoulder blades squeezed together, body in one straight line from head to heels, heels on the floor",
@@ -151,9 +149,8 @@
     "vue": "profil"
   },
   "pistol-squat-assiste": {
-    "pose": "performing an assisted pistol squat at the bottom: holding the back of a wooden chair in front of him with both hands, crouched deep on his right leg, right heel flat, left leg held straight in front of him off the floor",
-    "vue": "profil",
-    "mannequin": true
+    "pose": "performing an assisted pistol squat at the bottom position: holding a vertical door frame with the right hand, squatting all the way down on the left leg with the left heel flat, the right leg held straight out in front just above the floor, exactly two feet visible",
+    "vue": "profil"
   },
   "pistol-squat": {
     "pose": "performing a pistol squat at the bottom: crouched deep on his right leg, right heel flat on the floor, buttocks close to the right heel, left leg held fully straight in front of him off the floor, both arms reaching straight forward",
@@ -231,13 +228,12 @@
     "mannequin": true
   },
   "gainage-lateral": {
-    "pose": "performing a side plank hold on his right side: right forearm flat on a black exercise mat with the elbow under the right shoulder, legs straight with the feet stacked, hips lifted so shoulder, hip and ankle form one straight line, chest open and facing forward, left arm resting along the body",
-    "vue": "trois-quarts"
+    "pose": "holding a side plank on his right side on a black exercise mat: propped on the right FOREARM lying flat on the mat with the elbow directly under the right shoulder (not on the hand), legs straight with the feet stacked, hips lifted high so head, shoulder, hip and ankles form one straight line, chest facing the camera, left hand on the left hip, head in line with the spine",
+    "vue": "face"
   },
   "gainage-lateral-genoux": {
-    "pose": "holding a side plank on his knees: lying on his left side on a black mat, propped on the left forearm flat on the mat with the elbow under the shoulder, both knees bent at 90 degrees resting on the mat with the feet behind him, hips lifted so shoulder, hip and knee form a straight line, right hand on the hip",
-    "vue": "face",
-    "mannequin": true
+    "pose": "holding a kneeling side plank on his right side on a black exercise mat: propped on the right FOREARM lying flat on the mat with the elbow directly under the right shoulder (not on the hand), both knees bent at 90 degrees and stacked with the feet behind him, hips lifted so head, shoulder, hip and knees form one straight line, chest facing the camera, left hand on the left hip",
+    "vue": "face"
   },
   "bird-dog": {
     "pose": "doing a bird dog on all fours on a black mat: both knees and the left hand resting on the mat, back flat like a table, right arm extended straight forward and left leg extended straight back, both parallel to the floor",

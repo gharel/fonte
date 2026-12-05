@@ -20,7 +20,7 @@
     "vue": "face"
   },
   "corde-a-sauter": {
-    "pose": "doing jump rope without a rope, mid-jump: both feet a few centimeters off the floor, toes pointing down, knees slightly bent, elbows tucked close to the body, forearms out to the sides with the hands at hip height as if turning a rope, trunk upright",
+    "pose": "skipping with a thin black jump rope, mid-jump: holding one rope handle in each hand at hip height, elbows close to the body, the thin rope making a visible arc that passes just under his feet, both feet a few centimeters off the floor on the balls of the feet, trunk upright",
     "vue": "profil"
   },
   "cercles-bras": {
@@ -49,9 +49,8 @@
     "mannequin": true
   },
   "rotations-tronc-debout": {
-    "pose": "doing a standing trunk rotation: feet hip-width apart, flat and facing the camera, knees soft, shoulders and chest clearly turned to his left at 60 degrees while the hips stay facing forward, both arms relaxed and wrapped loosely around the turning torso, head following the chest",
-    "vue": "face",
-    "mannequin": true
+    "pose": "doing standing trunk rotations: feet hip-width apart and pointing forward, hips facing forward, the shoulders and chest clearly turned 60 degrees to his left, both arms bent with the hands lightly touching the chest, elbows out to the sides, looking over the left shoulder",
+    "vue": "face"
   },
   "squat-echauffement": {
     "pose": "doing a slow warm-up squat at the bottom: feet slightly wider than the hips with toes turned out a little, hips pushed back and down to thigh-parallel, knees tracking over the feet, heels flat, both arms straight out in front at shoulder height, trunk leaning slightly forward with a flat back",
@@ -86,27 +85,24 @@
     "vue": "face"
   },
   "cercles-epaules": {
-    "pose": "doing shoulder rolls: standing upright, arms relaxed by his sides, both shoulders shrugged high up toward the ears at the top of the circle, neck relaxed, looking straight ahead",
-    "vue": "face",
-    "mannequin": true
+    "pose": "doing shoulder rolls: standing upright facing the camera, arms hanging straight and relaxed by his sides, both shoulders lifted high up toward the ears in a strong shrug, neck long, looking straight ahead",
+    "vue": "face"
   },
   "cercles-poignets": {
-    "pose": "doing wrist circles: standing tall with both arms straight out in front at chest height, hands clasped together with the fingers interlaced, the wrists bent at the end of a circle, shoulders low and relaxed, trunk upright",
-    "vue": "profil"
+    "pose": "doing wrist circles: standing tall with the right arm straight out in front at chest height, fingers open and relaxed, the right hand bent sideways at the wrist in the middle of a circle, the left arm relaxed at his side",
+    "vue": "trois-quarts"
   },
   "rentrer-menton": {
-    "pose": "doing a chin tuck: standing tall, looking straight ahead with the eyes level, the head gliding straight back so the chin draws in and makes a slight double chin, the back of the neck long, shoulders relaxed, arms by his sides",
-    "vue": "profil",
-    "mannequin": true
+    "pose": "doing a chin tuck: standing tall in profile, eyes looking straight ahead and level, the head glided straight backward so the chin is pulled in and a double chin appears, back of the neck long, shoulders relaxed and low",
+    "vue": "profil"
   },
   "cercles-hanches": {
     "pose": "doing a hip circle: standing on the left leg with the knee soft, left hand resting on a plain white wall, right knee lifted to hip height and opened out to the right side, right lower leg hanging, trunk upright and still, hips level",
     "vue": "trois-quarts"
   },
   "hanches-90-90": {
-    "pose": "sitting upright on a black mat in a 90-90 hip position: right leg in front of him with the knee bent at 90 degrees and the shin across in front of the body, left thigh out to his left side with the knee bent at 90 degrees so the left shin and foot point backward behind him, fingertips touching the mat beside the hips",
-    "vue": "face",
-    "mannequin": true
+    "pose": "sitting in the 90/90 hip position on a black mat: the right leg in front of him with the right thigh pointing forward and the right knee bent at 90 degrees, the shin across in front, the left leg out to the left side with the left thigh pointing sideways and the left knee bent at 90 degrees, the left shin pointing backward, torso upright, hands lightly on the floor",
+    "vue": "face"
   },
   "squat-profond-tenu": {
     "pose": "holding a deep squat: feet wider than the shoulders with toes turned out, hips down between the heels, heels flat, elbows pressing inside the knees, palms together in front of the chest, knees pushed out over the toes, trunk upright and long",
@@ -142,8 +138,8 @@
     "vue": "profil"
   },
   "etirement-triceps-nuque": {
-    "pose": "holding an overhead triceps stretch: standing tall, right elbow bent pointing up with the right hand reaching down behind the head between the shoulder blades, left hand gently pushing the right elbow back and up, head upright, neck long, back not arched",
-    "vue": "profil"
+    "pose": "holding an overhead triceps stretch: standing tall, right arm raised with the elbow pointing to the ceiling and the right hand reaching down between the shoulder blades, the left hand on top of the right elbow gently pushing it back",
+    "vue": "trois-quarts"
   },
   "etirement-epaule-croise": {
     "pose": "holding a cross-body shoulder stretch: standing tall, right arm straight across the chest at shoulder height, left forearm holding the right arm just above the elbow and gently pulling it toward the chest, shoulders low and level, chest facing forward, head upright",
@@ -162,16 +158,15 @@
     "vue": "face"
   },
   "etirement-dos-enfant": {
-    "pose": "holding the child's pose on a black exercise mat: kneeling with the knees apart and the big toes close together, buttocks sitting back toward the heels, trunk folded forward over the thighs, both arms stretched far forward on the floor, forehead toward the floor, neck relaxed",
+    "pose": "holding the child's pose on a black exercise mat: kneeling, buttocks resting ON the heels, trunk folded forward and lying on the thighs, both arms stretched far forward flat on the mat, forehead on the mat",
     "vue": "profil"
   },
   "rotation-lombaire-allonge": {
-    "pose": "doing a lying lumbar rotation: lying on his back on a black mat, both shoulders flat on the mat, both knees bent together and dropped toward the camera onto the mat beside his hips, one arm spread out on the mat, head turned away from the knees",
-    "vue": "profil",
-    "mannequin": true
+    "pose": "holding a lying spinal twist on a black mat: lying on his back with both arms stretched out to the sides on the mat in a T, both knees bent together and dropped to his right side resting on the mat, both shoulders flat on the mat, head turned to the left",
+    "vue": "trois-quarts"
   },
   "etirement-ischio-jambiers": {
-    "pose": "holding a lying hamstring stretch on a black exercise mat: lying on the back with the left knee bent and the left foot flat on the floor, right leg raised nearly straight toward the ceiling, both hands holding behind the right thigh, hips and head resting on the floor",
+    "pose": "holding a lying hamstring stretch on a black exercise mat: lying on his back, left leg straight on the mat, right leg raised fully straight toward the ceiling with the knee locked, both hands holding a strap around the right foot, head on the mat",
     "vue": "profil"
   },
   "etirement-psoas-fente": {
@@ -179,11 +174,11 @@
     "vue": "profil"
   },
   "etirement-quadriceps-debout": {
-    "pose": "holding a standing quadriceps stretch: standing tall on the left leg beside a plain white wall with the left hand resting on it, right knee bent with the right heel pulled toward the right buttock by the right hand, both knees side by side, hips slightly forward, trunk upright",
+    "pose": "holding a standing quadriceps stretch: standing tall on the left leg, right knee bent so the right heel is pulled up against the buttocks by the right hand, both knees side by side pointing down, right thigh vertical, hips pushed slightly forward, left hand on a white wall for balance",
     "vue": "profil"
   },
   "etirement-fessiers-figure-4": {
-    "pose": "holding a figure 4 glute stretch on a black exercise mat: lying on the back, right ankle crossed over the left knee with the right knee opened out to the side, left foot lifted, both hands clasped behind the left thigh pulling it toward the chest, head and shoulders on the floor",
+    "pose": "holding a lying figure-four glute stretch on a black mat: lying on his back, right ankle crossed over the left knee, the left thigh pulled toward the chest with both hands clasped behind the left thigh, head on the mat",
     "vue": "trois-quarts"
   },
   "etirement-pigeon": {
@@ -204,9 +199,8 @@
     "vue": "profil"
   },
   "etirement-soleaire": {
-    "pose": "doing a standing soleus stretch: small split stance with the right foot half a step behind the left, both heels flat on the floor, both knees clearly bent forward, both hands resting on the front thigh just above the knee, torso upright and slightly forward",
-    "vue": "profil",
-    "mannequin": true
+    "pose": "holding a soleus stretch against a white wall: both hands on the wall, right foot forward, left foot back with the left heel flat on the floor, both knees clearly bent, hips low, torso upright",
+    "vue": "profil"
   },
   "etirement-releveurs-pied": {
     "pose": "doing a standing shin stretch next to a white wall: left hand on the wall, right leg stepped back with the top of the right foot and the shoelaces lying flat on the floor, the sole of the right foot facing up, right knee bent and pushed gently forward, left leg almost straight",
