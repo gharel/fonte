@@ -20,3 +20,10 @@ Trouver un exercice par muscle sans chercher sous un nom savant (« abducteurs �
 
 ## Sources
 - docs/PLAN.md § 5.3 (recherche et filtres).
+
+## Révision du 6 décembre 2026 (retour d’usage : zone « austère et mal agencée »)
+- Une rangée de pilules sous la recherche : Matériel, Santé, Muscle, Type, Mouvement, Niveau. Chaque pilule écrit sa valeur (« Matériel : le mien ») et se teinte quand elle s’écarte du réglage par défaut.
+- Un clic ouvre un panneau sous la rangée (un seul à la fois) ; Échap, un clic dehors ou « Voir les N exercices » le ferment. Un choix unique (muscle, type, mouvement, niveau) ferme le panneau.
+- « Choisir » part de votre matériel ou de votre santé déclarés ; sans choix, la pilule dit « à choisir ».
+- Sur téléphone, la rangée tient sur une ligne qui défile au doigt.
+- Le compte d’exercices et « Tout effacer » sont sur une même ligne.

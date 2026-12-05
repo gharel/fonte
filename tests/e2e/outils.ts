@@ -87,7 +87,8 @@ export function elementsQuiDepassent(page: Page): Promise<string[]> {
     for (const el of document.querySelectorAll<HTMLElement>('main *')) {
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.right <= largeur + 1) continue;
-      if (el.closest('.visuellement-cache, dialog:not([open])')) continue;
+      // Rangée qui défile volontairement (filtres sur téléphone) : rien ne déborde de la page.
+      if (el.closest('.visuellement-cache, dialog:not([open]), .defile-x')) continue;
       const nom = typeof el.className === 'string' && el.className ? `.${el.className.split(' ')[0]}` : '';
       trouves.push(`${el.tagName.toLowerCase()}${nom} (${Math.round(r.right - largeur)} px)`);
     }

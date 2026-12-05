@@ -92,7 +92,9 @@ test('santé : un problème déclaré change la fiche et les filtres', async ({ 
   // Par défaut, la santé déclarée filtre la bibliothèque (spec 007).
   await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('rowing menton');
   await expect(page.locator('main').getByRole('status')).toHaveText(/Aucun exercice ne correspond/);
+  await page.getByRole('button', { name: /^Santé\s:\sla mienne$/ }).click();
   await page.getByRole('group', { name: 'Santé' }).getByRole('button', { name: 'Toute' }).click();
+  await expect(page.getByRole('button', { name: /^Santé\s:\stoute$/ })).toHaveAttribute('aria-expanded', 'true');
   await expect(page.getByRole('link', { name: /Rowing menton/ })).toBeVisible();
   await ouvrir(page, '#sante/epaule');
   await expect(page.getByText('Fonte ne remplace pas l’avis d’un professionnel de santé.').first()).toBeVisible();
@@ -104,17 +106,28 @@ test('exercices : choisir un matériel absent du profil', async ({ page }) => {
   await ouvrir(page, '#exercices');
   await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('poulie haute');
   await expect(page.locator('main').getByRole('status')).toHaveText(/Aucun exercice ne correspond/);
+  await page.getByRole('button', { name: /^Matériel\s:\sle mien$/ }).click();
   await page.getByRole('group', { name: 'Matériel' }).getByRole('button', { name: 'Choisir' }).click();
   await page.getByRole('button', { name: 'Poulie', exact: true }).click();
+  await page.getByRole('button', { name: /^Voir (les \d+\sexercices|l’exercice)$/ }).click();
+  await expect(page.getByRole('group', { name: 'Matériel' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: /Extension des triceps à la poulie haute/ }).first()).toBeVisible();
-  await expect(page.locator('main').getByRole('status')).toContainText('1 choisi');
+  await expect(page.getByRole('button', { name: /^Matériel\s:\s\d+\schoisis?$/ })).toBeVisible();
   await page.getByRole('button', { name: 'Tout effacer' }).click();
-  await expect(page.getByRole('group', { name: 'Matériel' }).getByRole('button', { name: 'Le mien' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: /^Matériel\s:\sle mien$/ })).toBeVisible();
+  // Un choix unique ferme le panneau ; Échap aussi.
+  await page.getByRole('button', { name: /^Muscle$/ }).click();
+  await page.getByRole('button', { name: 'Triceps', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Muscle\s:\sTriceps$/ })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('group', { name: 'Muscle' })).toHaveCount(0);
 });
 
 test('exercices : recherche, tier list et note personnelle', async ({ page }) => {
   await chargerDonnees(page);
   await ouvrir(page, '#exercices');
+  await page.getByRole('button', { name: /^Matériel\s:\sle mien$/ }).click();
   await page.getByRole('group', { name: 'Matériel' }).getByRole('button', { name: 'Tout' }).click();
   await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('fente bulgare');
   await expect(page.getByRole('link', { name: /Fente bulgare aux haltères/ })).toBeVisible();
