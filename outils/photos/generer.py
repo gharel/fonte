@@ -1,0 +1,54 @@
+# Photos des exercices (spec 006, ADR 0005) : génère les candidates manquantes dans brut/<id>-<graine>.png.
+# python outils/photos/generer.py [graine ...] [--ids id1,id2] ; Invoke doit écouter sur 127.0.0.1:9191.
+# La personne, la tenue, le fond et le style sont fixés ici une fois pour toutes ; la pose vient de invites/*.json.
+# « reference » (facultatif) : <id>-<graine> d'une photo retenue à modifier, pour les poses que le texte seul rate.
+import json, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from invoke import generer  # noqa: E402
+
+ICI = Path(__file__).parent
+BRUT = ICI / 'brut'
+
+STYLE = 'Realistic sports photography, one person only, full body visible with feet and hands in frame, sharp focus, natural skin, no logos, no text, no watermark, no mirror.'
+HOMME = 'a fit man in his thirties with short dark hair, wearing a plain charcoal grey t-shirt, black training shorts and grey sneakers'
+DECOR = 'Seamless plain very light grey studio background and light grey floor, soft even daylight from the side, subtle floor shadow.'
+VUES = {'profil': 'Seen from the side.', 'face': 'Seen from the front.', 'trois-quarts': 'Seen from a three-quarter front angle.'}
+
+
+def invites() -> dict[str, dict]:
+    tout: dict[str, dict] = {}
+    for f in sorted((ICI / 'invites').glob('*.json')):
+        tout.update(json.loads(f.read_text(encoding='utf-8')))
+    return tout
+
+
+def invite(entree: dict) -> str:
+    if entree.get('reference'):
+        # Édition d'une photo déjà retenue : même homme, même cadre, seule la pose change.
+        return (f"Edit <ref_image_0>: keep exactly the same man, face, hair, clothes, sneakers, light grey studio background, lighting and photo style. "
+                f"Change only his pose and equipment: he is {entree['pose'].rstrip('.')}. {VUES[entree['vue']]} {STYLE}")
+    return f"{STYLE} Photo of {HOMME}, {entree['pose'].rstrip('.')}. {VUES[entree['vue']]} {DECOR}"
+
+
+def reference(entree: dict) -> str | None:
+    return str(BRUT / f"{entree['reference']}.png") if entree.get('reference') else None
+
+
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    ids = None
+    if '--ids' in args:
+        i = args.index('--ids')
+        ids = set(args[i + 1].split(','))
+        del args[i : i + 2]
+    graines = [int(a) for a in args] or [11]
+    BRUT.mkdir(exist_ok=True)
+    for id_, e in invites().items():
+        if ids is not None and id_ not in ids:
+            continue
+        for g in graines:
+            sortie = BRUT / f'{id_}-{g}.png'
+            if not sortie.exists():
+                generer(str(sortie), invite(e), g, reference=reference(e))

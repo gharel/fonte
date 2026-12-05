@@ -72,7 +72,7 @@ Premier lancement : trois écrans facultatifs (matériel, santé, objectif et ni
 
 Nom et alias, type, schéma de mouvement, matériel requis (avec alternatives), muscles principaux et secondaires sur la **carte du corps** (face et dos, silhouette femme ou homme au choix), niveau (1 à 3), mesure (répétitions ou durée), unilatéral, fourchette de répétitions conseillée, repos conseillé, **consignes** (3 à 6 phrases courtes), **erreurs fréquentes**, respiration, **variantes plus faciles et plus difficiles** (arbre de progression), **note et tier** avec le détail des cinq critères et un commentaire, **précautions santé** (pour chaque problème déclaré : à privilégier, à adapter ou à éviter, avec le pourquoi et la source), sources.
 
-Pas de photo ni de vidéo en v1 : la carte des muscles et les consignes suffisent pour un exercice connu ; les illustrations viendront plus tard (dessins fournis par le porteur du projet ou illustrations sous licence libre, jamais d’images d’une autre appli ou d’une banque d’images).
+Photos des exercices (spec `docs/specs/006-photos-exercices.md`, ADR 0005) : une photo par exercice à la position clé, générée en local pour Fonte (même homme, fond studio gris clair) et relue une à une ; en tête de la fiche, en vignette dans les listes et pendant la séance. Jamais d’images d’une autre appli ou d’une banque d’images ; pas de vidéo.
 
 ### 5.3 Recherche et filtres
 
@@ -284,7 +284,7 @@ WCAG 2.2 AA (axe sans violation, contraste, focus visible), cibles de 44 px au d
 
 ## 15. Hors périmètre de la v1
 
-Synchronisation entre appareils, montre connectée, vidéos et photos d’exercices, nutrition, IA, plusieurs utilisateurs, partage social, charges en livres (lb), séries dégressives. À reconsidérer après usage.
+Synchronisation entre appareils, montre connectée, vidéos d’exercices (les photos sont venues avec la spec 006), nutrition, IA, plusieurs utilisateurs, partage social, charges en livres (lb), séries dégressives. À reconsidérer après usage.
 
 ## 16. Critères d’acceptation de la v1
 

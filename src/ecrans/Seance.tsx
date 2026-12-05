@@ -3,7 +3,7 @@ import { annoncer } from '../app/annonces';
 import { bip, preparerSon } from '../app/alarme';
 import { CarteVolume } from '../app/CarteCorps';
 import { ChoixExercice, ChoixRemplacement } from '../app/ChoixExercice';
-import { EncartsSante, PastilleTier } from '../app/composants';
+import { EncartsSante, PastilleTier, PhotoExercice, Vignette } from '../app/composants';
 import { Confirmation } from '../app/Dialogue';
 import { contexte, PAR_ID, profil, seanceEnCours, series } from '../app/etat';
 import { Icone } from '../app/icones';
@@ -110,6 +110,7 @@ function Guide({ s, elements, phase }: { s: TSeance; elements: ElementGuide[]; p
       </div>
       <div class="carte">
         <div class="guide">
+          <PhotoExercice ex={ex} legende={false} />
           <h2 id="titre-guide">{ex.nom}</h2>
           <p class="attenue">
             {quantite}
@@ -297,6 +298,9 @@ function BlocExercice({ s, ligne, premierDuMuscle }: { s: TSeance; ligne: LigneS
       <div class="carte__entete">
         <div class="ligne-flex" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
           <PastilleTier tier={n?.tier ?? null} />
+          <a href={ancre.exercice(ex.id)} tabIndex={-1} aria-hidden="true" class="vignette-lien">
+            <Vignette ex={ex} grande />
+          </a>
           <div class="empile" style={{ gap: '2px' }}>
             <h2 id={`titre-${ligne.cle}`}>
               <a href={ancre.exercice(ex.id)} style={{ textDecoration: 'none' }}>

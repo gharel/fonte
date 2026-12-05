@@ -1,5 +1,7 @@
 // Composants communs : tier, pastilles santé, barres, lignes d’exercice, encarts santé, sources.
 import type { ComponentChildren } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
+import { photoExercice, vignetteExercice } from '../donnees/photos';
 import { SOURCES } from '../donnees/sources';
 import { MENTION_SANTE, type NiveauSante } from '../donnees/sante';
 import { LIBELLES_MUSCLE, LIBELLES_TYPE } from '../domaine/libelles';
@@ -90,6 +92,7 @@ export function LigneExercice({ ex, href, apres }: { ex: Exercice; href?: string
   return (
     <a class="ligne" href={href ?? ancre.exercice(ex.id)}>
       <PastilleTier tier={n?.tier ?? null} titre={n ? `Tier ${n.tier}, ${nombre(n.score)} sur 10` : undefined} />
+      <Vignette ex={ex} />
       <span class="ligne__texte">
         <span class="ligne__titre">{ex.nom}</span>
         <span class="ligne__sous">{sousTitre(ex)}</span>
@@ -98,6 +101,41 @@ export function LigneExercice({ ex, href, apres }: { ex: Exercice; href?: string
       {apres}
       <Icone nom="droite" />
     </a>
+  );
+}
+
+/** Vignette 4:3 d’un exercice (spec 006), décorative : le nom est écrit à côté. Rien sans photo relue. */
+export function Vignette({ ex, grande = false }: { ex: Exercice; grande?: boolean }) {
+  const src = vignetteExercice(ex.id);
+  if (!src) return null;
+  return <img class={grande ? 'vignette vignette--grande' : 'vignette'} src={src} alt="" width={grande ? 96 : 64} height={grande ? 72 : 48} loading="lazy" decoding="async" />;
+}
+
+/** Photo de la position clé (spec 006), avec sa légende. Rien sans photo relue. */
+export function PhotoExercice({ ex, legende = true }: { ex: Exercice; legende?: boolean }) {
+  const src = photoExercice(ex.id);
+  // Hors ligne, seulement si la photo est déjà en cache ; masquée si elle ne se charge pas (spec 006).
+  const [visible, setVisible] = useState(() => navigator.onLine);
+  useEffect(() => {
+    if (!src || navigator.onLine) {
+      setVisible(true);
+      return;
+    }
+    let actif = true;
+    setVisible(false);
+    void (typeof caches === 'undefined' ? Promise.resolve(undefined) : caches.match(src)).then((r) => {
+      if (actif) setVisible(r !== undefined);
+    });
+    return () => {
+      actif = false;
+    };
+  }, [src]);
+  if (!src || !visible) return null;
+  return (
+    <figure class="photo-exercice">
+      <img src={src} alt={`${ex.nom}, position clé`} width={960} height={720} loading="lazy" decoding="async" onError={() => setVisible(false)} />
+      {legende && <figcaption class="ui-note">Position clé. Photo générée par IA pour Fonte.</figcaption>}
+    </figure>
   );
 }
 

@@ -14,3 +14,5 @@ Thumbs.db
 .claude/settings.local.json
 dev-dist/
 captures/
+outils/photos/brut/
+outils/photos/planches/

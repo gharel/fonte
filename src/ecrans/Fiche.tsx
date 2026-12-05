@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { CarteMuscles } from '../app/CarteCorps';
-import { BarreDonnee, EncartsSante, ListeSources, PastilleTier, Refs } from '../app/composants';
+import { BarreDonnee, EncartsSante, ListeSources, PastilleTier, PhotoExercice, Refs } from '../app/composants';
 import { contexte, noter, PAR_ID, profil, series } from '../app/etat';
 import { Icone } from '../app/icones';
 import { ancre } from '../app/routage';
@@ -207,6 +207,8 @@ export function FicheExercice({ ex }: { ex: Exercice }) {
           {!possede && <span class="etiquette">Matériel à prévoir</span>}
         </div>
       </header>
+
+      <PhotoExercice ex={ex} />
 
       {sante.avis.length > 0 && <EncartsSante avis={sante} />}
 

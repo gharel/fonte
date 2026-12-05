@@ -1548,3 +1548,53 @@ a.ui-tabs__trigger {
   font-size: var(--text-sm);
   color: var(--muted-foreground);
 }
+
+/* ---------- Photos des exercices (spec 006) ---------- */
+.photo-exercice {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.photo-exercice img {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--muted);
+}
+.guide .photo-exercice {
+  align-self: stretch;
+  align-items: center;
+}
+.guide .photo-exercice img {
+  max-width: 360px;
+}
+.vignette {
+  flex: none;
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--muted);
+}
+.vignette--grande {
+  width: 96px;
+  height: 72px;
+  border-radius: var(--radius-md);
+}
+.vignette-lien {
+  flex: none;
+  display: block;
+  line-height: 0;
+}
+@media (max-width: 360px) {
+  .ligne .vignette {
+    width: 48px;
+    height: 36px;
+  }
+}

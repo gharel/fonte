@@ -643,6 +643,7 @@ function PageAPropos() {
           <li>Police : Inter, licence SIL Open Font License 1.1.</li>
           <li>Bibliothèques : Preact (MIT), Dexie (Apache 2.0), Workbox (MIT).</li>
           <li>Textes des exercices, notes et fiches santé : écrits pour Fonte.</li>
+          <li>Photos des exercices : générées en local avec FLUX.3 Klein (Black Forest Labs) pour Fonte, relues une à une.</li>
         </ul>
       </section>
       <div class="actions">
