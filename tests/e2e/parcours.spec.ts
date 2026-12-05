@@ -30,6 +30,8 @@ test('séance complète : série validée, repos, bilan, historique', async ({ p
   await page.waitForURL(/#seance/);
   await page.getByRole('button', { name: 'Passer l’échauffement' }).click();
   const valider = page.getByRole('button', { name: /série 1 : valider$/ }).first();
+  // La séance commence par un superset : le repos part après la paire.
+  await valider.click();
   await valider.click();
   // Repos lancé seul, réglable.
   const minuteur = page.getByRole('timer');
@@ -49,7 +51,7 @@ test('séance complète : série validée, repos, bilan, historique', async ({ p
   await page.getByRole('button', { name: 'Juste' }).click();
   await page.getByRole('button', { name: 'Enregistrer la séance' }).click();
   await page.waitForURL(/#progres\/seance\//);
-  await expect(page.getByText(/^1\ssérie$/).first()).toBeVisible();
+  await expect(page.getByText(/^2\sséries$/).first()).toBeVisible();
   // Plus de séance en cours : pas de mini-lecteur.
   await ouvrir(page, '#progres');
   await expect(page.locator('.lecteur')).toHaveCount(0);
@@ -87,18 +89,33 @@ test('santé : un problème déclaré change la fiche et les filtres', async ({ 
   await ouvrir(page, '#exercices/rowing-menton-halteres');
   await expect(page.getByText('À éviter').first()).toBeVisible();
   await ouvrir(page, '#exercices');
-  await page.getByRole('button', { name: 'Compatible avec ma santé' }).click();
+  // Par défaut, la santé déclarée filtre la bibliothèque (spec 007).
   await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('rowing menton');
   await expect(page.locator('main').getByRole('status')).toHaveText(/Aucun exercice ne correspond/);
+  await page.getByRole('group', { name: 'Santé' }).getByRole('button', { name: 'Toute' }).click();
+  await expect(page.getByRole('link', { name: /Rowing menton/ })).toBeVisible();
   await ouvrir(page, '#sante/epaule');
   await expect(page.getByText('Fonte ne remplace pas l’avis d’un professionnel de santé.').first()).toBeVisible();
   await expect(page.getByText('Consultez sans attendre si')).toBeVisible();
 });
 
+test('exercices : choisir un matériel absent du profil', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#exercices');
+  await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('poulie haute');
+  await expect(page.locator('main').getByRole('status')).toHaveText(/Aucun exercice ne correspond/);
+  await page.getByRole('group', { name: 'Matériel' }).getByRole('button', { name: 'Choisir' }).click();
+  await page.getByRole('button', { name: 'Poulie', exact: true }).click();
+  await expect(page.getByRole('link', { name: /Extension des triceps à la poulie haute/ }).first()).toBeVisible();
+  await expect(page.locator('main').getByRole('status')).toContainText('1 choisi');
+  await page.getByRole('button', { name: 'Tout effacer' }).click();
+  await expect(page.getByRole('group', { name: 'Matériel' }).getByRole('button', { name: 'Le mien' })).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('exercices : recherche, tier list et note personnelle', async ({ page }) => {
   await chargerDonnees(page);
   await ouvrir(page, '#exercices');
-  await page.getByRole('button', { name: 'Mon matériel' }).click();
+  await page.getByRole('group', { name: 'Matériel' }).getByRole('button', { name: 'Tout' }).click();
   await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('fente bulgare');
   await expect(page.getByRole('link', { name: /Fente bulgare aux haltères/ })).toBeVisible();
   await page.getByRole('button', { name: 'Tier list' }).click();
@@ -133,7 +150,7 @@ test('sauvegarde : un fichier invalide est refusé sans rien changer', async ({ 
   await page.locator('#fichier-import').setInputFiles({ name: 'faux.json', mimeType: 'application/json', buffer: Buffer.from('{"application":"autre"}') });
   await expect(page.getByRole('alert')).toContainText('Ce fichier ne vient pas de Fonte');
   await ouvrir(page, '#progres');
-  await expect(page.getByRole('link', { name: /Séance [AB]/ }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /Half body/ }).first()).toBeVisible();
   // Export JSON.
   await ouvrir(page, '#profil/sauvegarde');
   const telechargement = page.waitForEvent('download');

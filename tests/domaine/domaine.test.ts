@@ -116,7 +116,7 @@ describe('matériel et recherche', () => {
     const sansMateriel = filtrer(EXERCICES, FILTRES_VIDES, ctx());
     expect(sansMateriel.some((e) => e.id === 'pompe')).toBe(true);
     expect(sansMateriel.some((e) => e.id === 'goblet-squat')).toBe(false);
-    const sante = filtrer(EXERCICES, { ...FILTRES_VIDES, monMateriel: false, compatibleSante: true }, ctx([], [epaule]));
+    const sante = filtrer(EXERCICES, { ...FILTRES_VIDES, materiel: 'tout' }, ctx([], [epaule]));
     expect(sante.some((e) => e.id === 'rowing-menton-halteres')).toBe(false);
   });
 
@@ -129,17 +129,19 @@ describe('matériel et recherche', () => {
 });
 
 describe('programmes et remplacements', () => {
-  it('Découverte sans matériel et mal de dos ancien : tout est faisable après adaptation', () => {
-    const programme = PROGRAMME_FOURNI.get('decouverte');
-    if (!programme) throw new Error('decouverte');
+  it('Full body sans matériel et mal de dos ancien : remplacé au poids du corps, sinon signalé', () => {
+    const programme = PROGRAMME_FOURNI.get('full-body');
+    if (!programme) throw new Error('full-body');
     const c = ctx([], [{ id: 'lombalgie', etat: 'ancien', comportement: 'avertir' }]);
-    const { programme: adapte } = adapterProgramme(programme, PAR_ID, EXERCICES, c);
-    for (const s of adapte.seances) for (const l of s.exercices) expect(faisable(ex(l.exerciceId), c.materiel)).toBe(true);
+    const { programme: adapte, remplacements } = adapterProgramme(programme, PAR_ID, EXERCICES, c);
+    const restants = adapte.seances.flatMap((s) => s.exercices).filter((l) => !faisable(ex(l.exerciceId), c.materiel));
+    expect(restants.length).toBe(remplacements.filter((r) => r.apres === null).length);
+    expect(restants.length).toBeLessThan(adapte.seances[0]?.exercices.length ?? 0);
   });
 
   it('un programme d’haltères adapté aux élastiques remplace les exercices absents', () => {
-    const programme = PROGRAMME_FOURNI.get('halteres-banc');
-    if (!programme) throw new Error('halteres-banc');
+    const programme = PROGRAMME_FOURNI.get('full-body');
+    if (!programme) throw new Error('full-body');
     const c = ctx(['elastique', 'ancrage-porte']);
     const { programme: adapte, remplacements } = adapterProgramme(programme, PAR_ID, EXERCICES, c);
     expect(remplacements.length).toBeGreaterThan(0);
@@ -148,8 +150,8 @@ describe('programmes et remplacements', () => {
   });
 
   it('volume hebdomadaire : 1 pour un muscle principal, 0,5 pour un secondaire', () => {
-    const programme = PROGRAMME_FOURNI.get('halteres-banc');
-    if (!programme) throw new Error('halteres-banc');
+    const programme = PROGRAMME_FOURNI.get('half-body');
+    if (!programme) throw new Error('half-body');
     const v = volumeHebdo(programme, PAR_ID);
     expect(v.get('quadriceps') ?? 0).toBeGreaterThan(4);
     expect(lireVolume(3)).toBe('faible');

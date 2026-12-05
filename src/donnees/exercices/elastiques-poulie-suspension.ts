@@ -2057,7 +2057,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     type: 'force',
     mouvement: 'tronc-flexion',
     materiel: [['banc']],
-    muscles: { principaux: ['abdominaux'], secondaires: ['obliques'] },
+    muscles: { principaux: ['abdominaux'], secondaires: ['flechisseurs-hanche', 'obliques'] },
     zones: ['lombaires', 'hanches'],
     niveau: 2,
     mesure: 'repetitions',

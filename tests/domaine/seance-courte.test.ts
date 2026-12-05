@@ -8,7 +8,8 @@ import { estPolyArticulaire } from '../../src/domaine/repos';
 import { minutesProposees, raccourcirSeance } from '../../src/domaine/seance-courte';
 import { groupeMusculaire, sansMuscleCommun } from '../../src/domaine/supersets';
 
-const seances = PROGRAMMES_FOURNIS.filter((p) => p.id !== 'mobilite').flatMap((p) => p.seances.map((s) => ({ p, s })));
+const SOUPLESSE = new Set(['mobilite', 'etirements-dos-hanches']);
+const seances = PROGRAMMES_FOURNIS.filter((p) => !SOUPLESSE.has(p.id)).flatMap((p) => p.seances.map((s) => ({ p, s })));
 const ex = (id: string) => {
   const e = PAR_ID.get(id);
   if (!e) throw new Error(id);
@@ -77,7 +78,7 @@ describe('séance courte', () => {
   });
 
   it('déterministe', () => {
-    const s = PROGRAMMES_FOURNIS.find((p) => p.id === 'halteres-banc')?.seances[0] as SeanceModele;
+    const s = PROGRAMMES_FOURNIS.find((p) => p.id === 'full-body')?.seances[0] as SeanceModele;
     expect(raccourcirSeance(s, 30, PAR_ID, REGLAGES_DEFAUT)).toEqual(raccourcirSeance(s, 30, PAR_ID, REGLAGES_DEFAUT));
   });
 });

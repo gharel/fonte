@@ -23,6 +23,8 @@ test('iPhone : séance du programme, série validée et repos', async ({ page })
   await page.getByRole('button', { name: 'Démarrer' }).first().click();
   await page.waitForURL(/#seance/);
   await page.getByRole('button', { name: 'Passer l’échauffement' }).click();
+  // Superset en tête : le repos part après la paire.
+  await page.getByRole('button', { name: /série 1 : valider$/ }).first().click();
   await page.getByRole('button', { name: /série 1 : valider$/ }).first().click();
   await expect(page.getByRole('timer')).toBeVisible();
   expect(await debordement(page)).toBeLessThanOrEqual(0);

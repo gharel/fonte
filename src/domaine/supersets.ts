@@ -24,6 +24,7 @@ export const GROUPE_DU_MUSCLE: Record<Muscle, GroupeMusculaire> = {
   quadriceps: 'bas',
   'ischio-jambiers': 'bas',
   adducteurs: 'bas',
+  'flechisseurs-hanche': 'bas',
   mollets: 'bas',
   tibial: 'bas',
 };

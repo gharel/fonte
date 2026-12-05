@@ -17,10 +17,11 @@ export const LIBELLES_MUSCLE: Record<Muscle, string> = {
   abdominaux: 'Abdominaux',
   obliques: 'Obliques',
   fessiers: 'Fessiers',
-  'moyen-fessier': 'Moyen fessier',
+  'moyen-fessier': 'Abducteurs (moyen fessier)',
   quadriceps: 'Quadriceps',
   'ischio-jambiers': 'Ischio-jambiers',
   adducteurs: 'Adducteurs',
+  'flechisseurs-hanche': 'Fléchisseurs de hanche (psoas)',
   mollets: 'Mollets',
   tibial: 'Tibial',
   cou: 'Cou',
@@ -31,7 +32,7 @@ export const GROUPES_MUSCLES: { titre: string; muscles: Muscle[] }[] = [
   { titre: 'Haut du corps, poussée', muscles: ['pectoraux', 'deltoide-anterieur', 'deltoide-lateral', 'triceps'] },
   { titre: 'Haut du corps, tirage', muscles: ['grand-dorsal', 'haut-du-dos', 'deltoide-posterieur', 'trapezes', 'biceps', 'avant-bras', 'coiffe'] },
   { titre: 'Tronc', muscles: ['abdominaux', 'obliques', 'lombaires', 'cou'] },
-  { titre: 'Bas du corps', muscles: ['quadriceps', 'fessiers', 'moyen-fessier', 'ischio-jambiers', 'adducteurs', 'mollets', 'tibial'] },
+  { titre: 'Bas du corps', muscles: ['quadriceps', 'fessiers', 'moyen-fessier', 'adducteurs', 'flechisseurs-hanche', 'ischio-jambiers', 'mollets', 'tibial'] },
 ];
 
 export const LIBELLES_TYPE: Record<TypeExercice, string> = {

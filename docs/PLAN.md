@@ -148,17 +148,14 @@ Décision : ADR 0004. Fonte reste un outil de bien-être (MDCG 2019-11) : préca
 
 | Programme | Rythme | Matériel |
 |---|---|---|
-| Découverte, corps entier | 2 × 35 min par semaine (repère OMS [26a] [26b]) | aucun |
-| Poids du corps, progressions | 3 × 45 min, paires pousser/tirer/jambes, progression par variantes (modèle de la routine recommandée de r/bodyweightfitness, benchmark § 16) | barre de traction, barres ou chaises pour les dips |
-| Haltères et banc, corps entier A/B | 3 × 60 min | haltères, banc |
-| Haut / bas | 4 × 55 min | haltères, banc, barre de traction |
-| Élastiques seulement | 3 × 50 min | élastiques, ancrage de porte |
-| Express 35 minutes | 3 × 35 min, supersets agoniste/antagoniste [23] | haltères ou élastiques |
-| Kettlebell | 3 × 45 min | une ou deux kettlebells |
-| Calisthénie avancée | 4 × 50 min | barre, barres, anneaux |
-| Dos solide | 3 × 35 min, sans crise aiguë [33a] [33e] | aucun ou élastique |
-| Force et équilibre, 65 ans et plus | 2 × 45 min [39b] | chaise, élastique |
-| Mobilité au quotidien | 10 min par jour | aucun |
+| Étirements dos et hanches | 10 min, jusqu’à 7 fois par semaine [A12] | aucun |
+| Full body | 3 × 45 min, trois paires en superset | haltères, banc |
+| Half body (haut, bas) | 4 × 30 min, haut et bas en alternance [50] | haltères, banc |
+| Push, Pull, Legs | 3 à 6 × 30 min [50] | haltères, banc, barre de traction |
+| Calisthénie (A, B) | 3 × 45 min, progression par variantes (modèle de la routine recommandée de r/bodyweightfitness, benchmark § 16) | barre de traction, barres ou chaises pour les dips |
+| Mobilité | 20 min, 2 ou 3 fois par semaine | aucun |
+
+Révision du 5 décembre 2026, à la demande de l’utilisateur : six programmes (neuf séances) composés des exercices les mieux notés de la tier list (S et A, B pour compléter), haltères de préférence ; chacun se copie et se modifie (« Copier et modifier ») pour faire le sien. Les anciens programmes (Découverte, Haltères et banc, Élastiques, Express, Kettlebell, Dos solide, 65 ans et plus) sont retirés ; « Adapter à mon matériel » et le programme sur mesure couvrent ces cas.
 
 Depuis le 5 décembre 2026, chaque exercice de force y compte **3 séries**, en charges lourdes (6 à 12 répétitions) ou légères (12 à 20) [15] [18a] ; les durées annoncées sont celles que calcule Fonte (échauffement, séries, repos, retour au calme), à 10 minutes près (test de cohérence).
 
@@ -288,7 +285,7 @@ Synchronisation entre appareils, montre connectée, vidéos d’exercices (les p
 
 ## 16. Critères d’acceptation de la v1
 
-1. Un débutant sans matériel installe Fonte, déclare « aucun matériel » et « mal de dos ancien », obtient le programme Découverte adapté, fait une séance complète (échauffement, 5 exercices, minuteur, étirements) et retrouve sa séance dans Progrès.
+1. Un débutant sans matériel installe Fonte, déclare « aucun matériel » et « mal de dos ancien », obtient le programme Full body adapté, fait une séance complète (échauffement, 6 exercices, minuteur, étirements) et retrouve sa séance dans Progrès.
 2. Une séance interrompue (onglet fermé) reprend à la série suivante.
 3. Le minuteur affiche le bon temps restant après 2 minutes en arrière-plan.
 4. La bibliothèque compte au moins 200 exercices, tous avec consignes et carte des muscles ; tous les exercices de force et de gainage ont une note et un tier.

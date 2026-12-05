@@ -11,8 +11,8 @@ test('séance courte : 30 minutes, exercices retirés, séance démarrée avec m
   const avant = Number((await resume.textContent())?.match(/^\d+/)?.[0]);
   expect(avant).toBeGreaterThan(3);
   await expect(carte.getByRole('button', { name: 'Complète' })).toHaveAttribute('aria-pressed', 'true');
-  await carte.getByRole('button', { name: '30 minutes' }).click();
-  await expect(carte.getByRole('button', { name: '30 minutes' })).toHaveAttribute('aria-pressed', 'true');
+  await carte.getByRole('button', { name: '20 minutes' }).click();
+  await expect(carte.getByRole('button', { name: '20 minutes' })).toHaveAttribute('aria-pressed', 'true');
   await expect(carte.getByText(/Retirés\saujourd’hui\s:/)).toBeVisible();
   await expect(carte.getByText(/Le\sprogramme\sne\schange\spas/)).toBeVisible();
   const apres = Number((await resume.textContent())?.match(/^\d+/)?.[0]);

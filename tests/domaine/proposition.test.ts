@@ -14,32 +14,30 @@ function proposer(modif: Partial<Profil>) {
 const dos: ProblemeDeclare = { id: 'lombalgie', etat: 'en-cours', comportement: 'avertir' };
 
 describe('proposition de programme', () => {
-  it('débutant sans matériel : Découverte en premier', () => {
-    expect(proposer({})[0]).toBe('decouverte');
+  it('débutant : le Full body en premier, jamais un programme d’étirements seul', () => {
+    const a = proposer({});
+    expect(a[0]).toBe('full-body');
+    expect(proposer({ materiel: ['halteres', 'banc'], seancesParSemaine: 3 })[0]).toBe('full-body');
   });
 
-  it('haltères et banc : le programme haltères et banc', () => {
-    expect(proposer({ materiel: ['halteres', 'banc'], seancesParSemaine: 3 })[0]).toBe('halteres-banc');
+  it('objectif muscle, quatre séances : le Half body', () => {
+    expect(proposer({ objectif: 'muscle', materiel: ['halteres', 'banc'], seancesParSemaine: 4 })[0]).toBe('half-body');
   });
 
-  it('mal de dos : Dos solide dans les deux premiers', () => {
-    expect(proposer({ sante: [dos], seancesParSemaine: 3 }).slice(0, 2)).toContain('dos-solide');
+  it('mal de dos et objectif mobilité : les étirements dos et hanches dans les deux premiers', () => {
+    expect(proposer({ objectif: 'mobilite', sante: [dos] }).slice(0, 2)).toContain('etirements-dos-hanches');
   });
 
   it('objectif mobilité : le programme Mobilité', () => {
     expect(proposer({ objectif: 'mobilite' })[0]).toBe('mobilite');
   });
 
-  it('65 ans et plus : le programme dédié', () => {
-    expect(proposer({ sante: [{ id: 'senior', etat: 'en-cours', comportement: 'avertir' }] })[0]).toBe('senior');
-  });
-
-  it('débutant : jamais la calisthénie avancée en tête', () => {
-    expect(proposer({ materiel: ['barre-traction', 'anneaux', 'barres-dips'] })[0]).not.toBe('calisthenie');
+  it('débutant : jamais la calisthénie en tête', () => {
+    expect(proposer({ materiel: ['halteres', 'banc', 'barre-traction', 'anneaux', 'barres-dips'] })[0]).not.toBe('calisthenie');
   });
 
   it('avancé équipé pour la calisthénie : elle est proposée', () => {
-    expect(proposer({ niveau: 3, seancesParSemaine: 4, materiel: ['barre-traction', 'anneaux', 'barres-dips'] }).slice(0, 2)).toContain('calisthenie');
+    expect(proposer({ niveau: 2, seancesParSemaine: 3, materiel: ['barre-traction', 'anneaux', 'barres-dips'] }).slice(0, 2)).toContain('calisthenie');
   });
 
   it('classement déterministe et complet', () => {

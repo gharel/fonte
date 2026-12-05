@@ -7,7 +7,9 @@ import { SOURCES } from '../../src/donnees/sources';
 import { dureeSeance } from '../../src/domaine/generateur';
 import { REGLAGES_DEFAUT } from '../../src/domaine/modele';
 import { DEUX_CHARGES, PART_CORPS, UNE_CHARGE_MALGRE_LE_NOM } from '../../src/donnees/tonnage';
-import { ATOUTS, CONTRAINTES, MUSCLES } from '../../src/domaine/types';
+import { ATOUTS, CONTRAINTES, MUSCLES, type Exercice } from '../../src/domaine/types';
+import { notation } from '../../src/domaine/notation';
+import { groupeMusculaire, sansMuscleCommun } from '../../src/domaine/supersets';
 import carte from '../../src/donnees/carte-musculaire.json';
 
 describe('santé', () => {
@@ -39,8 +41,8 @@ describe('santé', () => {
 });
 
 describe('programmes fournis', () => {
-  it('onze programmes, exercices existants, clés uniques par séance', () => {
-    expect(PROGRAMMES_FOURNIS.length).toBe(11);
+  it('six programmes, exercices existants, clés uniques par séance', () => {
+    expect(PROGRAMMES_FOURNIS.map((p) => p.id)).toEqual(['etirements-dos-hanches', 'full-body', 'half-body', 'ppl', 'calisthenie', 'mobilite']);
     for (const p of PROGRAMMES_FOURNIS) {
       for (const s of p.sources) expect(s in SOURCES, `${p.id} : source ${s}`).toBe(true);
       for (const s of p.seances) {
@@ -93,8 +95,27 @@ describe('tonnage', () => {
 
 describe('programmes fournis : 3 séries, durée annoncée réaliste', () => {
   it('chaque exercice de force ou de gainage a 3 séries (mobilité exceptée)', () => {
-    for (const p of PROGRAMMES_FOURNIS.filter((x) => x.id !== 'mobilite'))
+    for (const p of PROGRAMMES_FOURNIS.filter((x) => x.id !== 'mobilite' && x.id !== 'etirements-dos-hanches'))
       for (const s of p.seances) for (const l of s.exercices) expect(l.series, `${p.id} ${l.exerciceId}`).toBe(3);
+  });
+  it('programmes de renforcement : exercices de la tier list S, A ou B seulement', () => {
+    for (const p of PROGRAMMES_FOURNIS)
+      for (const s of p.seances)
+        for (const l of s.exercices) {
+          const n = notation(PAR_ID.get(l.exerciceId) as Exercice);
+          if (n) expect(['S', 'A', 'B'], `${p.id} ${l.exerciceId}`).toContain(n.tier);
+        }
+  });
+  it('les supersets fournis réunissent deux groupes différents, sinon aucun muscle commun', () => {
+    for (const p of PROGRAMMES_FOURNIS)
+      for (const s of p.seances) {
+        const groupes = new Map<string, Exercice[]>();
+        for (const l of s.exercices) if (l.superset) groupes.set(l.superset, [...(groupes.get(l.superset) ?? []), PAR_ID.get(l.exerciceId) as Exercice]);
+        for (const [cle, [a, b]] of groupes) {
+          expect(b, `${s.id} ${cle}`).toBeDefined();
+          if (a && b) expect(groupeMusculaire(a) !== groupeMusculaire(b) || sansMuscleCommun(a, b), `${s.id} ${cle}`).toBe(true);
+        }
+      }
   });
   it('durée annoncée à 10 minutes près de l’estimation de chaque séance', () => {
     for (const p of PROGRAMMES_FOURNIS)

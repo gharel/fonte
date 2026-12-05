@@ -18,7 +18,7 @@ test('critère 1 : débutant sans matériel, mal de dos ancien, séance complèt
   await page.getByLabel('État').selectOption('ancien');
   await page.getByRole('button', { name: 'Suivant' }).click();
   await page.getByRole('button', { name: 'Suivant' }).click();
-  await expect(page.getByRole('heading', { name: 'Découverte, corps entier' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Full body, 45 minutes' })).toBeVisible();
   await page.getByRole('button', { name: 'Choisir ce programme' }).first().click();
   await page.waitForURL(/#aujourdhui/);
   await page.getByRole('button', { name: 'Démarrer' }).click();
@@ -51,9 +51,9 @@ test('critère 1 : débutant sans matériel, mal de dos ancien, séance complèt
     if (await page.getByRole('button', { name: 'Exercice suivant' }).isVisible()) await page.getByRole('button', { name: 'Exercice suivant' }).click();
     else break;
   }
-  // Séance A de la Découverte : 5 exercices de 3 séries, dont deux paires en superset.
+  // Full body adapté sans matériel : 6 exercices de 3 séries, en trois paires.
   expect(exercices).toBeGreaterThanOrEqual(3);
-  expect(validees).toBe(15);
+  expect(validees).toBe(18);
   expect(minuteurs).toBeGreaterThan(0);
   await page.getByRole('button', { name: 'Étirements' }).click();
 
@@ -65,10 +65,10 @@ test('critère 1 : débutant sans matériel, mal de dos ancien, séance complèt
   await page.getByRole('button', { name: 'Enregistrer la séance' }).click();
   await page.waitForURL(/#progres\/seance\//);
   await ouvrir(page, '#progres');
-  await expect(page.getByRole('link', { name: /Séance A/ })).toHaveCount(1);
-  // La prochaine séance du programme est la suivante.
+  await expect(page.getByRole('link', { name: /Full body/ })).toHaveCount(1);
+  // Programme d’une seule séance : la prochaine est la même.
   await ouvrir(page, '#aujourdhui');
-  await expect(page.getByRole('heading', { name: 'Séance B' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Full body 45 minutes' })).toBeVisible();
 });
 
 test('critère 3 : le minuteur donne le bon temps après 2 minutes en arrière-plan', async ({ page }) => {
@@ -78,9 +78,11 @@ test('critère 3 : le minuteur donne le bon temps après 2 minutes en arrière-p
   await page.getByRole('button', { name: 'Démarrer' }).first().click();
   await page.waitForURL(/#seance/);
   await page.getByRole('button', { name: 'Passer l’échauffement' }).click();
+  // Half body haut commence par un superset : le repos (1 min 30) part après la paire.
   await page.getByRole('button', { name: /série 1 : valider$/ }).first().click();
-  await expect(page.getByRole('timer')).toHaveText('2:30');
-  await page.clock.fastForward('02:00');
+  await page.getByRole('button', { name: /série 1 : valider$/ }).first().click();
+  await expect(page.getByRole('timer')).toHaveText('1:30');
+  await page.clock.fastForward('01:00');
   await expect(page.getByRole('timer')).toHaveText(/^0:(29|30)$/);
   await page.clock.fastForward('00:35');
   await expect(page.getByRole('timer')).toHaveCount(0);
@@ -102,7 +104,7 @@ test('critère 6 : l’export JSON réimporté dans un navigateur vierge restitu
   await autre.waitForURL(/#aujourdhui/);
   await expect(autre.getByText('Prochaine séance')).toBeVisible();
   await autre.goto('./#progres');
-  await expect(autre.getByRole('link', { name: /Séance [AB]/ })).toHaveCount(18);
+  await expect(autre.getByRole('link', { name: /Half body (haut|bas)/ })).toHaveCount(18);
   await autre.goto('./#profil');
   await expect(autre.getByText('Mal de dos')).toBeVisible();
   await vierge.close();

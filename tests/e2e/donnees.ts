@@ -1,4 +1,4 @@
-// Données réalistes pour les tests d’interface : six semaines d’entraînement sur le programme « Haltères et banc ».
+// Données réalistes pour les tests d’interface : six semaines d’entraînement sur le programme « Half body ».
 import { PROGRAMME_FOURNI } from '../../src/donnees/programmes';
 import { PAR_ID } from '../../src/donnees/exercices';
 import { creerSauvegarde, type Sauvegarde } from '../../src/domaine/sauvegarde';
@@ -7,7 +7,7 @@ import { profilDefaut, type Seance, type Serie } from '../../src/domaine/modele'
 const JOUR = 86_400_000;
 
 export function sauvegardeDeTest(maintenant = Date.now()): Sauvegarde {
-  const programme = PROGRAMME_FOURNI.get('halteres-banc');
+  const programme = PROGRAMME_FOURNI.get('half-body');
   if (!programme) throw new Error('programme manquant');
   const seances: Seance[] = [];
   const series: Serie[] = [];

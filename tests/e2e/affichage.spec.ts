@@ -34,6 +34,8 @@ for (const t of ['light', 'dark'] as const) {
     await page.waitForURL(/#seance/);
     expect(await violationsAxe(page), 'échauffement').toEqual([]);
     await page.getByRole('button', { name: 'Passer l’échauffement' }).click();
+    // Superset en tête : le repos part après la paire.
+    await page.getByRole('button', { name: /série 1 : valider$/ }).first().click();
     await page.getByRole('button', { name: /série 1 : valider$/ }).first().click();
     await expect(page.getByRole('timer')).toBeVisible();
     expect(await violationsAxe(page), 'séance et repos').toEqual([]);

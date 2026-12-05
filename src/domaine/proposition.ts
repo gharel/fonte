@@ -41,33 +41,25 @@ export function proposerProgrammes(
       // Rythme.
       score -= Math.abs(p.parSemaine - profil.seancesParSemaine) * 0.6;
       if (p.parSemaine === profil.seancesParSemaine) raisons.push(`${p.parSemaine} séances par semaine, comme prévu`);
-      // Objectif et santé.
-      if (p.id === 'mobilite') {
+      // Objectif et santé : la mobilité et les étirements complètent un programme de renforcement.
+      const souple = p.id === 'mobilite' || p.id === 'etirements-dos-hanches';
+      if (souple) {
         if (profil.objectif === 'mobilite') {
-          score += 5;
+          score += p.id === 'mobilite' ? 5 : 4;
           raisons.push('Pour la mobilité');
-        } else score -= 4;
+        } else score -= 8;
       }
-      if (p.id === 'dos-solide' && [...sante].some((x) => DOS.has(x))) {
-        score += 4;
-        raisons.push('Pensé pour le dos');
+      if (p.id === 'etirements-dos-hanches' && [...sante].some((x) => DOS.has(x))) {
+        score += 3;
+        raisons.push('Pensé pour le dos et les hanches');
       }
-      if (p.id === 'senior') {
-        if (sante.has('senior')) {
-          score += 5;
-          raisons.push('Pensé pour 65 ans et plus');
-        } else score -= 2;
-      }
-      if (profil.objectif === 'force' && (p.id === 'haut-bas' || p.id === 'halteres-banc' || p.id === 'kettlebell')) score += 1;
-      if (profil.objectif === 'muscle' && (p.id === 'haut-bas' || p.id === 'halteres-banc' || p.id === 'elastiques' || p.id === 'poids-du-corps')) score += 1;
+      if (profil.objectif === 'forme' && p.id === 'full-body') score += 1;
+      if ((profil.objectif === 'muscle' || profil.objectif === 'force') && (p.id === 'half-body' || p.id === 'ppl')) score += 1;
       // Matériel spécifique possédé : le programme qui l’exploite.
-      if (p.id === 'kettlebell' && a('kettlebell')) score += 1.5;
-      if (p.id === 'elastiques' && a('elastique') && !a('halteres')) score += 1.5;
-      if (p.id === 'calisthenie' && a('barre-traction') && (a('anneaux') || a('barres-dips'))) score += 1;
-      if (p.id === 'halteres-banc' && a('halteres') && a('banc')) score += 1.5;
-      if (p.id === 'decouverte' && profil.materiel.length === 0) score += 1.5;
-      // Express : un dépannage pour les jours pressés, rarement un premier programme.
-      if (p.id === 'express') score -= 1;
+      if (p.id === 'calisthenie' && profil.niveau >= 2 && a('barre-traction') && (a('barres-dips') || a('anneaux'))) score += 1.5;
+      if ((p.id === 'full-body' || p.id === 'half-body') && a('halteres') && a('banc')) score += 1;
+      // Le plus simple d’abord quand rien ne départage : une séance, tout le corps.
+      if (p.id === 'full-body') score += 0.5;
       return { programme: p, score: Math.round(score * 100) / 100, manquants, raisons };
     })
     .sort((x, y) => y.score - x.score || x.programme.id.localeCompare(y.programme.id));

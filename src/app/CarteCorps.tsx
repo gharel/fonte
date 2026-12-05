@@ -33,6 +33,7 @@ const ZONES: Record<Muscle, [Vue, string][]> = {
   quadriceps: [['face', 'quadriceps']],
   'ischio-jambiers': [['dos', 'hamstring']],
   adducteurs: [['face', 'adductors'], ['dos', 'adductors']],
+  'flechisseurs-hanche': [['face', 'quadriceps']], // Pas de zone propre dans le dessin : le haut de la cuisse.
   mollets: [['face', 'calves'], ['dos', 'calves']],
   tibial: [['face', 'tibialis']],
   cou: [['face', 'neck'], ['dos', 'neck']],

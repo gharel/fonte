@@ -20,6 +20,7 @@ export const MUSCLES = [
   'quadriceps',
   'ischio-jambiers',
   'adducteurs',
+  'flechisseurs-hanche',
   'mollets',
   'tibial',
   'cou',

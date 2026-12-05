@@ -1,12 +1,15 @@
 // Photos des exercices (docs/specs/006-photos-exercices.md).
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { EXERCICES, PAR_ID } from '../../src/donnees/exercices';
 import ids from '../../src/donnees/photos.json';
 
-/** Largeur et hauteur d’un fichier WebP (VP8, VP8L ou VP8X). */
+/** Largeur et hauteur d’un fichier WebP (VP8, VP8L ou VP8X), d’après ses 32 premiers octets. */
 function tailleWebp(chemin: string): [number, number] {
-  const b = readFileSync(chemin);
+  const b = Buffer.alloc(32);
+  const fd = openSync(chemin, 'r');
+  readSync(fd, b, 0, 32, 0);
+  closeSync(fd);
   expect(b.toString('ascii', 0, 4)).toBe('RIFF');
   expect(b.toString('ascii', 8, 12)).toBe('WEBP');
   const bloc = b.toString('ascii', 12, 16);
@@ -43,7 +46,7 @@ describe('photos des exercices', () => {
       const publiees = readdirSync('public/photos').filter((f) => f.endsWith('.webp'));
       expect(publiees.map((f) => f.replace('.webp', '')).sort()).toEqual([...ids].sort());
     }
-  }, 20_000); // Lit plus de 400 fichiers : marge pour une machine chargée.
+  });
 
   it('une description de pose par exercice, et aucune pour un exercice inconnu', () => {
     expect(Object.keys(invites).sort()).toEqual(EXERCICES.map((e) => e.id).sort());

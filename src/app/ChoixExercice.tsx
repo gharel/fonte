@@ -33,7 +33,7 @@ export function ChoixExercice({ titre, onChoisir, onFermer, types }: { titre: st
   const [texte, setTexte] = useState('');
   const [tout, setTout] = useState(false);
   const liste = trier(
-    filtrer(EXERCICES, { ...FILTRES_VIDES, texte, monMateriel: !tout }, contexte.value).filter((e) => !types || types.includes(e.type)),
+    filtrer(EXERCICES, { ...FILTRES_VIDES, texte, monMateriel: !tout, sante: 'tout' }, contexte.value).filter((e) => !types || types.includes(e.type)),
     contexte.value.notesPerso,
   ).slice(0, 80);
   return (

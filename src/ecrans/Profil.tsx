@@ -24,7 +24,7 @@ export const LIBELLES_OBJECTIF: Record<Objectif, string> = {
   mobilite: 'Mobilité',
 };
 
-const FAMILLES: { id: ProblemeSante['famille']; titre: string }[] = [
+export const FAMILLES: { id: ProblemeSante['famille']; titre: string }[] = [
   { id: 'dos', titre: 'Dos et nuque' },
   { id: 'articulations', titre: 'Articulations' },
   { id: 'tendons', titre: 'Tendons' },

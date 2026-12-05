@@ -1,0 +1,60 @@
+// Filtres de la bibliothèque : facettes matériel et santé, muscles (docs/specs/007-filtres-bibliotheque.md).
+import { describe, expect, it } from 'vitest';
+import { EXERCICES } from '../../src/donnees/exercices';
+import type { ProblemeDeclare } from '../../src/domaine/modele';
+import { filtrer, FILTRES_VIDES, type Contexte, type Filtres } from '../../src/domaine/recherche';
+import { MUSCLES, type Materiel } from '../../src/domaine/types';
+import { LIBELLES_MUSCLE } from '../../src/domaine/libelles';
+
+const epaule: ProblemeDeclare = { id: 'epaule', etat: 'en-cours', comportement: 'avertir' };
+const ctx = (materiel: Materiel[] = [], sante: ProblemeDeclare[] = []): Contexte => ({ materiel: new Set(materiel), sante, notesPerso: new Map() });
+const ids = (f: Partial<Filtres>, c: Contexte = ctx()) => new Set(filtrer(EXERCICES, { ...FILTRES_VIDES, ...f }, c).map((e) => e.id));
+
+describe('facette matériel', () => {
+  it('par défaut, le matériel du profil', () => {
+    expect(ids({}).has('goblet-squat')).toBe(false);
+    expect(ids({}, ctx(['halteres'])).has('goblet-squat')).toBe(true);
+  });
+
+  it('« Tout » montre toute la bibliothèque', () => {
+    expect(ids({ materiel: 'tout' }).size).toBe(EXERCICES.length);
+  });
+
+  it('« Choisir » ignore le profil ; rien de choisi = sans matériel', () => {
+    const choix = ids({ materiel: 'choix', materielChoisi: ['halteres'] }, ctx(['poulie']));
+    expect(choix.has('goblet-squat')).toBe(true);
+    expect(choix.has('pushdown-poulie')).toBe(false);
+    const vide = ids({ materiel: 'choix', materielChoisi: [] }, ctx(['halteres']));
+    expect(vide.has('pompe')).toBe(true);
+    expect(vide.has('goblet-squat')).toBe(false);
+  });
+});
+
+describe('facette santé', () => {
+  it('par défaut, la santé déclarée masque les exercices « à éviter »', () => {
+    expect(ids({ materiel: 'tout' }, ctx([], [epaule])).has('rowing-menton-halteres')).toBe(false);
+    expect(ids({ materiel: 'tout' }).has('rowing-menton-halteres')).toBe(true);
+  });
+
+  it('« Toute » ne masque rien, « Choisir » suit le choix et non le profil', () => {
+    expect(ids({ materiel: 'tout', sante: 'tout' }, ctx([], [epaule])).has('rowing-menton-halteres')).toBe(true);
+    expect(ids({ materiel: 'tout', sante: 'choix', santeChoisie: ['epaule'] }).has('rowing-menton-halteres')).toBe(false);
+    expect(ids({ materiel: 'tout', sante: 'choix', santeChoisie: [] }, ctx([], [epaule])).has('rowing-menton-halteres')).toBe(true);
+  });
+
+  it('le sélecteur de séance garde son raccourci « tout le matériel »', () => {
+    expect(ids({ monMateriel: false }).size).toBe(EXERCICES.length);
+  });
+});
+
+describe('muscles', () => {
+  it('abducteurs et fléchisseurs de hanche sont nommés pour être trouvés', () => {
+    expect(LIBELLES_MUSCLE['moyen-fessier']).toMatch(/^Abducteurs/);
+    expect(ids({ materiel: 'tout', muscle: 'moyen-fessier' }).has('abduction-allonge')).toBe(true);
+    expect(ids({ materiel: 'tout', muscle: 'flechisseurs-hanche' }).has('etirement-psoas-fente')).toBe(true);
+  });
+
+  it('chaque muscle a au moins un exercice où il est principal', () => {
+    for (const m of MUSCLES) expect(EXERCICES.some((e) => e.muscles.principaux.includes(m)), m).toBe(true);
+  });
+});
