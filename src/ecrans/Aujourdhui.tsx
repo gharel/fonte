@@ -1,13 +1,15 @@
 import { useState } from 'preact/hooks';
 import { annoncer } from '../app/annonces';
-import { datesEntrainement, PAR_ID, profil, programmeActif, programmes, seanceEnCours, seancesFinies } from '../app/etat';
+import { datesEntrainement, PAR_ID, profil, programmeActif, programmes, seanceEnCours, seancesFinies, series } from '../app/etat';
 import { Icone } from '../app/icones';
 import { aller, ancre } from '../app/routage';
 import { demarrerDuProgramme, demarrerGuidee, lignesDuModele } from '../app/seance-etat';
 import { dateLongue, debutSemaine, joursSemaine, memeJour, NOMS_JOURS_COURTS, semainesTenues } from '../domaine/calendrier';
 import { dureeSeance } from '../domaine/generateur';
 import { minutesProposees, raccourcirSeance } from '../domaine/seance-courte';
+import { chiffresRecents } from '../domaine/force';
 import { pluriel } from '../domaine/texte';
+import { photoExercice, vignetteExercice } from '../donnees/photos';
 
 const JOUR = 86_400_000;
 
@@ -21,7 +23,7 @@ function ProchaineSeance() {
         <div class="carte__entete">
           <div class="empile" style={{ gap: '4px' }}>
             <h2 id="titre-prochaine">Choisissez un programme</h2>
-            <p class="ui-note">Fonte vous en propose onze, du corps entier sans matériel à la calisthénie avancée ; chacun s’adapte à votre matériel et à votre santé.</p>
+            <p class="ui-note">Fonte vous en propose six, des étirements de 10 minutes au push, pull, legs ; chacun s’adapte à votre matériel et à votre santé.</p>
           </div>
         </div>
         <div class="actions">
@@ -46,17 +48,30 @@ function ProchaineSeance() {
   const remplaces = lignes.filter((l) => l.remplaceDe).length;
   const noms = lignes.map((l) => PAR_ID.get(l.exerciceId)?.nom ?? l.exerciceId);
   const retires = courte ? courte.retires.map((cle) => PAR_ID.get(prevu.exercices.find((l) => l.cle === cle)?.exerciceId ?? '')?.nom ?? cle) : [];
+  const illustres = lignes.map((l) => l.exerciceId).filter((id) => photoExercice(id));
+  const photo = illustres[0] ? photoExercice(illustres[0]) : null;
+  const supersets = new Set(modele.exercices.map((l) => l.superset).filter(Boolean)).size;
+  const entete = (
+    <div class="empile" style={{ gap: '6px' }}>
+      <p class="surtitre">Prochaine séance · {prog.nom}</p>
+      <h2 id="titre-prochaine">{modele.nom}</h2>
+      <p class="pastilles-info">
+        <span class="pastille-info">{pluriel(lignes.length, 'exercice')}</span>
+        <span class="pastille-info chiffres">environ {courte ? courte.minutes : complete} min</span>
+        {supersets > 0 && <span class="pastille-info">{pluriel(supersets, 'superset')}</span>}
+      </p>
+    </div>
+  );
   return (
-    <section class="carte carte--accent" aria-labelledby="titre-prochaine">
-      <div class="carte__entete">
-        <div class="empile" style={{ gap: '4px' }}>
-          <p class="surtitre">Prochaine séance · {prog.nom}</p>
-          <h2 id="titre-prochaine">{modele.nom}</h2>
-          <p class="ui-note">
-            {pluriel(lignes.length, 'exercice')} · environ {courte ? courte.minutes : complete} min
-          </p>
+    <section class="carte carte--accent carte--prochaine" aria-labelledby="titre-prochaine">
+      {photo ? (
+        <div class="hero">
+          <img src={photo} alt="" width={960} height={720} decoding="async" />
+          <div class="hero__texte">{entete}</div>
         </div>
-      </div>
+      ) : (
+        <div class="carte__entete">{entete}</div>
+      )}
       {proposes.length > 0 && (
         <fieldset class="champ-groupe">
           <legend class="ui-label">Temps disponible aujourd’hui</legend>
@@ -72,12 +87,17 @@ function ProchaineSeance() {
           </div>
         </fieldset>
       )}
-      <ul class="consignes" style={{ listStyle: 'disc' }}>
-        {noms.slice(0, 5).map((n, k) => (
-          <li key={k}>{n}</li>
-        ))}
-        {noms.length > 5 && <li>et {pluriel(noms.length - 5, 'autre')}</li>}
-      </ul>
+      {illustres.length > 1 && (
+        <div class="mosaique" aria-hidden="true">
+          {illustres.slice(1, 5).map((id) => (
+            <img key={id} src={vignetteExercice(id) ?? ''} alt="" width={240} height={180} loading="lazy" decoding="async" />
+          ))}
+        </div>
+      )}
+      <p class="ui-note">
+        Au programme : {noms.slice(0, 4).join(', ')}
+        {noms.length > 4 ? ` et ${pluriel(noms.length - 4, 'autre')}` : ''}.
+      </p>
       {courte && (
         <p class="ui-note">
           {retires.length > 0 ? `Retirés aujourd’hui : ${retires.join(', ')}. ` : ''}
@@ -92,10 +112,10 @@ function ProchaineSeance() {
           <span>{remplaces === 1 ? 'Un exercice est remplacé' : `${remplaces} exercices sont remplacés`} pour tenir compte de votre santé.</span>
         </p>
       )}
-      <div class="actions">
+      <div class="actions actions--principale">
         <button
           type="button"
-          class="ui-btn ui-btn--lg"
+          class="ui-btn ui-btn--lg bouton-principal"
           disabled={occupe || seanceEnCours.value !== undefined}
           onClick={async () => {
             setOccupe(true);
@@ -106,7 +126,7 @@ function ProchaineSeance() {
           <Icone nom="lecture" />
           Démarrer
         </button>
-        <a class="ui-btn ui-btn--outline ui-btn--lg" href={ancre.programme(prog.id)}>
+        <a class="lien-discret" href={ancre.programme(prog.id)}>
           Voir le programme
         </a>
       </div>
@@ -123,11 +143,18 @@ function Semaine() {
   const tenues = semainesTenues(dates, objectif, maintenant);
   return (
     <section class="carte" aria-labelledby="titre-semaine">
-      <div class="carte__entete">
+      <div class="semaine-tete">
+        <div
+          class="anneau"
+          role="img"
+          aria-label={`${cetteSemaine} séance${cetteSemaine > 1 ? 's' : ''} sur ${objectif} cette semaine`}
+          style={{ '--part': `${Math.min(100, Math.round((cetteSemaine / Math.max(1, objectif)) * 100))}%` }}
+        >
+          <span class="chiffres" aria-hidden="true">
+            {cetteSemaine}/{objectif}
+          </span>
+        </div>
         <h2 id="titre-semaine">Cette semaine</h2>
-        <span class="chiffres attenue petit">
-          {cetteSemaine} sur {objectif}
-        </span>
       </div>
       <ol class="semaine">
         {jours.map((j, k) => {
@@ -149,6 +176,33 @@ function Semaine() {
           ? `${tenues} semaines d’affilée à votre rythme.`
           : `Repère de l’OMS : renforcer tous les grands groupes musculaires au moins deux fois par semaine.`}
       </p>
+    </section>
+  );
+}
+
+function ChiffresCles() {
+  const maintenant = Date.now();
+  const tenues = semainesTenues(datesEntrainement.value, profil.value.seancesParSemaine, maintenant);
+  const { series7j, records28j } = chiffresRecents(series.value, maintenant);
+  return (
+    <section aria-labelledby="titre-chiffres">
+      <h2 id="titre-chiffres" class="visuellement-cache">
+        Chiffres clés
+      </h2>
+      <dl class="chiffres-jour">
+        <div>
+          <dt>{tenues > 1 ? 'semaines tenues' : 'semaine tenue'}</dt>
+          <dd class="chiffres">{tenues}</dd>
+        </div>
+        <div>
+          <dt>{series7j > 1 ? 'séries sur 7 jours' : 'série sur 7 jours'}</dt>
+          <dd class="chiffres">{series7j}</dd>
+        </div>
+        <div>
+          <dt>{records28j > 1 ? 'records sur 4 semaines' : 'record sur 4 semaines'}</dt>
+          <dd class="chiffres">{records28j}</dd>
+        </div>
+      </dl>
     </section>
   );
 }
@@ -182,7 +236,7 @@ function Raccourcis() {
           }}
         >
           <Icone nom="rotation" />
-          <span class="tuile__titre">Mobilité 10 min</span>
+          <span class="tuile__titre">Mobilité 20 min</span>
           <span class="tuile__sous">Colonne, hanches, épaules</span>
         </button>
         <button type="button" class="tuile" onClick={() => void lancer(() => demarrerGuidee('etirements'))}>
@@ -239,7 +293,10 @@ export function Aujourdhui() {
       )}
       <div class="deux-colonnes">
         <ProchaineSeance />
-        <Semaine />
+        <div class="empile">
+          <Semaine />
+          <ChiffresCles />
+        </div>
       </div>
       <Raccourcis />
       <RappelSauvegarde />

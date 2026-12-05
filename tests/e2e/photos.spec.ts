@@ -33,14 +33,14 @@ test.describe('photos des exercices', () => {
     expect(await debordement(page)).toBeLessThanOrEqual(0);
   });
 
-  test('séance : vignette de l’exercice en cours', async ({ page }) => {
+  test('séance : grande photo de l’exercice en cours', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await chargerDonnees(page);
     await ouvrir(page, '#aujourdhui');
     await page.getByRole('button', { name: 'Démarrer' }).click();
     await page.waitForURL(/#seance/);
     await page.getByRole('button', { name: 'Passer l’échauffement' }).click();
-    await expect(page.locator('.carte__entete img.vignette--grande').first()).toBeVisible();
+    await expect(page.locator('.photo-seance img').first()).toBeVisible();
     expect(await debordement(page)).toBeLessThanOrEqual(0);
     expect(await violationsAxe(page)).toEqual([]);
   });

@@ -88,3 +88,18 @@ export function courbe(series: readonly Serie[]): { date: number; valeur: number
   }
   return points.sort((a, b) => a.date - b.date);
 }
+
+/** Chiffres clés d’Aujourd’hui (spec 008) : séries de travail des 7 derniers jours, exercices en record sur 28 jours. */
+export function chiffresRecents(series: readonly Serie[], maintenant: number): { series7j: number; records28j: number } {
+  const jour = 86_400_000;
+  const series7j = series.filter((s) => travail(s) && s.horodatage >= maintenant - 7 * jour && s.horodatage <= maintenant).length;
+  const parSeance = new Map<string, Serie[]>();
+  for (const s of series) if (s.horodatage >= maintenant - 28 * jour && s.horodatage <= maintenant) parSeance.set(s.seanceId, [...(parSeance.get(s.seanceId) ?? []), s]);
+  let records28j = 0;
+  for (const liste of parSeance.values()) {
+    const debut = Math.min(...liste.map((s) => s.horodatage));
+    // Un exercice qui bat plusieurs records (charge et 1RM) compte une fois.
+    records28j += new Set(recordsBattus(liste, series.filter((s) => s.horodatage < debut)).map((r) => r.exerciceId)).size;
+  }
+  return { series7j, records28j };
+}

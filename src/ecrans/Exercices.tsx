@@ -237,8 +237,7 @@ export function Exercices({ id }: { id: string | undefined }) {
         <div class="entete">
           <h1 tabIndex={-1}>Exercices</h1>
           <p class="ui-note">
-            {pluriel(EXERCICES.length, 'exercice')}, notés en tier list : la note favorise la charge en position étirée.{' '}
-            <a href="#profil/methode">Méthode</a>
+            {pluriel(EXERCICES.length, 'exercice')}, notés en tier list. <a href="#profil/methode">Méthode</a>
           </p>
         </div>
         <div class="ui-tabs" role="group" aria-label="Affichage">

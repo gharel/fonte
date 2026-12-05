@@ -7,6 +7,7 @@ import { EncartsSante, PastilleTier, PhotoExercice, Vignette } from '../app/comp
 import { Confirmation } from '../app/Dialogue';
 import { contexte, PAR_ID, profil, seanceEnCours, series } from '../app/etat';
 import { Icone } from '../app/icones';
+import { photoExercice } from '../donnees/photos';
 import { aller, ancre } from '../app/routage';
 import {
   abandonner,
@@ -294,13 +295,20 @@ function BlocExercice({ s, ligne, premierDuMuscle }: { s: TSeance; ligne: LigneS
   const repos = reposConseille(ex, ligne, profil.value.reglages);
   const remplace = ligne.remplaceDe ? PAR_ID.get(ligne.remplaceDe) : undefined;
   return (
-    <section class="carte" aria-labelledby={`titre-${ligne.cle}`}>
+    <section class="carte carte--exercice" aria-labelledby={`titre-${ligne.cle}`}>
+      {photoExercice(ex.id) && (
+        <a href={ancre.exercice(ex.id)} tabIndex={-1} aria-hidden="true" class="photo-seance">
+          <img src={photoExercice(ex.id) ?? ''} alt="" width={960} height={720} decoding="async" />
+        </a>
+      )}
       <div class="carte__entete">
         <div class="ligne-flex" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
           <PastilleTier tier={n?.tier ?? null} />
-          <a href={ancre.exercice(ex.id)} tabIndex={-1} aria-hidden="true" class="vignette-lien">
-            <Vignette ex={ex} grande />
-          </a>
+          {!photoExercice(ex.id) && (
+            <a href={ancre.exercice(ex.id)} tabIndex={-1} aria-hidden="true" class="vignette-lien">
+              <Vignette ex={ex} grande />
+            </a>
+          )}
           <div class="empile" style={{ gap: '2px' }}>
             <h2 id={`titre-${ligne.cle}`}>
               <a href={ancre.exercice(ex.id)} style={{ textDecoration: 'none' }}>
@@ -554,6 +562,21 @@ function PhaseExercices({ s }: { s: TSeance }) {
 }
 
 /* ---------- Repos ---------- */
+/** Exercice qui suit le repos : dans un superset, le partenaire ; sinon le même tant qu’il reste des séries, puis le suivant. */
+function suiteDuRepos(s: TSeance): string | null {
+  const faites = series.value.filter((x) => x.seanceId === s.id && x.type === 'travail' && x.faite);
+  const reste = (l: LigneSeance) => faites.filter((x) => x.cle === l.cle).length < l.series;
+  const derniere = [...faites].sort((a, b) => b.horodatage - a.horodatage)[0];
+  const i = derniere ? s.lignes.findIndex((l) => l.cle === derniere.cle) : s.courante;
+  const ligne = s.lignes[i];
+  if (!ligne) return null;
+  const groupe = ligne.superset ? s.lignes.filter((l) => l.superset === ligne.superset) : [ligne];
+  const k = groupe.indexOf(ligne);
+  const ordre = [...groupe.slice(k + 1), ...groupe.slice(0, k + 1)];
+  const suite = ordre.find(reste) ?? s.lignes.slice(i + 1).find(reste);
+  return suite ? (PAR_ID.get(suite.exerciceId)?.nom ?? null) : null;
+}
+
 function Repos({ s }: { s: TSeance }) {
   if (!s.finRepos) return null;
   const reste = restant(s.finRepos, maintenant.value);
@@ -568,10 +591,10 @@ function Repos({ s }: { s: TSeance }) {
             {chrono(reste)}
           </p>
         </div>
-        <p class="ui-note" style={{ textAlign: 'right' }}>
-          Série suivante à la fin
+        <p class="repos__suite">
+          Ensuite
           <br />
-          du minuteur
+          <strong>{suiteDuRepos(s) ?? 'série suivante'}</strong>
         </p>
       </div>
       <div class="repos__piste" aria-hidden="true">

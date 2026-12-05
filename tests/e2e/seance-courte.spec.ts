@@ -6,8 +6,8 @@ test('séance courte : 30 minutes, exercices retirés, séance démarrée avec m
   await chargerDonnees(page);
   await ouvrir(page, '#aujourdhui');
   // La section exacte (et non la vue qui la contient).
-  const carte = page.locator('section:has(> .carte__entete #titre-prochaine)');
-  const resume = carte.getByText(/^\d+\sexercices\s·\senviron\s\d+\smin$/);
+  const carte = page.locator('section.carte--prochaine');
+  const resume = carte.locator('.pastilles-info').getByText(/^\d+\sexercices$/);
   const avant = Number((await resume.textContent())?.match(/^\d+/)?.[0]);
   expect(avant).toBeGreaterThan(3);
   await expect(carte.getByRole('button', { name: 'Complète' })).toHaveAttribute('aria-pressed', 'true');

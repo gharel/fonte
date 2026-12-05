@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { annoncer } from '../app/annonces';
 import { ChoixExercice, ChoixRemplacement } from '../app/ChoixExercice';
-import { BarreDonnee, Compteur, Interrupteur, ListeSources, PastilleSante, Retour } from '../app/composants';
+import { BarreDonnee, Compteur, Interrupteur, ListeSources, PastilleSante, PastilleTier, Retour } from '../app/composants';
 import { Confirmation } from '../app/Dialogue';
 import { contexte, enregistrerProgramme, EXERCICES, majProfil, PAR_ID, profil, programmes, seanceEnCours, supprimerProgramme } from '../app/etat';
 import { Icone } from '../app/icones';
@@ -9,6 +9,9 @@ import { aller, ancre } from '../app/routage';
 import { demarrerDuProgramme } from '../app/seance-etat';
 import { LIBELLES_MUSCLE, LIBELLES_NIVEAU_EXERCICE } from '../domaine/libelles';
 import { faisable } from '../domaine/materiel';
+import { notation, ORDRE_TIERS } from '../domaine/notation';
+import type { Tier } from '../domaine/types';
+import { photoExercice, vignetteExercice } from '../donnees/photos';
 import { nouvelId, type ExerciceModele, type Programme, type RegleProgression, type SeanceModele } from '../domaine/modele';
 import { regleParDefaut } from '../domaine/progression';
 import { adapterProgramme, pointsDuProgramme } from '../domaine/remplacements';
@@ -29,26 +32,67 @@ function Points({ p }: { p: Programme }) {
   );
 }
 
+/** Exercices distincts d’un programme, dans l’ordre des séances. */
+function exercicesDe(p: Programme): string[] {
+  return [...new Set(p.seances.flatMap((s) => s.exercices.map((l) => l.exerciceId)))];
+}
+
+/** Tiers des exercices notés : « S ×5 · A ×3 », la lettre toujours écrite (spec 008). */
+function TiersDuProgramme({ p }: { p: Programme }) {
+  const compte = new Map<Tier, number>();
+  for (const id of exercicesDe(p)) {
+    const ex = PAR_ID.get(id);
+    const n = ex ? notation(ex, contexte.value.notesPerso.get(id)) : null;
+    if (n) compte.set(n.tier, (compte.get(n.tier) ?? 0) + 1);
+  }
+  if (compte.size === 0) return null;
+  return (
+    <p class="tiers-programme">
+      {ORDRE_TIERS.filter((t) => compte.has(t)).map((t) => (
+        <span key={t} class="tiers-programme__item">
+          <PastilleTier tier={t} />
+          <span class="chiffres">×{compte.get(t)}</span>
+        </span>
+      ))}
+    </p>
+  );
+}
+
 function CarteProgramme({ p }: { p: Programme }) {
   const actif = profil.value.programmeActif === p.id;
+  const photos = exercicesDe(p)
+    .map((id) => (photoExercice(id) ? id : null))
+    .filter((id): id is string => id !== null)
+    .slice(0, 3);
   return (
-    <a class={`carte${actif ? ' carte--accent' : ''}`} href={ancre.programme(p.id)}>
-      <div class="carte__entete">
-        <div class="empile" style={{ gap: '4px' }}>
-          <h3 class="carte__titre">{p.nom}</h3>
-          <p class="ui-note">
-            {p.parSemaine} × {p.duree} min par semaine · {LIBELLES_NIVEAU_EXERCICE[p.niveau]}
-          </p>
+    <a class={`carte carte--programme${actif ? ' carte--accent' : ''}`} href={ancre.programme(p.id)}>
+      {photos.length > 0 && (
+        <div class={`photos-programme photos-programme--${photos.length}`} aria-hidden="true">
+          {photos.map((id, k) => (
+            <img key={id} src={(k === 0 ? photoExercice(id) : vignetteExercice(id)) ?? ''} alt="" width={k === 0 ? 960 : 240} height={k === 0 ? 720 : 180} loading="lazy" decoding="async" />
+          ))}
         </div>
-        {actif && (
-          <span class="sante sante--privilegier">
-            <Icone nom="coche" classe="petite" />
-            Actif
+      )}
+      <div class="carte--programme__corps">
+        <div class="carte__entete">
+          <h3 class="carte__titre">{p.nom}</h3>
+          {actif && (
+            <span class="sante sante--privilegier">
+              <Icone nom="coche" classe="petite" />
+              Actif
+            </span>
+          )}
+        </div>
+        <p class="pastilles-info">
+          <span class="pastille-info chiffres">
+            {`${p.parSemaine} × ${p.duree} min`}
           </span>
-        )}
+          <span class="pastille-info">{LIBELLES_NIVEAU_EXERCICE[p.niveau]}</span>
+          <span class="pastille-info">{p.materielTexte}</span>
+        </p>
+        <TiersDuProgramme p={p} />
+        <Points p={p} />
       </div>
-      <p class="petit">{p.materielTexte}</p>
-      <Points p={p} />
     </a>
   );
 }
@@ -87,7 +131,11 @@ function Liste() {
       </header>
       <section class="carte carte--accent" aria-labelledby="titre-sur-mesure">
         <h2 id="titre-sur-mesure">Programme sur mesure</h2>
-        <p>Votre expérience, vos séances par semaine et votre temps : Fonte compose un programme court et équilibré, 3 séries par exercice, autour de 10 séries par muscle et par semaine.</p>
+        <p>Votre expérience, vos séances par semaine et votre temps : Fonte compose le programme.</p>
+        <details class="en-savoir-plus">
+          <summary>En savoir plus</summary>
+          <p class="ui-note">Un programme court et équilibré : 3 séries par exercice, autour de 10 séries par muscle et par semaine, le type de séance (corps entier, haut et bas, push pull legs, split) choisi selon votre expérience.</p>
+        </details>
         <a class="ui-btn" href={ancre.surMesure} style={{ alignSelf: 'flex-start' }}>
           <Icone nom="niveaux" />
           Composer mon programme

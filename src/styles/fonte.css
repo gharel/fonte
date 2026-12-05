@@ -1657,3 +1657,275 @@ a.ui-tabs__trigger {
     min-height: 44px;
   }
 }
+
+/* ---------- Interface visuelle (spec 008) ---------- */
+/* Surfaces teintées dans la teinte de Fonte : fond d’appli bleuté, bandeaux bleu nuit. */
+:root {
+  --fond-appli: color-mix(in oklab, var(--primary) 5%, var(--background));
+  --nuit: oklch(0.3 0.085 250);
+  --nuit-texte: oklch(0.97 0.01 250);
+  --voile-photo: linear-gradient(180deg, oklch(0.2 0.06 250 / 0.15) 0%, oklch(0.2 0.06 250 / 0.82) 40%, oklch(0.2 0.06 250 / 0.92) 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --fond-appli: color-mix(in oklab, var(--primary) 6%, var(--background));
+    --nuit: oklch(0.32 0.07 250);
+  }
+}
+:root[data-theme='dark'] {
+  --fond-appli: color-mix(in oklab, var(--primary) 6%, var(--background));
+  --nuit: oklch(0.32 0.07 250);
+}
+body {
+  background: var(--fond-appli);
+}
+
+/* Pastilles d’information (rayon = moitié de la hauteur : 24 px, rayon 12 px). */
+.pastilles-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+.pastille-info {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: color-mix(in oklab, var(--primary) 75%, var(--foreground));
+  font: 600 var(--text-xs) / 1.3 var(--font-sans);
+}
+
+/* Prochaine séance : photo, titre sur voile sombre, mosaïque. */
+.carte--prochaine {
+  overflow: hidden;
+}
+.hero {
+  position: relative;
+  margin: -16px -16px 0;
+  overflow: hidden;
+  background: var(--nuit);
+}
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-height: 240px;
+  object-fit: cover;
+}
+.hero__texte {
+  padding: 14px 16px 16px;
+  color: var(--nuit-texte);
+}
+.hero__texte .surtitre {
+  color: color-mix(in oklab, var(--nuit-texte) 82%, transparent);
+}
+.hero__texte h2 {
+  font-size: var(--text-2xl);
+  color: var(--nuit-texte);
+}
+.hero__texte .pastille-info {
+  background: rgb(255 255 255 / 0.18);
+  color: var(--nuit-texte);
+}
+.mosaique {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.mosaique img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--muted);
+}
+.actions--principale {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.bouton-principal {
+  width: 100%;
+  min-height: 48px;
+  font-size: var(--text-base);
+}
+.lien-discret {
+  align-self: center;
+  padding: 6px 8px;
+  color: var(--primary);
+  font: 500 var(--text-sm) / 1.4 var(--font-sans);
+}
+
+/* Semaine : anneau des séances faites. */
+.semaine-tete {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.anneau {
+  --part: 0%;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: conic-gradient(var(--primary) 0 var(--part), var(--primary-soft) var(--part) 100%);
+}
+.anneau span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--card);
+  font: 700 var(--text-base) / 1 var(--font-sans);
+}
+
+/* Chiffres clés d’Aujourd’hui. */
+.chiffres-jour {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.chiffres-jour > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.chiffres-jour dt {
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+}
+.chiffres-jour dd {
+  margin: 0;
+  font: 700 var(--text-xl) / 1.1 var(--font-sans);
+}
+
+/* Cartes de programme : trois photos, pastilles, tiers. */
+.carte--programme {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  text-decoration: none;
+}
+.carte--programme__corps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 16px;
+}
+.photos-programme {
+  display: grid;
+  gap: 3px;
+  height: 140px;
+  background: var(--muted);
+}
+.photos-programme img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.photos-programme--2 {
+  grid-template-columns: 2fr 1fr;
+}
+.photos-programme--3 {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.photos-programme--3 img:first-child {
+  grid-row: span 2;
+}
+.tiers-programme {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+.tiers-programme__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 var(--text-sm) / 1 var(--font-sans);
+}
+
+/* Séance : grande photo de l’exercice, champs plus hauts, repos en bandeau sombre. */
+.carte--exercice {
+  overflow: hidden;
+}
+.photo-seance {
+  display: block;
+  margin: -16px -16px 0;
+  aspect-ratio: 4 / 3;
+  max-height: 260px;
+  overflow: hidden;
+  background: var(--muted);
+}
+.photo-seance img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.serie input {
+  height: 48px;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  border-radius: var(--radius-lg);
+}
+.valider {
+  height: 48px;
+  border-radius: var(--radius-lg);
+}
+.valider[aria-pressed='false'] {
+  border-color: transparent;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.repos {
+  border-top: 0;
+  background: var(--nuit);
+  color: var(--nuit-texte);
+}
+.repos .surtitre {
+  color: color-mix(in oklab, var(--nuit-texte) 75%, transparent);
+}
+.repos__suite {
+  margin: 0;
+  text-align: right;
+  font-size: var(--text-sm);
+  color: color-mix(in oklab, var(--nuit-texte) 80%, transparent);
+}
+.repos__suite strong {
+  color: var(--nuit-texte);
+}
+.repos__piste {
+  background: rgb(255 255 255 / 0.2);
+}
+.repos__piste span {
+  background: var(--nuit-texte);
+}
+.en-savoir-plus > summary {
+  min-height: 36px;
+  color: var(--primary);
+  font: 500 var(--text-sm) / 2.2 var(--font-sans);
+  cursor: pointer;
+}
+.pastille-info.chiffres {
+  white-space: nowrap;
+}
