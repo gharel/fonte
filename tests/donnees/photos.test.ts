@@ -43,7 +43,7 @@ describe('photos des exercices', () => {
       const publiees = readdirSync('public/photos').filter((f) => f.endsWith('.webp'));
       expect(publiees.map((f) => f.replace('.webp', '')).sort()).toEqual([...ids].sort());
     }
-  });
+  }, 20_000); // Lit plus de 400 fichiers : marge pour une machine chargée.
 
   it('une description de pose par exercice, et aucune pour un exercice inconnu', () => {
     expect(Object.keys(invites).sort()).toEqual(EXERCICES.map((e) => e.id).sort());

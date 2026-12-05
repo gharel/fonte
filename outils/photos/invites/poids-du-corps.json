@@ -20,8 +20,9 @@
     "vue": "trois-quarts"
   },
   "pompe-diamant": {
-    "pose": "performing a diamond push-up at the bottom position: body in a straight plank on the toes, both hands together on the floor directly under the chest, thumbs and index fingers touching to form a diamond shape, elbows bent and close to the ribs, chest just above the hands",
-    "vue": "trois-quarts"
+    "pose": "performing a close-grip push-up at the bottom position: body in a straight plank on the toes, both hands side by side under the chest, almost touching, elbows bent and tucked tight against the ribs, chest just above the hands, seen from the front",
+    "vue": "face",
+    "mannequin": true
   },
   "pompe-declinee": {
     "pose": "performing a decline push-up at the bottom position: toes resting on the seat of a sturdy wooden chair behind him, hands flat on a black exercise mat slightly wider than the shoulders, elbows bent about 45 degrees, body in one straight line from head to heels sloping slightly downward, chest just above the mat",
@@ -32,12 +33,14 @@
     "vue": "profil"
   },
   "pompe-archer": {
-    "pose": "performing an archer push-up at the bottom: both hands flat on the floor very wide apart, chest lowered over the right hand with the right elbow bent, left arm straight out to the side with the left hand flat on the floor, body in a straight plank on the toes",
-    "vue": "face"
+    "pose": "performing an archer push-up at the bottom: hands flat on the floor very wide apart, chest lowered over the right hand with only the right elbow bent, the left arm completely straight out to the side with the left hand flat on the floor, torso facing the floor, body in a straight plank on the toes",
+    "vue": "face",
+    "mannequin": true
   },
   "pompe-pseudo-planche": {
-    "pose": "performing a pseudo planche push-up: plank on the toes, hands flat on the floor beside the waist with the fingers turned outward, shoulders leaning far forward in front of the hands, arms straight, body straight",
-    "vue": "profil"
+    "pose": "performing a pseudo planche push-up: plank on the toes, hands flat on the floor far back next to the hips with the fingers pointing out to the side, the whole body shifted far forward so the shoulders are well past the fingertips, arms straight and slanted back, body straight",
+    "vue": "profil",
+    "mannequin": true
   },
   "pike-push-up": {
     "pose": "performing a pike push-up at the bottom position: hands flat on a black exercise mat at shoulder width, feet slightly apart, hips high so the body forms an inverted V, legs almost straight, elbows bent backward at about 45 degrees, top of the head close to the mat between the hands",
@@ -53,15 +56,18 @@
   },
   "dips-banc": {
     "pose": "performing a bench dip at the bottom: hands on the edge of a black flat bench behind him with fingers forward, buttocks just in front of the bench and lowered below its edge, elbows bent at 90 degrees pointing back, knees bent with the feet flat on the floor in front",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "dips-barres": {
     "pose": "performing a parallel bar dip at the bottom position: hands gripping black parallel dip bars at hip height, elbows bent about 90 degrees close to the body, shoulders low, torso leaning slightly forward, knees bent with the lower legs crossed behind him, feet off the floor",
-    "vue": "trois-quarts"
+    "vue": "profil",
+    "mannequin": true
   },
   "traction-scapulaire": {
     "pose": "doing a scapular pull-up: hanging from a black pull-up bar with an overhand grip and both arms fully straight, head well below the bar, shoulders pulled down away from the ears, chest slightly lifted, knees bent with the lower legs crossed behind him, feet off the floor",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "suspension-barre": {
     "pose": "hanging still from a black pull-up bar in a dead hang: overhand grip slightly wider than the shoulders, both arms fully straight, head well below the bar, shoulders relaxed, knees bent with the lower legs crossed behind him, feet off the floor",
@@ -81,24 +87,27 @@
   },
   "traction-neutre": {
     "pose": "performing a neutral grip pull-up at the top position: both hands close together on the black pull-up bar with the palms facing each other, chin above the bar, elbows pulled down against the ribs, shoulders low, knees bent with the lower legs crossed behind him, feet off the floor",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "traction-archer": {
     "pose": "performing an archer pull-up at the top position: very wide overhand grip on a black pull-up bar, chin above his right hand, right elbow bent and pulled down, left arm almost straight along the bar, knees bent with the lower legs crossed behind him, feet off the floor",
-    "vue": "face"
+    "vue": "face",
+    "mannequin": true
   },
   "muscle-up": {
     "pose": "at the top of a muscle-up: supported above a black pull-up bar on straight arms, the bar at the height of his hips, hands gripping the bar, legs hanging straight below the bar, feet far off the floor",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "traction-australienne": {
     "pose": "performing an inverted row at the top position: lying under a black pull-up bar fixed at hip height, overhand grip at shoulder width, chest pulled up to the bar, elbows close to the body, shoulder blades squeezed together, body in one straight line from head to heels, heels on the floor",
     "vue": "profil"
   },
   "traction-australienne-pieds-sureleves": {
-    "pose": "performing the same inverted row, but both heels now resting on the seat of a wooden chair so the feet are higher than the hips, chest pulled up to the bar, body straight",
+    "pose": "performing an inverted row with the feet elevated: hanging under a low black horizontal bar set at hip height on two black posts, both hands gripping the bar, both heels resting on the seat of a wooden chair so the feet are higher than the hips, body straight and rigid from heels to head, chest pulled up close to the bar",
     "vue": "profil",
-    "reference": "traction-australienne-11"
+    "mannequin": true
   },
   "squat-poids-du-corps": {
     "pose": "performing a bodyweight squat at the bottom position: feet shoulder-width apart with toes slightly turned out, heels flat on the floor, hips pushed back and down below the knees, knees tracking over the toes, torso leaning forward with a neutral spine, arms extended forward at shoulder height for balance",
@@ -138,11 +147,13 @@
   },
   "pistol-squat-assiste": {
     "pose": "performing an assisted pistol squat at the bottom: holding the back of a wooden chair in front of him with both hands, crouched deep on his right leg, right heel flat, left leg held straight in front of him off the floor",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "pistol-squat": {
     "pose": "performing a pistol squat at the bottom: crouched deep on his right leg, right heel flat on the floor, buttocks close to the right heel, left leg held fully straight in front of him off the floor, both arms reaching straight forward",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "shrimp-squat": {
     "pose": "performing a shrimp squat at the bottom position, standing on the right leg: right heel flat, torso leaning slightly forward, left knee bent with the left foot held behind him by the left hand, left knee just above the black exercise mat, right knee over the right foot",
@@ -174,27 +185,32 @@
   },
   "hip-thrust-unilateral": {
     "pose": "performing a single-leg hip thrust at the top: upper back resting across the edge of a black flat bench, right foot flat on the floor with the right knee at 90 degrees, left leg straight in the air in line with the torso, hips lifted so the torso is horizontal, arms crossed on the chest",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "glissade-ischio": {
     "pose": "performing a sliding hamstring curl at the midpoint: lying on his back with the hips lifted in a bridge, shoulders on a black exercise mat, legs extended and nearly straight with the heels sliding on the smooth floor, body in a straight line from shoulders to heels, arms flat on the floor",
     "vue": "profil"
   },
   "mollets-marche": {
-    "pose": "performing a calf raise on a black aerobic step: standing on the balls of both feet on the edge of the step, both heels lifted high, legs straight, feet side by side, one hand touching a white wall for balance",
-    "vue": "profil"
+    "pose": "performing a calf raise: standing tall on the edge of a low black platform, both feet together side by side, up on the tiptoes with both heels raised high, both knees straight, one hand touching a white wall for balance, no knee lifted",
+    "vue": "profil",
+    "mannequin": true
   },
   "mollets-marche-unilateral": {
-    "pose": "performing a single-leg calf raise: standing on the ball of the right foot on the edge of a black aerobic step, right heel raised high, right leg straight, left foot hooked behind the right ankle, right hand touching a white wall for balance",
-    "vue": "profil"
+    "pose": "performing a single-leg calf raise: standing tall on the edge of a low black platform, up on the tiptoe of the right foot with the right heel raised high, right knee straight, the left foot lifted just behind the right ankle, right hand touching a white wall",
+    "vue": "profil",
+    "mannequin": true
   },
   "releve-tibial": {
     "pose": "performing a tibialis raise: standing with his back and buttocks leaning flat against a white wall, both feet about 40 centimeters in front of the wall, legs straight, both heels on the floor and the toes and fronts of both feet lifted high off the floor",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "copenhague": {
-    "pose": "holding a Copenhagen side plank: lying on his left side, propped on the left forearm on a black mat with the elbow under the shoulder, the inside of the right knee resting on a black flat bench, left leg bent under the bench, hips lifted so the body forms a straight line from shoulder to knee",
-    "vue": "face"
+    "pose": "holding a Copenhagen side plank: lying on his left side, the left forearm flat on a black mat with the elbow directly under the shoulder, the inside of the right knee resting on a black flat bench, left leg bent under the bench, hips lifted so the body forms a straight line from shoulder to knee, right hand on the hip",
+    "vue": "face",
+    "mannequin": true
   },
   "abduction-allonge": {
     "pose": "performing a side-lying hip abduction on a black exercise mat: lying on his left side with the legs straight and the body in one line, head resting on the left arm, right leg lifted 30 to 40 centimeters with the foot parallel to the floor, pelvis stacked and tilted slightly forward",
@@ -206,7 +222,8 @@
   },
   "planche-genoux": {
     "pose": "holding a forearm plank on his knees: both forearms flat on a black mat under the shoulders, both knees resting on the mat, lower legs raised with the ankles crossed in the air, body straight from the knees to the head",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "gainage-lateral": {
     "pose": "performing a side plank hold on his right side: right forearm flat on a black exercise mat with the elbow under the right shoulder, legs straight with the feet stacked, hips lifted so shoulder, hip and ankle form one straight line, chest open and facing forward, left arm resting along the body",
@@ -214,7 +231,8 @@
   },
   "gainage-lateral-genoux": {
     "pose": "holding a side plank on his knees: lying on his left side on a black mat, propped on the left forearm flat on the mat with the elbow under the shoulder, both knees bent at 90 degrees resting on the mat with the feet behind him, hips lifted so shoulder, hip and knee form a straight line, right hand on the hip",
-    "vue": "face"
+    "vue": "face",
+    "mannequin": true
   },
   "bird-dog": {
     "pose": "doing a bird dog on all fours on a black mat: both knees and the left hand resting on the mat, back flat like a table, right arm extended straight forward and left leg extended straight back, both parallel to the floor",
@@ -226,11 +244,13 @@
   },
   "hollow-body": {
     "pose": "holding a hollow body: lying on his back, lower back pressed into the mat, head and shoulder blades lifted off the mat, both arms extended alongside the ears, both legs straight together and raised about 30 centimeters off the mat, body shaped like a shallow banana",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "superman": {
     "pose": "doing a superman: lying flat on his stomach on a black mat, face down, arms stretched forward beyond his head, legs straight; arms, chest and legs lifted a few centimeters off the mat, only the belly and hips touching the mat",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "crunch": {
     "pose": "performing a crunch at the top position on a black exercise mat: lying on his back with the knees bent and the feet flat, hands beside the temples, head and shoulders curled up 10 to 15 centimeters with the ribs drawn toward the pelvis, lower back on the mat, neck relaxed",
@@ -238,7 +258,8 @@
   },
   "crunch-inverse": {
     "pose": "doing a reverse crunch: lying on his back on a black mat, arms flat beside the body, knees bent and pulled toward the chest, hips and lower back curled up off the mat, feet in the air",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "releve-genoux-suspendu": {
     "pose": "performing a hanging knee raise at the top position: hanging from a black pull-up bar with straight arms, shoulders low, knees pulled up toward the chest with the pelvis curled, upper body still and vertical, feet off the floor",
@@ -254,7 +275,8 @@
   },
   "dragon-flag": {
     "pose": "performing a dragon flag: lying on his back on a black flat bench, both hands gripping the bench behind his head, only the upper back and shoulders on the bench, the whole body lifted in one straight rigid line at about 45 degrees, legs straight and together, feet pointing up",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "mountain-climber": {
     "pose": "performing a mountain climber in the high plank: hands flat on a black exercise mat under the shoulders with straight arms, right knee driven toward the chest, left leg straight behind on the ball of the foot, hips level with the shoulders, back flat",
@@ -266,6 +288,7 @@
   },
   "planche-ours": {
     "pose": "holding a bear plank: on hands and toes on a black mat, hands under the shoulders, knees bent at 90 degrees directly under the hips and hovering 5 centimeters above the mat, back flat and horizontal like a table, shins parallel to the floor",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   }
 }

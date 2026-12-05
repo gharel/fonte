@@ -33,7 +33,8 @@
   },
   "rotation-externe-elastique": {
     "pose": "performing a band external rotation: standing side-on to a white door, a light blue resistance band anchored on the door at elbow height on his left side, right elbow bent at 90 degrees and pressed against his right side, right forearm rotated outward away from the belly so the band stretches across in front of his body",
-    "vue": "face"
+    "vue": "face",
+    "mannequin": true
   },
   "rotation-interne-elastique": {
     "pose": "performing a band internal rotation: standing side-on to a white door, a light blue resistance band anchored on the door at elbow height on his right side, right elbow bent at 90 degrees and pressed against his right side, right forearm pulled across in front of his belly against the band",
@@ -92,12 +93,14 @@
     "vue": "trois-quarts"
   },
   "leg-curl-elastique": {
-    "pose": "performing a band leg curl: lying face down on a black mat, forehead resting on his hands, a light blue resistance band anchored to the bottom of a white door behind his feet and looped around his right ankle, right knee bent at 90 degrees pulling the band, left leg straight on the mat",
-    "vue": "profil"
+    "pose": "performing a seated band leg curl: sitting upright on a black mat facing a white wall, hands on the mat beside the hips, a light blue resistance band anchored low on the wall and looped around the right ankle, the right knee sharply bent with the right heel pulled in next to the buttocks, the left leg straight on the mat",
+    "vue": "profil",
+    "mannequin": true
   },
   "extension-genou-terminale-elastique": {
-    "pose": "performing a terminal knee extension: standing facing a white door, a light blue resistance band anchored low on the door frame in front of him and looped behind his right knee, right knee pressed straight back against the band, right foot flat on the floor, left foot slightly behind on its toes",
-    "vue": "profil"
+    "pose": "performing a terminal knee extension: standing facing a white wall, hands on his hips, a light blue resistance band anchored on the wall at knee height running straight back to a loop around the back of his right knee, right knee pressed straight, right foot flat, left foot slightly behind",
+    "vue": "profil",
+    "mannequin": true
   },
   "squat-espagnol": {
     "pose": "performing a Spanish squat hold: a long light blue resistance band looped behind both knees and stretched forward, tied off at knee height to a fixed anchor point in front of him, torso leaning back, shins vertical, thighs at about 90 degrees at the knee, hips low, feet flat shoulder-width apart, hands clasped in front of the chest",
@@ -112,8 +115,9 @@
     "vue": "trois-quarts"
   },
   "elevation-laterale-poulie": {
-    "pose": "performing a cable lateral raise: standing side-on to a grey cable machine, the cable from the low pulley running behind his legs to a single handle in his far hand, that arm raised out to the side at shoulder height with the elbow slightly bent, near hand holding the machine frame",
-    "vue": "face"
+    "pose": "performing a cable lateral raise: standing side-on to a grey cable machine, near hand holding the machine frame, the cable from the low pulley running behind his legs, hidden by them, to a single handle in his far hand, that arm raised out to the side at shoulder height with the elbow slightly bent",
+    "vue": "face",
+    "mannequin": true
   },
   "tirage-vertical-poulie": {
     "pose": "performing a lat pulldown at the bottom position: seated at a cable pulley machine with a straight bar attachment from the high pulley, hands gripping the bar overhand slightly wider than the shoulders, bar pulled to the upper chest, elbows down toward the hips, chest lifted, torso leaning back slightly, cable taut",
@@ -121,7 +125,8 @@
   },
   "rowing-assis-poulie": {
     "pose": "performing a seated cable row at the finish: sitting on a black mat on the floor facing a grey cable machine, feet against the machine footplate with the knees slightly bent, torso upright, both hands pulling a V handle attached to the low pulley cable to the belly, elbows pulled back past the torso",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "face-pull-poulie": {
     "pose": "performing a cable face pull at the end of the pull: standing in front of a cable pulley machine with a rope attachment at face height, rope ends pulled apart to either side of the face near the ears, elbows high at shoulder height, forearms rotated upward, shoulders low, torso upright, cable taut",
@@ -133,15 +138,18 @@
   },
   "extension-triceps-nuque-poulie": {
     "pose": "performing an overhead cable triceps extension: standing with his back to a grey cable machine in a small split stance, torso upright, both hands holding a black rope behind his head, the cable running from the low pulley behind him up to the rope, elbows bent and pointing up next to the ears",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "pushdown-poulie": {
-    "pose": "performing a cable triceps pushdown at the bottom position: standing upright facing a grey cable machine, torso only slightly leaning forward, elbows tight against the ribs, both arms fully straight down in front of the thighs holding a short straight bar attached to the cable from the high pulley",
-    "vue": "profil"
+    "pose": "performing a cable triceps pushdown at the bottom position: standing upright facing the grey cable machine and looking toward it, elbows tight against the ribs, both arms fully straight down holding a short straight bar in front of his thighs, between him and the machine, the cable running up to the high pulley",
+    "vue": "profil",
+    "mannequin": true
   },
   "curl-poulie-derriere": {
     "pose": "performing a cable curl with the arm behind the body: standing with his back to a grey cable machine, right foot slightly forward, the cable running from the low pulley behind him to a single handle in his right hand, right elbow slightly behind the torso and bent at 90 degrees, palm facing up, left hand on the hip",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "pull-through-poulie": {
     "pose": "performing a cable pull-through at the bottom position: standing with his back to a cable pulley machine with a rope attachment on the low pulley, both hands holding the rope between the legs with straight arms, hips pushed back, knees slightly bent, flat back, torso leaning forward about 45 degrees, cable taut between the legs",
@@ -157,11 +165,13 @@
   },
   "pompe-anneaux": {
     "pose": "performing a ring push-up at the bottom position: hands gripping two wooden gymnastic rings hanging from black straps, the rings about 25 centimeters above the floor, elbows bent close to the body, chest down between the rings, body in a straight plank on the toes",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "dips-anneaux": {
     "pose": "performing a ring dip at the bottom: supported between two wooden gymnastic rings hanging from black straps at hip height, hands gripping the rings beside the hips, elbows bent about 90 degrees close to the body, torso slightly leaning forward, knees bent with the lower legs crossed behind him, feet off the floor",
-    "vue": "trois-quarts"
+    "vue": "profil",
+    "mannequin": true
   },
   "rowing-anneaux": {
     "pose": "performing a ring row at the top of the pull: gripping wooden gymnastic rings hanging from straps at chest height, palms facing each other, body leaning back in one straight line from head to heels with heels on the floor, elbows pulled back, rings against the ribs, shoulder blades squeezed",
@@ -181,23 +191,28 @@
   },
   "rollout-anneaux": {
     "pose": "performing a ring rollout: kneeling on a black mat, holding two wooden gymnastic rings hanging low from black straps, arms straight and extended forward overhead, body leaning forward in a straight line from the knees to the hands",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "leg-curl-anneaux": {
     "pose": "performing a ring leg curl: lying on his back on a black mat, both heels resting in wooden gymnastic rings hanging low from black straps, hips lifted high so that shoulders, hips and knees form one straight line, knees bent at 90 degrees, arms flat on the mat",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "extension-dos-banc": {
     "pose": "performing a back extension on a bench: lying face down along a black flat bench with the hip bones at the end of the bench, ankles hooked under a heavy grey sofa, upper body extending beyond the bench in a straight line with the legs, arms crossed on the chest, looking at the floor",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "leg-curl-swiss-ball": {
     "pose": "performing a swiss ball leg curl: lying on his back on a black mat, both heels on top of a grey swiss ball, hips lifted high so that shoulders, hips and knees form one straight line, knees bent and the ball rolled close to the buttocks, arms flat on the mat",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "front-lever-groupe": {
     "pose": "performing a tuck front lever under a black pull-up bar: arms straight holding the bar, back horizontal facing the floor, knees tucked tight to the chest, hips at the height of the shoulders, the whole body below the bar and off the floor",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "releve-jambes-banc": {
     "pose": "performing a lying leg raise on a flat black weight bench at the top position: lying on his back with hands gripping the bench behind the head, legs raised nearly vertical with knees slightly bent, hips lifted slightly off the bench, lower back rounded and pressed down, head resting on the bench",

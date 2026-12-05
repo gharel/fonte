@@ -2,6 +2,7 @@
 # python outils/photos/generer.py [graine ...] [--ids id1,id2] ; Invoke doit écouter sur 127.0.0.1:9191.
 # La personne, la tenue, le fond et le style sont fixés ici une fois pour toutes ; la pose vient de invites/*.json.
 # « reference » (facultatif) : <id>-<graine> d'une photo retenue à modifier, pour les poses que le texte seul rate.
+# « mannequin » (facultatif) : la pose dessinée dans poses.py sert de référence (le plus fiable pour les poses difficiles).
 import json, sys
 from pathlib import Path
 
@@ -25,6 +26,11 @@ def invites() -> dict[str, dict]:
 
 
 def invite(entree: dict) -> str:
+    if entree.get('mannequin'):
+        # Mannequin de pose (mannequin.py) en référence : la pose et le cadre viennent du dessin, le rendu de l'invite.
+        return (f"Turn <ref_image_0> into a realistic sports photograph: replace the flat cartoon mannequin with {HOMME}, "
+                f"in exactly the same body position, same joint angles and same place in the frame: he is {entree['pose'].rstrip('.')}. "
+                f"Keep the equipment where it is, rendered realistically. {VUES[entree['vue']]} {DECOR} {STYLE}")
     if entree.get('reference'):
         # Édition d'une photo déjà retenue : même homme, même cadre, seule la pose change.
         return (f"Edit <ref_image_0>: keep exactly the same man, face, hair, clothes, sneakers, light grey studio background, lighting and photo style. "
@@ -32,7 +38,11 @@ def invite(entree: dict) -> str:
     return f"{STYLE} Photo of {HOMME}, {entree['pose'].rstrip('.')}. {VUES[entree['vue']]} {DECOR}"
 
 
-def reference(entree: dict) -> str | None:
+def reference(id_: str, entree: dict) -> str | None:
+    if entree.get('mannequin'):
+        from mannequin import chemin, dessiner
+        from poses import POSES
+        return str(dessiner(POSES[id_], chemin(id_)))
     return str(BRUT / f"{entree['reference']}.png") if entree.get('reference') else None
 
 
@@ -51,4 +61,4 @@ if __name__ == '__main__':
         for g in graines:
             sortie = BRUT / f'{id_}-{g}.png'
             if not sortie.exists():
-                generer(str(sortie), invite(e), g, reference=reference(e))
+                generer(str(sortie), invite(e), g, reference=reference(id_, e))

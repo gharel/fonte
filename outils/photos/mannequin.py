@@ -1,0 +1,177 @@
+# Mannequins de pose (spec 006, ADR 0005) : silhouette simple, dessinée d'après des articulations, donnée en image
+# de référence à l'édition FLUX (« transforme ce mannequin en photo réaliste ») pour les poses que le texte seul rate.
+# python outils/photos/mannequin.py <id> [...] | tout  ->  mannequins/<id>.png (hors Git, reproductible)
+# Repère : 1024 x 768, sol des pieds vers y = 712. En profil, regard vers la droite ; « p » = membre côté appareil.
+# De face, « p » = côté gauche de l'image (bras droit de l'homme), avec epaule_p/epaule_l et hanche_p/hanche_l.
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFilter
+
+ICI = Path(__file__).parent
+W, H = 1024, 768
+HORIZON = 600  # bas du mur
+PEAU, PEAU_L = (198, 150, 120), (178, 132, 104)
+TSHIRT, SHORT, BASKET, CHEVEUX = (76, 78, 82), (30, 30, 32), (160, 161, 166), (36, 30, 26)
+MUR, SOL, NOIR, BOIS = (233, 233, 230), (216, 216, 212), (24, 24, 26), (120, 78, 44)
+BLEU, ACIER, GRIS = (120, 180, 210), (150, 152, 158), (110, 112, 118)
+
+
+def _membre(d, a, b, larg, coul):
+    d.line([a, b], fill=coul, width=larg)
+    for x, y in (a, b):
+        d.ellipse([x - larg / 2, y - larg / 2, x + larg / 2, y + larg / 2], fill=coul)
+
+
+def _jambe(d, j, c, peau):
+    h = j.get(f'hanche_{c}', j['hanche'])
+    g, ch, pi = j[f'genou_{c}'], j[f'cheville_{c}'], j[f'pied_{c}']
+    mi = (h[0] + (g[0] - h[0]) * 0.55, h[1] + (g[1] - h[1]) * 0.55)
+    _membre(d, mi, g, 40, peau)
+    _membre(d, g, ch, 34, peau)
+    _membre(d, h, mi, 50, SHORT)
+    _membre(d, ch, pi, 26, BASKET)
+
+
+def _bras(d, j, c, peau):
+    e = j.get(f'epaule_{c}', j['epaule'])
+    co, po = j[f'coude_{c}'], j[f'poignet_{c}']
+    mi = (e[0] + (co[0] - e[0]) * 0.35, e[1] + (co[1] - e[1]) * 0.35)
+    _membre(d, mi, co, 30, peau)
+    _membre(d, co, po, 26, peau)
+    _membre(d, e, mi, 36, TSHIRT)
+    m = j.get(f'main_{c}')
+    if m:
+        _membre(d, po, m, 22, peau)
+
+
+def _haltere(d, x, y, angle):
+    """Haltère vu de côté (angle 0 = horizontal, 90 = vertical)."""
+    from math import cos, radians, sin
+    ux, uy = cos(radians(angle)), -sin(radians(angle))
+    d.line([(x - 24 * ux, y - 24 * uy), (x + 24 * ux, y + 24 * uy)], fill=ACIER, width=10)
+    for s in (-1, 1):
+        cx, cy = x + s * 36 * ux, y + s * 36 * uy
+        d.line([(cx - 10 * ux, cy - 10 * uy), (cx + 10 * ux, cy + 10 * uy)], fill=NOIR, width=34)
+
+
+def accessoires(d, liste):
+    for a in liste:
+        t, *v = a
+        if t == 'barre':  # barre de traction : y, x1, x2
+            y, x1, x2 = v
+            d.line([(x1, y), (x2, y)], fill=NOIR, width=14)
+        elif t == 'poignees':  # poignées parallèles sous la barre : x, y du bas
+            x, y = v
+            d.line([(x, y - 60), (x, y)], fill=NOIR, width=12)
+        elif t == 'barre-bout':  # barre vue en bout sur un montant : x, y
+            x, y = v
+            d.line([(x + 14, y - 160), (x + 14, 712)], fill=GRIS, width=18)
+            d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=NOIR)
+        elif t == 'tapis':  # x1, x2, y du dessus
+            x1, x2, y = v
+            d.polygon([(x1 + 30, y - 22), (x2 + 30, y - 22), (x2, y + 8), (x1, y + 8)], fill=(40, 40, 42))
+        elif t == 'banc':  # x1, x2, y du dessus
+            x1, x2, y = v
+            d.rectangle([x1, y, x2, y + 22], fill=NOIR)
+            for x in (x1 + 20, x2 - 32):
+                d.rectangle([x, y + 22, x + 12, 712], fill=NOIR)
+        elif t == 'marche':  # x1, x2, y du dessus
+            x1, x2, y = v
+            d.rectangle([x1, y, x2, 712], fill=NOIR)
+        elif t == 'anneaux':  # x, y, rayon[, x de l'attache en haut]
+            x, y, r, *haut = v
+            d.line([(haut[0] if haut else x, 0), (x, y - r)], fill=NOIR, width=8)
+            d.ellipse([x - r, y - r, x + r, y + r], outline=(196, 160, 112), width=9)
+        elif t == 'barres-dips':  # x1, x2, y
+            x1, x2, y = v
+            d.line([(x1, y), (x2, y)], fill=NOIR, width=14)
+            for x in (x1, x2):
+                d.line([(x, y), (x, 712)], fill=NOIR, width=12)
+        elif t == 'haltere':  # x, y, angle
+            _haltere(d, *v)
+        elif t == 'haltere-bout':  # haltère vu en bout : x, y
+            x, y = v
+            d.regular_polygon((x, y, 24), 6, fill=NOIR)
+        elif t == 'disque':  # barre chargée vue de profil : x, y
+            x, y = v
+            d.ellipse([x - 64, y - 64, x + 64, y + 64], fill=NOIR)
+            d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=ACIER)
+        elif t == 'barre-face':  # barre chargée vue de face : y, x1, x2
+            y, x1, x2 = v
+            d.line([(x1 - 40, y), (x2 + 40, y)], fill=ACIER, width=10)
+            for x in (x1, x2):
+                d.rectangle([x - 14, y - 64, x + 14, y + 64], fill=NOIR)
+        elif t == 'ballon':  # x, y, rayon
+            x, y, r = v
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(150, 152, 156))
+        elif t == 'chaise':  # x1, x2, y de l'assise, côté du dossier
+            x1, x2, y, cote = v
+            d.rectangle([x1, y, x2, y + 14], fill=BOIS)
+            for x in (x1 + 4, x2 - 14):
+                d.rectangle([x, y + 14, x + 10, 712], fill=BOIS)
+            xd = x1 + 4 if cote == 'g' else x2 - 14
+            d.rectangle([xd, y - 170, xd + 10, y], fill=BOIS)
+        elif t == 'mur':  # mur de côté : x, côté
+            x, cote = v
+            d.rectangle([x, 0, W, 712] if cote == 'd' else [0, 0, x, 712], fill=(244, 244, 242))
+            d.line([(x, 0), (x, 712)], fill=(200, 200, 196), width=3)
+        elif t == 'porte':  # porte au mur du fond : x1, x2
+            x1, x2 = v
+            d.rectangle([x1, 140, x2, HORIZON], fill=(246, 246, 244), outline=(205, 205, 200), width=4)
+        elif t == 'elastique':  # liste de points
+            d.line(v[0], fill=BLEU, width=12, joint='curve')
+        elif t == 'cable':  # liste de points
+            d.line(v[0], fill=(60, 60, 62), width=4)
+        elif t == 'poulie':  # colonne de poulie : x1, x2
+            x1, x2 = v
+            d.rectangle([x1, 110, x2, 712], fill=ACIER)
+            d.rectangle([x1 + 14, 380, x2 - 14, 640], fill=NOIR)
+            for y in (130, 690):
+                d.ellipse([x1 + 10, y - 14, x1 + 38, y + 14], fill=NOIR)
+        elif t == 'canape':  # x1, x2
+            x1, x2 = v
+            d.rectangle([x1, 520, x2, 712], fill=(128, 128, 132))
+            d.rectangle([x1, 420, x1 + 60, 712], fill=(118, 118, 122))
+
+
+def dessiner(pose: dict, sortie: Path) -> Path:
+    im = Image.new('RGB', (W, H), MUR)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, HORIZON, W, H], fill=SOL)
+    j = pose['articulations']
+    ombre = Image.new('L', (W, H), 0)
+    xs = [p[0] for p in j.values()]
+    ImageDraw.Draw(ombre).ellipse([min(xs) - 20, 706, max(xs) + 20, 730], fill=70)
+    im.paste((150, 150, 146), (0, 0), ombre.filter(ImageFilter.GaussianBlur(10)))
+    accessoires(d, pose.get('derriere', []))
+    _bras(d, j, 'l', PEAU_L)
+    _jambe(d, j, 'l', PEAU_L)
+    if 'epaule_p' in j and 'epaule_l' in j:  # de face : buste en trapèze
+        ep, el, hp, hl = j['epaule_p'], j['epaule_l'], j.get('hanche_p', j['hanche']), j.get('hanche_l', j['hanche'])
+        d.polygon([(ep[0] - 14, ep[1] - 8), (el[0] + 14, el[1] - 8), (hl[0] + 18, hl[1]), (hp[0] - 18, hp[1])], fill=TSHIRT)
+        d.polygon([(hp[0] - 22, hp[1] - 30), (hl[0] + 22, hl[1] - 30), (hl[0] + 26, hl[1] + 40), (hp[0] - 26, hp[1] + 40)], fill=SHORT)
+    else:
+        _membre(d, j['cou'], j['hanche'], pose.get('largeur', 84), TSHIRT)
+    _membre(d, j['cou'], j['tete'], 26, PEAU)
+    x, y = j['tete']
+    d.ellipse([x - 34, y - 40, x + 34, y + 40], fill=PEAU)
+    d.chord([x - 36, y - 44, x + 36, y + 30], 180, 360, fill=CHEVEUX)
+    _jambe(d, j, 'p', PEAU)
+    _bras(d, j, 'p', PEAU)
+    accessoires(d, pose.get('devant', []))
+    sortie.parent.mkdir(exist_ok=True)
+    im.filter(ImageFilter.GaussianBlur(1.2)).save(sortie)
+    return sortie
+
+
+def chemin(id_: str) -> Path:
+    return ICI / 'mannequins' / f'{id_}.png'
+
+
+if __name__ == '__main__':
+    sys.path.insert(0, str(ICI))
+    from poses import POSES  # noqa: E402
+
+    ids = list(POSES) if sys.argv[1:] == ['tout'] else sys.argv[1:]
+    for id_ in ids:
+        print(dessiner(POSES[id_], chemin(id_)))

@@ -1,5 +1,6 @@
 # Client minimal d'Invoke en local (port 9191) : une image FLUX.3 Klein à partir d'un texte (ADR 0005).
 # Avec une image de référence (édition FLUX Kontext, « <ref_image_0> » dans l'invite) : même personne, même cadre.
+# Avec une image de départ (img2img, « force » de 0 à 1) : la composition d'un mannequin de pose est gardée.
 # python invoke.py <sortie.png> <invite> [graine] [largeur] [hauteur]
 import json, sys, time, uuid, urllib.request
 
@@ -30,7 +31,7 @@ def modele(base, type_):
     raise SystemExit(f'modèle introuvable : {base} {type_}')
 
 
-def generer(sortie, invite, graine=7, largeur=1024, hauteur=768, reference=None):
+def generer(sortie, invite, graine=7, largeur=1024, hauteur=768, reference=None, depart=None, force=0.75):
     n = lambda i, t, **kw: {'id': i, 'type': t, **kw}
     noeuds = {
         'charge': n('charge', 'flux3_model_loader', model=modele('flux3', 'main'), vae_model=modele('flux2', 'vae'), qwen3_vl_encoder_model=modele('any', 'qwen3_vl_encoder')),
@@ -45,6 +46,11 @@ def generer(sortie, invite, graine=7, largeur=1024, hauteur=768, reference=None)
     if reference:
         noeuds['ref'] = n('ref', 'flux_kontext', image={'image_name': televerser(reference)})
         aretes.append(e('ref', 'kontext_cond', 'debruit', 'kontext_conditioning'))
+    if depart:
+        # Image de départ (mannequin de pose) : l'IA garde la composition et la rend réaliste.
+        noeuds['encode'] = n('encode', 'flux2_vae_encode', image={'image_name': televerser(depart)})
+        noeuds['debruit']['denoising_start'] = round(1 - force, 3)
+        aretes += [e('charge', 'vae', 'encode', 'vae'), e('encode', 'latents', 'debruit', 'latents')]
     lot = {'batch': {'graph': {'id': uuid.uuid4().hex, 'nodes': noeuds, 'edges': aretes}, 'runs': 1}, 'prepend': False}
     ids = req('POST', '/v1/queue/default/enqueue_batch', lot).get('item_ids') or []
     t = time.time()
