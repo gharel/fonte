@@ -3,7 +3,7 @@ import { chrono } from '../domaine/texte';
 import { restant } from '../domaine/repos';
 import { aLaDemande } from './aLaDemande';
 import { Annonces } from './annonces';
-import { BoutonInstaller, BoutonTheme } from './boutons';
+import { BoutonInstaller, BoutonTheme, LienPerso } from './boutons';
 import { pret, PAR_ID, profil, route, seanceEnCours } from './etat';
 import { Icone, SpriteIcones } from './icones';
 import { ONGLETS, ongletDe, type Route } from './routage';
@@ -142,6 +142,7 @@ export function Coque() {
             <span class="barre-espace" />
             <BoutonInstaller />
             <BoutonTheme />
+            <LienPerso />
           </header>
           <main id="contenu" tabIndex={-1}>
             {pret.value ? (

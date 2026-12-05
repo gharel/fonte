@@ -1929,3 +1929,57 @@ body {
 .pastille-info.chiffres {
   white-space: nowrap;
 }
+
+/* Filtres de la bibliothèque : barre compacte (retour d’usage, 2026-12-05). */
+.facettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: flex-start;
+}
+@media (min-width: 900px) {
+  .facettes {
+    grid-template-columns: none;
+  }
+}
+.facette__tete {
+  justify-content: flex-start;
+  gap: 10px;
+}
+.facettes > .facette:has(.facette__choix) {
+  flex-basis: 100%;
+}
+.facette--repliable > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  list-style: none;
+}
+.facette--repliable > summary::-webkit-details-marker {
+  display: none;
+}
+.facette--repliable > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.facette--repliable[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+@media (min-width: 600px) {
+  .grille-3 {
+    grid-template-columns: repeat(3, minmax(0, 220px));
+  }
+}
+@media (pointer: coarse) {
+  .facette--repliable > summary {
+    border-radius: 22px;
+  }
+}
