@@ -5,7 +5,8 @@
   },
   "pompe-elastique": {
     "pose": "performing a push-up with a band at the bottom position: hands flat on a black exercise mat slightly wider than the shoulders, a long light blue resistance band across the upper back under the armpits with each end pinned under a palm, elbows bent about 45 degrees, body straight from head to heels, chest just above the mat",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "ecarte-elastique-debout": {
     "pose": "performing a standing band chest fly at the closed position: a long light blue resistance band anchored at shoulder height in a closed door behind him, split stance with one foot forward, arms extended in front of the chest at shoulder height with hands together, elbows slightly bent, band visibly stretched back to the door on both sides",
@@ -41,8 +42,9 @@
     "vue": "face"
   },
   "developpe-militaire-elastique": {
-    "pose": "performing a standing band overhead press at the top position: the middle of a long light blue resistance band under both feet, both hands gripping the band ends, arms fully straight overhead slightly in front of the ears, band visibly stretched along the body, torso upright with glutes and abs tight, feet hip-width apart",
-    "vue": "profil"
+    "pose": "performing a standing band shoulder press at the bottom position: the middle of a long light blue resistance band under both feet, each hand gripping one end at ear height on each side of the head, elbows out to the sides, forearms vertical, the band stretched up along each side of the body",
+    "vue": "face",
+    "mannequin": true
   },
   "elevation-laterale-elastique": {
     "pose": "performing a standing band lateral raise at the top position: the middle of a long light blue resistance band under both feet, hands gripping the band ends, both arms raised out to the sides to shoulder height with elbows slightly bent, shoulders low, torso upright, band visibly stretched",
@@ -62,7 +64,8 @@
   },
   "kickback-elastique": {
     "pose": "performing a right-arm band triceps kickback at the end position: torso bent forward with a flat back, left foot forward on top of one end of a long light blue resistance band, right hand holding the other end, right upper arm tight against the flank, right arm straight back in line with the back, left hand on the left thigh",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "squat-elastique": {
     "pose": "performing a band squat at the bottom position: the middle of a long light blue resistance band under both feet, feet shoulder-width apart, band ends held at the shoulders with both hands in front of the chest, thighs parallel to the floor, knees over the feet, heels flat, torso leaning slightly forward, back straight",

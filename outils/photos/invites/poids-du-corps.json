@@ -5,15 +5,18 @@
   },
   "pompe-inclinee": {
     "pose": "performing an incline push-up at the bottom position: hands flat on the long edge of a flat black weight bench slightly wider than the shoulders, feet on the floor behind him, elbows bent about 45 degrees from the body, chest just above the bench edge, body in one straight line from head to heels, hips level",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "pompe-genoux": {
     "pose": "performing a knee push-up at the bottom position on a black exercise mat: hands flat on the mat slightly wider than the shoulders, knees on the mat with the feet lifted in the air, elbows bent about 45 degrees, chest a few centimeters above the mat, straight line from head through back and hips to knees",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "pompe": {
     "pose": "performing a push-up at the bottom position: hands flat on a black exercise mat slightly wider than the shoulders with fingers pointing forward, elbows bent about 45 degrees from the body, body in one straight line from head to heels, toes on the mat, chest just above the mat",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "pompe-large": {
     "pose": "performing a wide push-up at the bottom position: hands flat on a black exercise mat clearly wider than the shoulders with fingers turned slightly outward, elbows bent and open about 60 degrees from the body, body in one straight line from head to heels, toes on the mat, chest just above the mat",
@@ -26,11 +29,13 @@
   },
   "pompe-declinee": {
     "pose": "performing a decline push-up at the bottom position: toes resting on the seat of a sturdy wooden chair behind him, hands flat on a black exercise mat slightly wider than the shoulders, elbows bent about 45 degrees, body in one straight line from head to heels sloping slightly downward, chest just above the mat",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "pompe-deficit": {
     "pose": "performing a deficit push-up at the bottom position: hands gripping the top bars of two low black parallettes at shoulder width, chest lowered below the level of the hands, elbows bent about 45 degrees from the body, body in one straight line from head to heels, toes on the mat",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "pompe-archer": {
     "pose": "performing an archer push-up at the bottom: hands flat on the floor very wide apart, chest lowered over the right hand with only the right elbow bent, the left arm completely straight out to the side with the left hand flat on the floor, torso facing the floor, body in a straight plank on the toes",
@@ -284,7 +289,8 @@
   },
   "burpee": {
     "pose": "performing a burpee at the squat thrust position: deep crouch on a black exercise mat with both palms flat on the mat at shoulder width, both feet just behind the hands, knees bent, hips above the knees, back flat, head up with the gaze slightly forward",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "planche-ours": {
     "pose": "holding a bear plank: on hands and toes on a black mat, hands under the shoulders, knees bent at 90 degrees directly under the hips and hovering 5 centimeters above the mat, back flat and horizontal like a table, shins parallel to the floor",
