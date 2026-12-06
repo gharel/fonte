@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = Number(process.env.PORT_E2E ?? 4191);
 const ADRESSE = `http://localhost:${PORT}/fonte/`;
 
+// Tests muets : Chromium lancé avec --mute-audio (WebKit n'a pas d'équivalent).
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
@@ -17,7 +18,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: /iphone/ },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], launchOptions: { args: ['--mute-audio'] } }, testIgnore: /iphone/ },
     { name: 'iphone', use: { ...devices['iPhone 13'] }, testMatch: /iphone/ },
   ],
 });
