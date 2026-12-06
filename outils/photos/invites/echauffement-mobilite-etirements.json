@@ -49,16 +49,18 @@
     "mannequin": true
   },
   "rotations-tronc-debout": {
-    "pose": "doing standing trunk rotations: feet hip-width apart and pointing forward, hips facing forward, the shoulders and chest clearly turned 60 degrees to his left, both arms bent with the hands lightly touching the chest, elbows out to the sides, looking over the left shoulder",
-    "vue": "face"
+    "pose": "performing standing trunk rotations: standing facing the camera, feet hip-width apart and flat, knees soft, hips almost square to the camera, shoulders and chest turned about 60 degrees to his left, relaxed arms swinging with the motion, right hand in front of the left hip, left arm swung out behind him",
+    "vue": "face",
+    "mannequin": true
   },
   "squat-echauffement": {
     "pose": "doing a slow warm-up squat at the bottom: feet slightly wider than the hips with toes turned out a little, hips pushed back and down to thigh-parallel, knees tracking over the feet, heels flat, both arms straight out in front at shoulder height, trunk leaning slightly forward with a flat back",
     "vue": "profil"
   },
   "cat-camel": {
-    "pose": "doing the cat position of cat-camel on a black exercise mat: on all fours with hands under the shoulders and knees under the hips, back rounded up toward the ceiling, chin tucked toward the chest, head hanging relaxed, arms straight",
-    "vue": "profil"
+    "pose": "performing the cat position of the cat-camel on a black exercise mat: on all fours with the hands under the shoulders and the knees under the hips, arms straight, the whole back rounded up toward the ceiling like an arch, chin tucked toward the chest, head hanging relaxed between the arms, tops of the feet flat on the mat",
+    "vue": "profil",
+    "mannequin": true
   },
   "worlds-greatest-stretch": {
     "pose": "doing the world's greatest stretch on a black exercise mat: long lunge with the right foot forward and the right knee bent at 90 degrees, left leg stretched back, left hand on the floor inside the right foot, trunk rotated to the right with the right arm reaching straight up, eyes following the right hand",
@@ -69,16 +71,18 @@
     "vue": "profil"
   },
   "livre-ouvert": {
-    "pose": "doing an open book rotation on a black exercise mat: lying on the left side with both knees bent at 90 degrees and stacked, left arm straight on the floor in front, right arm opened wide behind to the right with the chest turned up toward the ceiling, head following the right hand",
-    "vue": "trois-quarts"
+    "pose": "doing an open book thoracic rotation, photographed from directly above: lying on his left side on a black exercise mat, both knees bent at 90 degrees and stacked on top of each other, left arm straight on the floor in front of the chest, right arm opened wide behind him resting on the floor, chest turned up toward the ceiling, head turned to follow the right hand",
+    "vue": "dessus",
+    "mannequin": true
   },
   "rotations-thoraciques-quadrupedie": {
     "pose": "doing a thoracic rotation on all fours on a black exercise mat: left hand flat on the floor under the left shoulder, knees under the hips, right hand behind the head, right elbow opened up toward the ceiling with the chest turned to the right, eyes following the elbow",
     "vue": "trois-quarts"
   },
   "extension-thoracique-rouleau": {
-    "pose": "doing a thoracic extension on a black foam roller: lying on the back with the black foam roller across under the shoulder blades, feet flat on the floor with knees bent, arms crossed over the chest, upper back gently arched over the roller, hips on the floor, head lifted slightly in line",
-    "vue": "profil"
+    "pose": "performing a thoracic extension on a black foam roller on a black exercise mat: lying on his back with the roller placed across under the shoulder blades, hips resting on the mat, knees bent with the feet flat, arms crossed over the chest, upper back gently arching back over the roller, head relaxed slightly back",
+    "vue": "profil",
+    "mannequin": true
   },
   "glissements-muraux": {
     "pose": "doing a wall slide: standing with the back, head and hips against a plain white wall, feet a few centimeters from the wall, knees slightly bent, both arms raised in a high V shape with elbows, wrists and backs of the hands all touching the wall, ribs down",
@@ -86,23 +90,26 @@
   },
   "cercles-epaules": {
     "pose": "doing shoulder rolls: standing upright facing the camera, arms hanging straight and relaxed by his sides, both shoulders lifted high up toward the ears in a strong shrug, neck long, looking straight ahead",
-    "vue": "face"
+    "vue": "face",
+    "mannequin": true
   },
   "cercles-poignets": {
     "pose": "doing wrist circles: standing tall with the right arm straight out in front at chest height, fingers open and relaxed, the right hand bent sideways at the wrist in the middle of a circle, the left arm relaxed at his side",
     "vue": "trois-quarts"
   },
   "rentrer-menton": {
-    "pose": "doing a chin tuck: standing tall in profile, eyes looking straight ahead and level, the head glided straight backward so the chin is pulled in and a double chin appears, back of the neck long, shoulders relaxed and low",
-    "vue": "profil"
+    "pose": "performing a chin tuck: standing with his back and the back of his head against a plain wall, looking straight ahead at eye level, the head pulled straight back so the chin makes a slight double chin without tilting down, one index finger lightly on the chin, jaw relaxed, shoulders relaxed",
+    "vue": "profil",
+    "mannequin": true
   },
   "cercles-hanches": {
     "pose": "doing a hip circle: standing on the left leg with the knee soft, left hand resting on a plain white wall, right knee lifted to hip height and opened out to the right side, right lower leg hanging, trunk upright and still, hips level",
     "vue": "trois-quarts"
   },
   "hanches-90-90": {
-    "pose": "sitting in the 90/90 hip position on a black mat: the right leg in front of him with the right thigh pointing forward and the right knee bent at 90 degrees, the shin across in front, the left leg out to the left side with the left thigh pointing sideways and the left knee bent at 90 degrees, the left shin pointing backward, torso upright, hands lightly on the floor",
-    "vue": "face"
+    "pose": "performing the 90/90 hip position on a black exercise mat: sitting on the floor, right thigh pointing forward with the knee bent 90 degrees and the right shin across in front of the hips, left thigh out to the left side with the knee bent 90 degrees and the left shin pointing backward, torso upright, both hands lightly on the floor beside the hips",
+    "vue": "trois-quarts",
+    "mannequin": true
   },
   "squat-profond-tenu": {
     "pose": "holding a deep squat: feet wider than the shoulders with toes turned out, hips down between the heels, heels flat, elbows pressing inside the knees, palms together in front of the chest, knees pushed out over the toes, trunk upright and long",
@@ -130,8 +137,9 @@
     "vue": "trois-quarts"
   },
   "etirement-pectoraux-porte": {
-    "pose": "holding a doorway chest stretch: standing in a doorway opening between plain white walls, both forearms flat vertically on each side of the frame with the elbows at shoulder height, right foot stepped forward, chest gently moving through the opening, back straight, head neutral",
-    "vue": "profil"
+    "pose": "performing a doorway chest stretch: standing in the opening of a plain white doorway, left foot stepped forward, both forearms pressed vertically against each side of the door frame with the elbows bent 90 degrees at shoulder height, chest gently moving forward through the opening, back straight, head neutral",
+    "vue": "trois-quarts",
+    "mannequin": true
   },
   "etirement-grand-dorsal": {
     "pose": "holding a wall lat stretch: both hands flat on a plain white wall slightly wider than the shoulders, feet stepped back, arms straight, hips pushed back and trunk lowered to a flat horizontal back, chest pressed gently down toward the floor, head between the arms, knees slightly bent",
@@ -150,8 +158,9 @@
     "vue": "trois-quarts"
   },
   "etirement-avant-bras": {
-    "pose": "holding a wrist flexor stretch: standing tall with the right arm straight out in front at chest height, palm facing up, fingers pointing down toward the floor, the left hand gently pulling the right fingers back toward the body, elbow straight, shoulder relaxed",
-    "vue": "profil"
+    "pose": "holding a forearm flexor stretch: standing tall, left arm straight out in front at shoulder height with the elbow locked, palm facing forward and fingers pointing down to the floor, the right hand gently pulling the left fingers back toward the body, shoulders relaxed",
+    "vue": "profil",
+    "mannequin": true
   },
   "etirement-trapezes-cou": {
     "pose": "holding a neck and trapezius stretch: standing tall, head tilted to the right with the right ear moving toward the right shoulder, the right hand resting lightly on the left side of the head without pulling, left shoulder kept low, left arm hanging, trunk upright",
@@ -162,8 +171,9 @@
     "vue": "profil"
   },
   "rotation-lombaire-allonge": {
-    "pose": "holding a lying spinal twist on a black mat: lying on his back with both arms stretched out to the sides on the mat in a T, both knees bent together and dropped to his right side resting on the mat, both shoulders flat on the mat, head turned to the left",
-    "vue": "trois-quarts"
+    "pose": "holding a lying spinal twist, photographed from directly above: lying on his back on a black exercise mat, both arms stretched out to the sides on the floor in a T, both shoulders flat, both knees bent together and dropped to his left side resting on the floor, head turned to the right",
+    "vue": "dessus",
+    "mannequin": true
   },
   "etirement-ischio-jambiers": {
     "pose": "holding a lying hamstring stretch on a black exercise mat: lying on his back, left leg straight on the mat, right leg raised fully straight toward the ceiling with the knee locked, both hands holding a strap around the right foot, head on the mat",
@@ -195,12 +205,14 @@
     "mannequin": true
   },
   "etirement-mollets-mur": {
-    "pose": "holding a wall calf stretch: both hands flat on a plain white wall at chest height, left foot forward with the left knee bent, right leg straight behind with the right heel flat on the floor and the toes pointing forward, body forming one straight line from head to right heel",
-    "vue": "profil"
+    "pose": "performing a standing calf stretch against a wall: both hands flat on the wall at shoulder height, the front knee bent, the back leg straight with the back heel flat on the floor and the back foot pointing straight ahead, body leaning forward in one straight line from the back heel to the head",
+    "vue": "profil",
+    "mannequin": true
   },
   "etirement-soleaire": {
-    "pose": "holding a soleus stretch against a white wall: both hands on the wall, right foot forward, left foot back with the left heel flat on the floor, both knees clearly bent, hips low, torso upright",
-    "vue": "profil"
+    "pose": "performing a soleus stretch standing: a short step with one foot in front of the other, both heels flat on the floor, both knees bent so that the back knee moves forward over the back foot, torso slightly forward, both hands resting on the front thigh",
+    "vue": "profil",
+    "mannequin": true
   },
   "etirement-releveurs-pied": {
     "pose": "doing a standing shin stretch next to a white wall: left hand on the wall, right leg stepped back with the top of the right foot and the shoelaces lying flat on the floor, the sole of the right foot facing up, right knee bent and pushed gently forward, left leg almost straight",

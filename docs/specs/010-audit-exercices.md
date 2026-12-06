@@ -146,6 +146,14 @@ Le dessin (react-native-body-highlighter, MIT) n’a pas de zone propre pour plu
 - Bilan : 165 photos publiées sur 229 exercices.
 - Suite : dessiner un mannequin de pose (`poses.py`) pour chacun des 64 exercices restants, en commençant par ceux des programmes fournis (tractions, pompe large, goblet squat, gainage latéral, shrug) ; le texte seul échoue sur ces poses.
 
+## Mannequins de pose (6 décembre 2026)
+- 64 mannequins dessinés (`outils/photos/poses_lot1.py` à `poses_lot4.py`, fusionnés dans `POSES`) ; invites réécrites d’après le dessin, `"mannequin": true` ; vue « dessus » ajoutée pour les poses allongées en rotation.
+- Deux candidates par exercice (graines 22 et 91), relues une à une (sous-agents puis contrôle final sur planches).
+- **40 photos publiées** : `abduction-allonge`, `assis-debout-chaise`, `bird-dog`, `burpee`, `cat-camel`, `clamshell-mini-bande`, `curl-poulie-derriere`, `dead-bug`, `dips-assistes-elastique`, `ecarte-elastique-debout`, `ecarte-halteres`, `ecarte-incline-halteres`, `elevation-laterale-penchee-haltere`, `epaule-kettlebell`, `etirement-avant-bras`, `etirement-mollets-mur`, `etirement-pectoraux-porte`, `etirement-soleaire`, `extension-thoracique-rouleau`, `fente-bulgare-halteres`, `fente-marchee`, `gainage-lateral`, `gainage-lateral-genoux`, `hip-thrust-haltere`, `leg-curl-elastique`, `leg-curl-haltere`, `mollets-debout-haltere`, `nordic-inverse`, `pallof-press-elastique`, `pistol-squat-assiste`, `pompe-poirier-mur`, `pullover-haltere`, `pushdown-elastique`, `rotation-russe-haltere`, `rotations-tronc-debout`, `shrug-halteres`, `squat-espagnol`, `squat-saute`, `traction-neutre`, `traction-pronation`.
+- **24 toujours sans photo** (aucune candidate juste) : `cercles-epaules`, `curl-poignet-haltere`, `extension-triceps-nuque-haltere`, `face-pull-elastique`, `glissade-ischio`, `goblet-squat`, `hanches-90-90`, `hip-thrust-barre`, `livre-ouvert`, `mollets-assis-halteres`, `muscle-up`, `nordic-curl`, `oiseau-banc-incline`, `oiseau-halteres`, `pompe-diamant`, `pompe-large`, `rentrer-menton`, `rotation-lombaire-allonge`, `rowing-menton-halteres`, `tirage-vertical-poulie`, `traction-australienne`, `traction-negative`, `traction-scapulaire`, `traction-supination`. Causes : matériel mal rendu (barre de traction flottante ou traversant le corps, poteau au lieu d’une barre, poulie incohérente), position clé absente (homme simplement debout, haltères au ventre), vue du dessus impossible.
+- Bilan : 205 photos publiées sur 229 exercices.
+- Suite possible : retoucher ces 24 mannequins (barre de traction avec montants, banc de hip thrust perpendiculaire, mains en diamant de face) ou garder ces fiches sans photo.
+
 ## Hors périmètre
 - Vidéos, autres modèles que l’homme de référence, texturage 3D.
 

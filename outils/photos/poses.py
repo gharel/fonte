@@ -300,3 +300,10 @@ POSES: dict[str, dict] = {
     'burpee': {'derriere': [('tapis', 120, 900, 700)], 'articulations': {'hanche': (470, 560), 'epaule': (600, 520), 'cou': (620, 512), 'tete': (656, 494), 'coude_p': (626, 610), 'poignet_p': (640, 690), 'main_p': (676, 698), 'coude_l': (632, 608), 'poignet_l': (646, 688), 'main_l': (682, 696), 'genou_p': (560, 620), 'cheville_p': (470, 690), 'pied_p': (520, 704), 'genou_l': (566, 616), 'cheville_l': (476, 686), 'pied_l': (526, 700)}},
     'mollets-debout-haltere': {'derriere': [('marche', 420, 640, 650)], 'devant': [('haltere', 432, 414, 0)], 'articulations': {'tete': (435, 138), 'cou': (434, 180), 'epaule': (433, 202), 'hanche': (428, 352), 'coude_p': (436, 297), 'poignet_p': (436, 377), 'main_p': (436, 417), 'coude_l': (430, 297), 'poignet_l': (430, 377), 'main_l': (430, 417), 'genou_p': (428, 480), 'cheville_p': (428, 610), 'pied_p': (474, 648), 'genou_l': (412, 478), 'cheville_l': (410, 606), 'pied_l': (456, 646)}},
 }
+
+# Lots de poses ajoutés pour la spec 010 (un fichier par lot, fusionnés ici).
+for _lot in ('poses_lot1', 'poses_lot2', 'poses_lot3', 'poses_lot4'):
+    try:
+        POSES |= __import__(_lot).POSES_LOT
+    except ModuleNotFoundError:
+        pass

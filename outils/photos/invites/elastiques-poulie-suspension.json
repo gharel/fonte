@@ -9,8 +9,9 @@
     "mannequin": true
   },
   "ecarte-elastique-debout": {
-    "pose": "performing a standing band chest fly at the closed position: a long light blue resistance band anchored at shoulder height in a closed door behind him, split stance with one foot forward, arms extended in front of the chest at shoulder height with hands together, elbows slightly bent, band visibly stretched back to the door on both sides. The resistance band is one single continuous elastic strip from the anchor to his hands.",
-    "vue": "trois-quarts"
+    "pose": "performing a standing resistance band chest fly at the open position: standing facing the camera in a light split stance, a light blue resistance band passed across the upper back and held by an end in each hand, arms spread out to the sides at shoulder height with the elbows very slightly bent",
+    "vue": "face",
+    "mannequin": true
   },
   "rowing-elastique-assis": {
     "pose": "performing a seated band row at the end of the pull: sitting on a black exercise mat with legs straight, the middle of a long light blue resistance band around the soles of both feet, hands holding the band ends, elbows pulled back along the body, hands at the lower ribs, back straight and tall, band visibly stretched",
@@ -25,8 +26,9 @@
     "vue": "profil"
   },
   "face-pull-elastique": {
-    "pose": "performing a band face pull at the finish: facing a closed door with a light blue resistance band anchored at head height, both hands pulling the band ends to each side of the face, elbows high and wide at shoulder height, hands beside the ears, the band one continuous strip from the door to the hands. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
-    "vue": "trois-quarts"
+    "pose": "performing a band face pull at the finish: standing tall facing a wall where a light blue resistance band is anchored at face height, elbows raised high and wide at shoulder height, forearms pointing up, both hands holding the band ends beside the ears, band taut from the anchor to the hands, shoulders down, torso upright",
+    "vue": "trois-quarts",
+    "mannequin": true
   },
   "pull-apart-elastique": {
     "pose": "performing a band pull-apart at the end position: standing upright, a long light blue resistance band held in both hands, arms fully straight and spread wide at shoulder height, the stretched band touching the chest, shoulders low, shoulder blades squeezed together, no elbow bend",
@@ -59,8 +61,9 @@
     "vue": "profil"
   },
   "pushdown-elastique": {
-    "pose": "performing a standing band triceps pushdown at the bottom position: facing a closed door, a long light blue resistance band anchored at the top of the door and stretched down to both hands, elbows pinned against the ribs, arms fully straight pressed down beside the thighs, torso slightly forward. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
-    "vue": "profil"
+    "pose": "performing a resistance band triceps pushdown at the bottom position: standing facing a door, torso nearly upright, elbows pinned to the sides, arms fully straight pointing down with the hands beside the thighs, light blue resistance bands running up from both hands to an anchor at the top of the door",
+    "vue": "profil",
+    "mannequin": true
   },
   "kickback-elastique": {
     "pose": "performing a right-arm band triceps kickback at the end position: torso bent forward with a flat back, left foot forward on top of one end of a long light blue resistance band, right hand holding the other end, right upper arm tight against the flank, right arm straight back in line with the back, left hand on the left thigh. The resistance band is one single continuous elastic strip from the anchor to his hands.",
@@ -84,19 +87,21 @@
     "vue": "face"
   },
   "clamshell-mini-bande": {
-    "pose": "doing a clamshell with a light blue mini band above both knees: lying on his left side on a black mat, head on the left arm, hips and knees bent at 45 degrees, both feet together touching, the right knee opened upward like a clamshell while the feet stay together. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
-    "vue": "face"
+    "pose": "performing a clamshell with a mini resistance band: lying on his side on a black exercise mat, head on the lower arm, hips and knees bent at about 45 degrees, feet together, a light blue mini loop band just above the knees, the top knee lifted open toward the ceiling like a shell while the feet stay touching",
+    "vue": "face",
+    "mannequin": true
   },
   "pallof-press-elastique": {
-    "pose": "performing a Pallof press at the extended position: standing sideways to a closed door, a long light blue resistance band anchored at chest height at his left side and visibly stretched, both hands clasped together with arms fully extended straight in front of the chest, hips and shoulders square to the front, knees slightly bent. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
-    "vue": "face"
+    "pose": "performing a Pallof press with a resistance band: standing facing the camera in an athletic stance, feet hip-width apart, knees slightly bent, both hands together in front of the chest holding a light blue resistance band anchored to a post on his left side at chest height, the band pulling sideways, torso square and not rotating",
+    "vue": "face",
+    "mannequin": true
   },
   "bucheron-elastique": {
     "pose": "performing a band wood chop at the end of the chop: a long light blue resistance band anchored at the top of a closed door on his left side, both hands clasped together pulled diagonally down to his right hip with nearly straight arms, torso rotated to the right, back foot pivoted, knees slightly bent, band visibly stretched",
     "vue": "trois-quarts"
   },
   "leg-curl-elastique": {
-    "pose": "performing a seated band leg curl: sitting upright on a black mat facing a white wall, hands on the mat beside the hips, a light blue resistance band anchored low on the wall and looped around the right ankle, the right knee sharply bent with the right heel pulled in next to the buttocks, the left leg straight on the mat. The resistance band is one single continuous elastic strip from the anchor to his hands.",
+    "pose": "performing a seated resistance band leg curl: sitting on a black exercise mat with the torso upright and hands on the floor behind him, a blue resistance band anchored low at the wall in front of him and looped around the right ankle, right knee bent bringing the heel toward the glutes, left leg straight on the mat",
     "vue": "profil",
     "mannequin": true
   },
@@ -106,16 +111,18 @@
     "mannequin": true
   },
   "squat-espagnol": {
-    "pose": "performing a Spanish squat hold: a long light blue resistance band looped behind both knees and stretched forward, tied off at knee height to a fixed anchor point in front of him, torso leaning back, shins vertical, thighs at about 90 degrees at the knee, hips low, feet flat shoulder-width apart, hands clasped in front of the chest. The resistance band is one single continuous elastic strip from the anchor to his hands.",
-    "vue": "profil"
+    "pose": "performing a Spanish squat hold: a blue resistance band tied around a vertical post in front of him at knee height and looped behind both knees, leaning back into the band, shins vertical, knees bent about 90 degrees, torso upright, arms crossed on the chest, feet flat on the floor",
+    "vue": "profil",
+    "mannequin": true
   },
   "traction-assistee-elastique": {
     "pose": "performing a band-assisted pull-up at the top position: hanging from a black pull-up bar with an overhand grip slightly wider than the shoulders, chin above the bar, elbows pointing down, a long light blue resistance band looped around the bar and under one bent knee, the other leg bent behind, body still. His chin is clearly higher than the bar and the bar is level with his collarbones.",
     "vue": "profil"
   },
   "dips-assistes-elastique": {
-    "pose": "performing a band-assisted dip at the bottom position: hands gripping black parallel dip bars, elbows bent about 90 degrees close to the body, shoulders low, torso leaning slightly forward, both knees bent and resting in a long light blue resistance band stretched between the two bars below him. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
-    "vue": "trois-quarts"
+    "pose": "performing a band-assisted dip at the bottom position: hands gripping black parallel dip bars, elbows bent at 90 degrees and pointing back close to the body, shoulders low, torso leaning slightly forward, knees bent with the feet behind him, both knees resting in a light blue resistance band loop hanging from the bars under his knees",
+    "vue": "profil",
+    "mannequin": true
   },
   "elevation-laterale-poulie": {
     "pose": "performing a cable lateral raise: standing side-on to a grey cable machine, near hand holding the machine frame, the cable from the low pulley running behind his legs, hidden by them, to a single handle in his far hand, that arm raised out to the side at shoulder height with the elbow slightly bent",
@@ -123,8 +130,9 @@
     "mannequin": true
   },
   "tirage-vertical-poulie": {
-    "pose": "performing a lat pulldown at the bottom position: seated at a cable pulley machine with a straight bar attachment from the high pulley, hands gripping the bar overhand slightly wider than the shoulders, bar pulled to the upper chest, elbows down toward the hips, chest lifted, torso leaning back slightly, cable taut",
-    "vue": "profil"
+    "pose": "performing a lat pulldown at the bottom position: seated at a cable machine with the thighs under the knee pad, feet flat, a straight bar attached to the high pulley cable, bar pulled down to the upper chest with an overhand grip, elbows driven down toward the hips, chest up, torso leaning back slightly",
+    "vue": "profil",
+    "mannequin": true
   },
   "rowing-assis-poulie": {
     "pose": "performing a seated cable row at the finish: sitting on a black mat on the floor facing a grey cable machine, feet against the machine footplate with the knees slightly bent, torso upright, both hands pulling a V handle attached to the low pulley cable to the belly, elbows pulled back past the torso",
@@ -150,7 +158,7 @@
     "mannequin": true
   },
   "curl-poulie-derriere": {
-    "pose": "performing a cable curl with the arm behind the body: standing with his back to a grey cable machine, right foot slightly forward, the cable running from the low pulley behind him to a single handle in his right hand, right elbow slightly behind the torso and bent at 90 degrees, palm facing up, left hand on the hip",
+    "pose": "performing a cable curl with the arm behind the body: standing upright with his back to a grey cable machine, right foot slightly forward, the cable running from the low pulley behind him to a single handle in his right hand, right elbow held slightly behind the torso and partly bent, palm facing forward, hand near the hip, left arm relaxed at the side",
     "vue": "profil",
     "mannequin": true
   },

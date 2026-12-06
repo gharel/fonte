@@ -51,7 +51,7 @@ describe('photos des exercices', () => {
   it('une description de pose par exercice, et aucune pour un exercice inconnu', () => {
     expect(Object.keys(invites).sort()).toEqual(EXERCICES.map((e) => e.id).sort());
     for (const [id, e] of Object.entries(invites)) {
-      expect(['profil', 'face', 'trois-quarts'], id).toContain(e.vue);
+      expect(['profil', 'face', 'trois-quarts', 'dessus'], id).toContain(e.vue);
       const mots = e.pose.split(/\s+/).length;
       expect(mots, id).toBeGreaterThanOrEqual(15);
       expect(mots, id).toBeLessThanOrEqual(80);
