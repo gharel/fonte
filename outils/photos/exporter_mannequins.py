@@ -56,5 +56,5 @@ def exporter() -> dict:
 
 if __name__ == '__main__':
     d = exporter()
-    SORTIE.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    SORTIE.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8', newline='')
     print(f'{len(d)} mannequins -> {SORTIE}')
