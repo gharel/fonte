@@ -1,4 +1,5 @@
 // Données de l’utilisateur (IndexedDB) et programmes. Référence : docs/PLAN.md § 8, § 9, § 11, § 12.
+import type { Mannequin } from './mannequin';
 import type { Materiel } from './types';
 
 export type EtatProbleme = 'en-cours' | 'ancien';
@@ -153,6 +154,14 @@ export interface Serie {
 export interface NotePerso {
   exerciceId: string;
   note: number;
+}
+
+/** Mannequin de pose retouché dans la fiche d’un exercice (spec 012). */
+export interface MannequinRetouche {
+  exerciceId: string;
+  mannequin: Mannequin;
+  /** Date de la retouche, ISO. */
+  date: string;
 }
 
 export const REGLAGES_DEFAUT: Reglages = {

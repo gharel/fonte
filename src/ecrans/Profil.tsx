@@ -3,13 +3,14 @@ import { bip, demanderNotifications, preparerSon } from '../app/alarme';
 import { annoncer } from '../app/annonces';
 import { Compteur, Interrupteur, ListeSources, MentionSante, Retour } from '../app/composants';
 import { Confirmation } from '../app/Dialogue';
-import { majProfil, notesPerso, PAR_ID, profil, programmesPerso, recharger, seanceEnCours, seances, series } from '../app/etat';
+import { effacerMannequins, importerMannequins, majProfil, mannequins, notesPerso, PAR_ID, profil, programmesPerso, recharger, seanceEnCours, seances, series } from '../app/etat';
 import { Icone, type NomIcone } from '../app/icones';
 import { aller, ancre, type PageProfil } from '../app/routage';
 import { dateLongue } from '../domaine/calendrier';
 import { GROUPES_MATERIEL, LIBELLES_MATERIEL } from '../domaine/materiel';
 import type { Objectif, ProblemeDeclare, Reglages } from '../domaine/modele';
 import { CRITERES, LIBELLES_CRITERES, POIDS, SEUILS } from '../domaine/notation';
+import { fichierMannequins, lireFichierMannequins } from '../domaine/mannequins-fichier';
 import { creerSauvegarde, lireSauvegarde, seriesEnCsv, type Sauvegarde } from '../domaine/sauvegarde';
 import { duree, nombre, pluriel } from '../domaine/texte';
 import type { Materiel } from '../domaine/types';
@@ -411,6 +412,7 @@ function PageSauvegarde() {
         seances: seances.value,
         series: series.value,
         notesPerso: [...notesPerso.value].map(([exerciceId, note]) => ({ exerciceId, note })),
+        mannequins: [...mannequins.value.values()],
       },
       Date.now(),
     );
@@ -526,6 +528,99 @@ function PageSauvegarde() {
             await recharger();
             annoncer('Données effacées.');
             aller('#accueil');
+          }}
+        />
+      )}
+    </section>
+  );
+}
+
+/* ---------- Mannequins retouchés (spec 012) ---------- */
+function PageMannequins() {
+  const fichier = useRef<HTMLInputElement>(null);
+  const [message, setMessage] = useState('');
+  const [effacer, setEffacer] = useState(false);
+  const n = mannequins.value.size;
+  const lire = async (f: File) => {
+    try {
+      const liste = lireFichierMannequins(await f.text(), new Set(PAR_ID.keys()));
+      await importerMannequins(liste);
+      setMessage(liste.length ? `${pluriel(liste.length, 'mannequin importé', 'mannequins importés')}.` : 'Aucun mannequin lisible dans ce fichier : rien n’a été modifié.');
+    } catch {
+      setMessage('Ce fichier n’est pas un export de mannequins de Fonte : rien n’a été modifié.');
+    }
+  };
+  return (
+    <section class="vue vue--etroite">
+      <Retour href="#profil">Profil</Retour>
+      <header class="entete">
+        <h1 tabIndex={-1}>Mannequins retouchés</h1>
+        <p class="ui-note">Les mannequins de pose guident la génération des photos des exercices. Retouchez-les depuis la fiche d’un exercice, puis exportez-les ici pour régénérer les photos.</p>
+      </header>
+      <section class="carte" aria-labelledby="titre-mq-exporter">
+        <h2 id="titre-mq-exporter">Exporter</h2>
+        <p class="ui-note">{n ? `${pluriel(n, 'mannequin retouché', 'mannequins retouchés')} sur cet appareil.` : 'Aucun mannequin retouché pour l’instant.'}</p>
+        <div class="actions">
+          <button
+            type="button"
+            class="ui-btn"
+            disabled={n === 0}
+            onClick={() => {
+              const f = fichierMannequins(mannequins.value.values(), (id) => PAR_ID.get(id)?.nom ?? id);
+              telecharger(`fonte-mannequins-${jourIso()}.json`, JSON.stringify(f, null, 1), 'application/json');
+              annoncer('Mannequins exportés.');
+            }}
+          >
+            <Icone nom="telecharger" />
+            Exporter les mannequins (JSON)
+          </button>
+        </div>
+        <p class="ui-note">Dans le dépôt : <code>python outils/photos/generer.py --retouches fichier.json</code> régénère leurs photos.</p>
+      </section>
+      <section class="carte" aria-labelledby="titre-mq-importer">
+        <h2 id="titre-mq-importer">Importer</h2>
+        <p class="ui-note">Ajoute les mannequins d’un export ; un mannequin déjà retouché sur cet appareil est remplacé.</p>
+        <input
+          ref={fichier}
+          type="file"
+          accept="application/json,.json"
+          class="visuellement-cache"
+          id="fichier-mannequins"
+          aria-label="Fichier de mannequins à importer"
+          tabIndex={-1}
+          onChange={(e) => {
+            const f = e.currentTarget.files?.[0];
+            e.currentTarget.value = '';
+            if (f) void lire(f);
+          }}
+        />
+        <button type="button" class="ui-btn ui-btn--outline" style={{ alignSelf: 'flex-start' }} onClick={() => fichier.current?.click()}>
+          <Icone nom="televerser" />
+          Choisir un fichier
+        </button>
+        {message && <p class="ui-note" role="status">{message}</p>}
+      </section>
+      {n > 0 && (
+        <section class="carte" aria-labelledby="titre-mq-effacer">
+          <h2 id="titre-mq-effacer">Tout effacer</h2>
+          <p class="ui-note">Chaque exercice retrouve son mannequin d’origine.</p>
+          <button type="button" class="ui-btn ui-btn--destructive" style={{ alignSelf: 'flex-start' }} onClick={() => setEffacer(true)}>
+            <Icone nom="poubelle" />
+            Effacer les mannequins retouchés
+          </button>
+        </section>
+      )}
+      {effacer && (
+        <Confirmation
+          titre="Effacer les mannequins retouchés ?"
+          texte={`${pluriel(n, 'mannequin retouché', 'mannequins retouchés')} seront supprimés de cet appareil.`}
+          action="Effacer"
+          destructive
+          onNon={() => setEffacer(false)}
+          onOui={async () => {
+            setEffacer(false);
+            await effacerMannequins();
+            annoncer('Mannequins effacés.');
           }}
         />
       )}
@@ -684,6 +779,8 @@ export function Profil({ page }: { page: PageProfil | undefined }) {
       return <PageReglages />;
     case 'sauvegarde':
       return <PageSauvegarde />;
+    case 'mannequins':
+      return <PageMannequins />;
     case 'methode':
       return <PageMethode />;
     case 'sources':
@@ -715,6 +812,12 @@ export function Profil({ page }: { page: PageProfil | undefined }) {
           icone="telecharger"
           titre="Sauvegarde"
           sous={p.derniereSauvegarde ? `Dernière le ${dateLongue(p.derniereSauvegarde)}` : 'Export, import, tout effacer'}
+        />
+        <Lien
+          href={ancre.profil('mannequins')}
+          icone="personne"
+          titre="Mannequins retouchés"
+          sous={mannequins.value.size ? pluriel(mannequins.value.size, 'mannequin retouché', 'mannequins retouchés') : 'Export pour régénérer les photos'}
         />
         <Lien href={ancre.profil('methode')} icone="niveaux" titre="Méthode de notation" sous="Cinq critères, tiers et études" />
         <Lien href={ancre.profil('sources')} icone="livre" titre="Sources" sous={pluriel(Object.keys(SOURCES).length, 'étude ou recommandation', 'études et recommandations')} />

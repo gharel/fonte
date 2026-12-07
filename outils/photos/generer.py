@@ -1,5 +1,7 @@
 # Photos des exercices (spec 006, ADR 0005) : génère les candidates manquantes dans brut/<id>-<graine>.png.
-# python outils/photos/generer.py [graine ...] [--ids id1,id2] ; Invoke doit écouter sur 127.0.0.1:9191.
+# python outils/photos/generer.py [graine ...] [--ids id1,id2] [--retouches fichier.json] ; Invoke doit écouter sur 127.0.0.1:9191.
+# --retouches : mannequins retouchés dans l’appli (Profil, Mannequins retouchés, spec 012) ; seuls leurs exercices sont générés,
+# avec le mannequin retouché comme référence, dans brut/<id>-retouche-<graine>.png.
 # La personne, la tenue, le fond et le style sont fixés ici une fois pour toutes ; la pose vient de invites/*.json.
 # « reference » (facultatif) : <id>-<graine> d'une photo retenue à modifier, pour les poses que le texte seul rate.
 # « mannequin » (facultatif) : la pose dessinée dans poses.py sert de référence (le plus fiable pour les poses difficiles).
@@ -39,11 +41,14 @@ def invite(entree: dict) -> str:
     return f"{STYLE} Photo of {HOMME}, {entree['pose'].rstrip('.')}. {VUES[entree['vue']]} {DECOR}"
 
 
+RETOUCHES: dict[str, dict] = {}
+
+
 def reference(id_: str, entree: dict) -> str | None:
     if entree.get('mannequin'):
         from mannequin import chemin, dessiner
         from poses import POSES
-        return str(dessiner(POSES[id_], chemin(id_)))
+        return str(dessiner(RETOUCHES.get(id_) or POSES[id_], chemin(id_)))
     return str(BRUT / f"{entree['reference']}.png") if entree.get('reference') else None
 
 
@@ -54,12 +59,23 @@ if __name__ == '__main__':
         i = args.index('--ids')
         ids = set(args[i + 1].split(','))
         del args[i : i + 2]
+    suffixe = ''
+    if '--retouches' in args:
+        from mannequin import retouches
+        i = args.index('--retouches')
+        RETOUCHES.update(retouches(args[i + 1]))
+        del args[i : i + 2]
+        ids = set(RETOUCHES) if ids is None else ids & set(RETOUCHES)
+        suffixe = '-retouche'
     graines = [int(a) for a in args] or [11]
     BRUT.mkdir(exist_ok=True)
     for id_, e in invites().items():
         if ids is not None and id_ not in ids:
             continue
+        if id_ in RETOUCHES:
+            # La vue et la pose viennent du mannequin retouché.
+            e = e | {'mannequin': True, 'vue': RETOUCHES[id_].get('vue', e['vue'])}
         for g in graines:
-            sortie = BRUT / f'{id_}-{g}.png'
+            sortie = BRUT / f'{id_}{suffixe}-{g}.png'
             if not sortie.exists():
                 generer(str(sortie), invite(e), g, reference=reference(id_, e))

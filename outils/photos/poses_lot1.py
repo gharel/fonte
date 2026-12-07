@@ -276,13 +276,8 @@ def _oiseau():
 
 
 def _planche_inclinee(a, b, long=26, pas=3):
-    """Coussin incliné dessiné en barres horizontales serrées, de a à b (points 2D)."""
-    n = max(1, int(hypot(b[0] - a[0], b[1] - a[1]) / pas))
-    out = []
-    for k in range(n + 1):
-        x, y = a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n
-        out.append(('barre', round(y), round(x - long / 2), round(x + long / 2)))
-    return out
+    """Coussin incliné de a à b (points 2D), large de long : accessoire « plan-incline » de mannequin.py."""
+    return [('plan-incline', round(a[0]), round(a[1]), round(b[0]), round(b[1]), long)]
 
 
 _po, _bo = _oiseau()

@@ -11,7 +11,7 @@ export const ONGLETS = [
 
 export type Onglet = (typeof ONGLETS)[number]['id'];
 
-export type PageProfil = 'materiel' | 'sante' | 'reglages' | 'sauvegarde' | 'apropos' | 'methode' | 'sources';
+export type PageProfil = 'materiel' | 'sante' | 'reglages' | 'sauvegarde' | 'mannequins' | 'apropos' | 'methode' | 'sources';
 
 export type Route =
   | { ecran: 'aujourdhui' }
@@ -23,7 +23,7 @@ export type Route =
   | { ecran: 'seance' }
   | { ecran: 'accueil' };
 
-const PAGES: readonly PageProfil[] = ['materiel', 'sante', 'reglages', 'sauvegarde', 'apropos', 'methode', 'sources'];
+const PAGES: readonly PageProfil[] = ['materiel', 'sante', 'reglages', 'sauvegarde', 'mannequins', 'apropos', 'methode', 'sources'];
 
 export function lireAncre(ancre: string): Route {
   const [tete = '', ...reste] = ancre.replace(/^#\/?/, '').split('/').map((p) => decodeURIComponent(p));

@@ -1,0 +1,459 @@
+// Mannequins de pose (spec 012) : le format de outils/photos/mannequin.py (repère 1024 × 768, sol à 712), retouchable.
+// Les articulations forment un arbre : un geste fait tourner une articulation et tout ce qui la suit autour de
+// l’articulation du dessus, qui reste fixe ; les longueurs ne changent donc jamais.
+
+export type Pt = [number, number];
+export type Vue = 'profil' | 'face' | 'trois-quarts' | 'dessus';
+export const VUES_EDITABLES: Vue[] = ['profil', 'face', 'dessus'];
+export const LARGEUR = 1024;
+export const HAUTEUR = 768;
+export const SOL = 712;
+
+export type Cote = 'p' | 'l';
+export type Partie = 'bras_l' | 'jambe_l' | 'buste' | 'jambe_p' | 'bras_p';
+export const PARTIES: Partie[] = ['bras_l', 'jambe_l', 'buste', 'jambe_p', 'bras_p'];
+export type Calque = Partie | `o:${number}`;
+
+export const TYPES_ACCESSOIRE = [
+  'tapis', 'banc', 'marche', 'chaise', 'mur', 'barre', 'poignees', 'barre-bout', 'barres-dips', 'anneaux',
+  'haltere', 'haltere-bout', 'disque', 'barre-face', 'ballon', 'elastique', 'cable', 'poulie', 'canape', 'porte', 'plan-incline',
+] as const;
+export type TypeAccessoire = (typeof TYPES_ACCESSOIRE)[number];
+/** Accessoire au format de mannequin.py : le type, puis ses valeurs (nombres, côté « g » ou « d », liste de points). */
+export type Accessoire = [TypeAccessoire, ...(number | string | Pt[])[]];
+
+type Role = 'x' | 'y' | 'r' | 'a' | 'cote' | 'pts';
+const ROLES: Record<TypeAccessoire, Role[]> = {
+  barre: ['y', 'x', 'x'], poignees: ['x', 'y'], 'barre-bout': ['x', 'y'], tapis: ['x', 'x', 'y'], banc: ['x', 'x', 'y'],
+  marche: ['x', 'x', 'y'], anneaux: ['x', 'y', 'r', 'x'], 'barres-dips': ['x', 'x', 'y'], haltere: ['x', 'y', 'a'],
+  'haltere-bout': ['x', 'y'], disque: ['x', 'y'], 'barre-face': ['y', 'x', 'x'], ballon: ['x', 'y', 'r'], chaise: ['x', 'x', 'y', 'cote'],
+  mur: ['x', 'cote'], porte: ['x', 'x'], elastique: ['pts'], cable: ['pts'], poulie: ['x', 'x'], canape: ['x', 'x'], 'plan-incline': ['x', 'y', 'x', 'y', 'r'],
+};
+export const NOMS_ACCESSOIRE: Record<TypeAccessoire, string> = {
+  tapis: 'Tapis', banc: 'Banc', marche: 'Marche', chaise: 'Chaise', mur: 'Mur', barre: 'Barre de traction', poignees: 'Poignées parallèles',
+  'barre-bout': 'Barre sur montant', 'barres-dips': 'Barres à dips', anneaux: 'Anneaux', haltere: 'Haltère', 'haltere-bout': 'Haltère vu en bout',
+  disque: 'Barre chargée, de profil', 'barre-face': 'Barre chargée, de face', ballon: 'Ballon', elastique: 'Élastique', cable: 'Câble',
+  poulie: 'Poulie', canape: 'Canapé', porte: 'Porte', 'plan-incline': 'Dossier incliné',
+};
+
+export interface Mannequin {
+  vue: Vue;
+  /** Côté du ventre : +1 à droite du sens bassin vers épaules (debout, regard vers la droite de l’image), −1 de l’autre. */
+  avant: 1 | -1;
+  /** Tête tournée vers l’arrière du corps. */
+  regard?: -1;
+  articulations: Record<string, Pt>;
+  objets: Accessoire[];
+  /** Ordre de dessin, du dessous vers le dessus. */
+  ordre: Calque[];
+  /** Largeur du buste de profil (84 par défaut). */
+  largeur?: number;
+}
+
+const RAD = Math.PI / 180;
+const r1 = (v: number) => Math.round(v * 10) / 10;
+/** Point d’une articulation (l’origine si elle manque : un mannequin vérifié les a toutes). */
+export const pt = (a: Record<string, Pt>, k: string): Pt => a[k] ?? [0, 0];
+export const cap = (p: Pt, q: Pt) => Math.atan2(q[1] - p[1], q[0] - p[0]) / RAD;
+export const norm = (x: number) => ((((x + 180) % 360) + 360) % 360) - 180;
+const tournerPt = (p: Pt, c: Pt, deg: number): Pt => {
+  const a = deg * RAD;
+  const dx = p[0] - c[0];
+  const dy = p[1] - c[1];
+  return [r1(c[0] + dx * Math.cos(a) - dy * Math.sin(a)), r1(c[1] + dx * Math.sin(a) + dy * Math.cos(a))];
+};
+
+// ───────────── Squelette
+
+export const ARTICULATIONS_BASE = ['hanche', 'epaule', 'cou', 'tete', ...(['p', 'l'] as const).flatMap((c) => [`coude_${c}`, `poignet_${c}`, `main_${c}`, `genou_${c}`, `cheville_${c}`, `pied_${c}`])];
+export const ARTICULATIONS_FACE = ['epaule_p', 'epaule_l', 'hanche_p', 'hanche_l'];
+
+/** Articulation du dessus (autour de laquelle tourne celle-ci), ou null pour le bassin. */
+export function parent(nom: string, arts: Record<string, Pt>): string | null {
+  const c = nom.slice(-1);
+  const de = (k: string, sinon: string) => (arts[`${k}_${c}`] ? `${k}_${c}` : sinon);
+  if (nom === 'hanche') return null;
+  if (nom === 'epaule' || nom === 'hanche_p' || nom === 'hanche_l') return 'hanche';
+  if (nom === 'epaule_p' || nom === 'epaule_l' || nom === 'cou') return 'epaule';
+  if (nom === 'tete') return 'cou';
+  if (nom.startsWith('coude')) return de('epaule', 'epaule');
+  if (nom.startsWith('poignet')) return `coude_${c}`;
+  if (nom.startsWith('main')) return `poignet_${c}`;
+  if (nom.startsWith('genou')) return de('hanche', 'hanche');
+  if (nom.startsWith('cheville')) return `genou_${c}`;
+  if (nom.startsWith('pied')) return `cheville_${c}`;
+  return 'hanche';
+}
+
+/** L’articulation et tout ce qui la suit. */
+export function descendants(nom: string, arts: Record<string, Pt>): string[] {
+  const r = [nom];
+  for (let i = 0; i < r.length; i++) for (const k of Object.keys(arts)) if (!r.includes(k) && parent(k, arts) === r[i]) r.push(k);
+  return r;
+}
+
+const avecPoints = (m: Mannequin, f: (k: string, p: Pt) => Pt, quels?: string[]): Mannequin => ({
+  ...m,
+  articulations: Object.fromEntries(Object.entries(m.articulations).map(([k, p]) => [k, !quels || quels.includes(k) ? f(k, p) : p])),
+});
+
+/** Tourne l’articulation vers le point visé autour de celle du dessus ; le bassin déplace toute la personne. */
+export function pivoter(m: Mannequin, nom: string, vers: Pt): Mannequin {
+  const a = m.articulations;
+  const p = a[nom];
+  if (!p) return m;
+  const pere = parent(nom, a);
+  if (!pere) {
+    const dx = vers[0] - p[0];
+    const dy = vers[1] - p[1];
+    return avecPoints(m, (_, q) => [r1(q[0] + dx), r1(q[1] + dy)]);
+  }
+  const c = pt(a, pere);
+  if (Math.hypot(vers[0] - c[0], vers[1] - c[1]) < 1) return m;
+  const d = norm(cap(c, vers) - cap(c, p));
+  return avecPoints(m, (_, q) => tournerPt(q, c, d), descendants(nom, a));
+}
+
+/** Tourne toute la personne autour du bassin. */
+export function tournerPersonne(m: Mannequin, d: number): Mannequin {
+  const c = pt(m.articulations, 'hanche');
+  return avecPoints(m, (_, q) => tournerPt(q, c, d));
+}
+
+export const retournerTete = (m: Mannequin): Mannequin => {
+  const r = { ...m };
+  if (m.regard) delete r.regard;
+  else r.regard = -1;
+  return r;
+};
+export const inverserAvant = (m: Mannequin): Mannequin => ({ ...m, avant: m.avant === 1 ? -1 : 1 });
+
+/** Pointe du nez : sur le bord de la tête, devant le visage (de profil seulement). */
+export function nez(m: Mannequin): Pt | null {
+  if (m.vue === 'face' || m.vue === 'dessus') return null;
+  const t = pt(m.articulations, 'tete');
+  const h = cap(pt(m.articulations, 'cou'), t);
+  const s = m.avant * (m.regard ?? 1);
+  return [r1(t[0] + 42 * Math.cos((h + s * 90) * RAD)), r1(t[1] + 42 * Math.sin((h + s * 90) * RAD))];
+}
+
+// ───────────── Amplitudes (vue de profil)
+
+export type Genre = 'hanche' | 'genou' | 'cheville' | 'epaule' | 'coude' | 'poignet' | 'cou';
+export type Jointure = `${Exclude<Genre, 'cou'>}_${Cote}` | 'cou';
+export const LIMITES: Record<Genre, [number, number]> = {
+  hanche: [-100, 175], genou: [-5, 165], cheville: [0, 125], epaule: [-80, 200], coude: [-10, 160], poignet: [-95, 95], cou: [-75, 65],
+};
+export const JOINTURES: Jointure[] = [...(['p', 'l'] as const).flatMap((c) => (['hanche', 'genou', 'cheville', 'epaule', 'coude', 'poignet'] as const).map((g) => `${g}_${c}` as Jointure)), 'cou'];
+const genre = (j: Jointure) => j.replace(/_[pl]$/, '') as Genre;
+
+/** Segments d’une jointure : sommet, bout du segment amont, bout du segment aval (le point qu’on tourne), signe de la flexion. */
+function segments(m: Mannequin, j: Jointure): { o: Pt; amont: Pt; bout: string; k: number } | null {
+  const a = m.articulations;
+  const c = j.slice(-1);
+  const g = genre(j);
+  const s = m.avant;
+  switch (g) {
+    case 'hanche':
+      return { o: pt(a, 'hanche'), amont: pt(a, 'epaule'), bout: `genou_${c}`, k: -s };
+    case 'genou':
+      return { o: pt(a, `genou_${c}`), amont: pt(a, 'hanche'), bout: `cheville_${c}`, k: s };
+    case 'cheville':
+      return { o: pt(a, `cheville_${c}`), amont: pt(a, `genou_${c}`), bout: `pied_${c}`, k: -s };
+    case 'epaule':
+      return { o: pt(a, 'epaule'), amont: [2 * pt(a, 'epaule')[0] - pt(a, 'hanche')[0], 2 * pt(a, 'epaule')[1] - pt(a, 'hanche')[1]], bout: `coude_${c}`, k: -s };
+    case 'coude':
+      return { o: pt(a, `coude_${c}`), amont: pt(a, 'epaule'), bout: `poignet_${c}`, k: -s };
+    case 'poignet':
+      return { o: pt(a, `poignet_${c}`), amont: pt(a, `coude_${c}`), bout: `main_${c}`, k: -s };
+    case 'cou':
+      return { o: pt(a, 'cou'), amont: pt(a, 'hanche'), bout: 'tete', k: s };
+  }
+}
+
+/** Angle de la jointure, flexion positive (genou : vers l’arrière), ou null hors de la vue de profil. */
+export function angleDe(m: Mannequin, j: Jointure): number | null {
+  if (m.vue !== 'profil' || m.articulations.epaule_p) return null;
+  const x = segments(m, j);
+  const b = x && m.articulations[x.bout];
+  if (!x || !b) return null;
+  // Angle entre le prolongement du segment amont et le segment aval.
+  const v = x.k * norm(cap(x.o, b) - cap(x.amont, x.o));
+  const g = genre(j);
+  const min = g === 'epaule' ? LIMITES.epaule[0] : g === 'hanche' || g === 'cou' || g === 'poignet' ? -180 : -90;
+  return v < min ? v + 360 : v;
+}
+
+export function horsLimites(m: Mannequin): { j: Jointure; angle: number; bout: string }[] {
+  return JOINTURES.flatMap((j) => {
+    const v = angleDe(m, j);
+    if (v === null) return [];
+    const [min, max] = LIMITES[genre(j)];
+    return v < min - 0.5 || v > max + 0.5 ? [{ j, angle: Math.round(v), bout: segments(m, j)?.bout ?? 'tete' }] : [];
+  });
+}
+
+/** Ramène une jointure dans ses bornes : son bout et tout ce qui le suit tournent autour d’elle. */
+export function bornerJointure(m: Mannequin, j: Jointure): Mannequin {
+  const v = angleDe(m, j);
+  const x = segments(m, j);
+  if (v === null || !x) return m;
+  const [min, max] = LIMITES[genre(j)];
+  const e = Math.min(max, Math.max(min, v)) - v;
+  if (Math.abs(e) < 0.01) return m;
+  return avecPoints(m, (_, q) => tournerPt(q, x.o, e / x.k), descendants(x.bout, m.articulations));
+}
+
+/** Après un geste : seules les jointures que le geste a changées sont ramenées dans leurs bornes. */
+export function borner(avant: Mannequin, apres: Mannequin): Mannequin {
+  let q = apres;
+  for (const j of JOINTURES) {
+    const v0 = angleDe(avant, j);
+    const v1 = angleDe(q, j);
+    if (v1 === null || (v0 !== null && Math.abs(norm(v1 - v0)) < 0.01)) continue;
+    q = bornerJointure(q, j);
+  }
+  return q;
+}
+
+// ───────────── Calques
+
+export function deplacerCalque(ordre: Calque[], i: number, sens: 1 | -1): Calque[] {
+  const j = i + sens;
+  if (i < 0 || j < 0 || j >= ordre.length) return ordre;
+  const l = [...ordre];
+  const x = l[i];
+  const y = l[j];
+  if (x === undefined || y === undefined) return ordre;
+  [l[i], l[j]] = [y, x];
+  return l;
+}
+
+// ───────────── Vues
+
+const ECART = { epaule: 48, hanche: 26 };
+
+/** Change de vue : de face et de dessus, épaules et hanches gauche et droite ; de profil, un seul point chacune. */
+export function changerVue(m: Mannequin, vue: Vue): Mannequin {
+  if (vue === m.vue) return m;
+  const a = m.articulations;
+  let r: Mannequin = { ...m, vue };
+  const cotes = vue === 'face' || vue === 'dessus';
+  if (cotes && !a.epaule_p) {
+    for (const [base, e] of Object.entries(ECART) as ['epaule' | 'hanche', number][])
+      for (const [c, s] of [['p', -1], ['l', 1]] as const) {
+        const pts = { ...r.articulations, [`${base}_${c}`]: [r1(pt(a, base)[0] + s * e), pt(a, base)[1]] as Pt };
+        r = { ...r, articulations: pts };
+        const premier = base === 'epaule' ? `coude_${c}` : `genou_${c}`;
+        r = avecPoints(r, (_, q) => [r1(q[0] + s * e), q[1]], descendants(premier, r.articulations));
+      }
+  } else if (!cotes && vue !== 'trois-quarts' && a.epaule_p) {
+    for (const base of ['epaule', 'hanche'] as const)
+      for (const c of ['p', 'l'] as const) {
+        const cote = r.articulations[`${base}_${c}`];
+        if (!cote) continue;
+        const dx = pt(a, base)[0] - cote[0];
+        const dy = pt(a, base)[1] - cote[1];
+        const premier = base === 'epaule' ? `coude_${c}` : `genou_${c}`;
+        r = avecPoints(r, (_, q) => [r1(q[0] + dx), r1(q[1] + dy)], descendants(premier, r.articulations));
+        const retire = `${base}_${c}`;
+        r = { ...r, articulations: Object.fromEntries(Object.entries(r.articulations).filter(([k]) => k !== retire)) };
+      }
+  }
+  return r;
+}
+
+// ───────────── Accessoires
+
+const nombre = (v: unknown, d = 0) => (typeof v === 'number' ? v : d);
+
+/** Valeurs d’un accessoire, nommées par rôle (x1, x2, y, r, a, cote, pts). */
+function lire(o: Accessoire): { xs: number[]; ys: number[]; y?: number; r?: number; a?: number; cote?: string; pts?: Pt[] } {
+  const roles = ROLES[o[0]];
+  const v: ReturnType<typeof lire> = { xs: [], ys: [] };
+  roles.forEach((role, i) => {
+    const x = o[i + 1];
+    if (x === undefined) return;
+    if (role === 'x') v.xs.push(nombre(x));
+    else if (role === 'y') {
+      v.ys.push(nombre(x));
+      v.y ??= nombre(x);
+    }
+    else if (role === 'r') v.r = nombre(x);
+    else if (role === 'a') v.a = nombre(x);
+    else if (role === 'cote') v.cote = String(x);
+    else v.pts = x as Pt[];
+  });
+  return v;
+}
+const ecrire = (o: Accessoire, f: (role: Role, v: number | string | Pt[], n: number) => number | string | Pt[]): Accessoire => {
+  const roles = ROLES[o[0]];
+  const vus: Partial<Record<Role, number>> = {};
+  return [o[0], ...o.slice(1).map((v, i) => {
+    const role = roles[i] ?? 'x';
+    const n = vus[role] ?? 0;
+    vus[role] = n + 1;
+    return f(role, v as number | string | Pt[], n);
+  })] as Accessoire;
+};
+
+export function nouvelAccessoire(t: TypeAccessoire): Accessoire {
+  const d: Record<TypeAccessoire, Accessoire> = {
+    tapis: ['tapis', 120, 900, 700], banc: ['banc', 300, 700, 560], marche: ['marche', 400, 600, 640], chaise: ['chaise', 600, 760, 560, 'd'],
+    mur: ['mur', 900, 'd'], barre: ['barre', 80, 40, 990], poignees: ['poignees', 520, 182], 'barre-bout': ['barre-bout', 700, 300],
+    'barres-dips': ['barres-dips', 340, 700, 430], anneaux: ['anneaux', 512, 300, 22], haltere: ['haltere', 600, 500, 0], 'haltere-bout': ['haltere-bout', 600, 500],
+    disque: ['disque', 600, 600], 'barre-face': ['barre-face', 300, 400, 624], ballon: ['ballon', 600, 620, 80],
+    elastique: ['elastique', [[400, 700], [500, 400]]], cable: ['cable', [[110, 690], [500, 470]]], poulie: ['poulie', 60, 160], canape: ['canape', 600, 980], porte: ['porte', 700, 860], 'plan-incline': ['plan-incline', 380, 560, 560, 380, 26],
+  };
+  return structuredClone(d[t]);
+}
+
+/** Accessoires tenus ou tendus (haltères, élastiques, câbles) : devant la personne ; le reste derrière. */
+const DEVANT = new Set<TypeAccessoire>(['haltere', 'haltere-bout', 'elastique', 'cable', 'anneaux', 'disque', 'barre-face']);
+
+export function ajouterAccessoire(m: Mannequin, o: Accessoire): Mannequin {
+  const objets = [...m.objets, o];
+  const c: Calque = `o:${objets.length - 1}`;
+  return { ...m, objets, ordre: DEVANT.has(o[0]) ? [...m.ordre, c] : [c, ...m.ordre] };
+}
+
+export function retirerAccessoire(m: Mannequin, i: number): Mannequin {
+  return {
+    ...m,
+    objets: m.objets.filter((_, n) => n !== i),
+    ordre: m.ordre.filter((c) => c !== `o:${i}`).map((c) => (c.startsWith('o:') && Number(c.slice(2)) > i ? (`o:${Number(c.slice(2)) - 1}` as Calque) : c)),
+  };
+}
+
+export const remplacerAccessoire = (m: Mannequin, i: number, o: Accessoire): Mannequin => ({ ...m, objets: m.objets.map((x, n) => (n === i ? o : x)) });
+
+export function deplacerAccessoire(o: Accessoire, dx: number, dy: number): Accessoire {
+  return ecrire(o, (role, v) => {
+    if (role === 'x') return r1(nombre(v) + dx);
+    if (role === 'y') return r1(nombre(v) + dy);
+    if (role === 'pts') return (v as Pt[]).map((p): Pt => [r1(p[0] + dx), r1(p[1] + dy)]);
+    return v;
+  });
+}
+
+/** Boîte [x0, y0, x1, y1] pour le toucher et le cadre de sélection. */
+export function boite(o: Accessoire): [number, number, number, number] {
+  const v = lire(o);
+  const [x1 = 0, x2 = x1] = v.xs;
+  const y = v.y ?? 0;
+  const r = v.r ?? 0;
+  switch (o[0]) {
+    case 'barre': return [x1, y - 8, x2, y + 8];
+    case 'poignees': return [x1 - 8, y - 60, x1 + 8, y];
+    case 'barre-bout': return [x1 - 12, y - 160, x1 + 30, SOL];
+    case 'tapis': return [x1, y - 22, x2 + 30, y + 8];
+    case 'banc': case 'marche': case 'barres-dips': return [x1, y - 8, x2, SOL];
+    case 'chaise': return [x1, y - 170, x2, SOL];
+    case 'anneaux': return [x1 - r, y - r - 30, x1 + r, y + r];
+    case 'haltere': return [x1 - 50, y - 50, x1 + 50, y + 50];
+    case 'haltere-bout': return [x1 - 24, y - 24, x1 + 24, y + 24];
+    case 'disque': return [x1 - 64, y - 64, x1 + 64, y + 64];
+    case 'barre-face': return [x1 - 54, y - 64, x2 + 54, y + 64];
+    case 'ballon': return [x1 - r, y - r, x1 + r, y + r];
+    case 'mur': return v.cote === 'd' ? [x1, 0, LARGEUR, SOL] : [0, 0, x1, SOL];
+    case 'porte': return [x1, 140, x2, 600];
+    case 'poulie': return [x1, 110, x2, SOL];
+    case 'canape': return [x1, 420, x2, SOL];
+    case 'plan-incline': {
+      const [y1 = 0, y2 = y1] = v.ys;
+      return [Math.min(x1, x2) - r / 2, Math.min(y1, y2) - 7, Math.max(x1, x2) + r / 2, Math.max(y1, y2) + 7];
+    }
+    case 'elastique': case 'cable': {
+      const p = v.pts ?? [];
+      return [Math.min(...p.map((q) => q[0])) - 10, Math.min(...p.map((q) => q[1])) - 10, Math.max(...p.map((q) => q[0])) + 10, Math.max(...p.map((q) => q[1])) + 10];
+    }
+  }
+}
+
+export function contient(o: Accessoire, p: Pt, marge = 6): boolean {
+  const [x0, y0, x1, y1] = boite(o);
+  return p[0] >= x0 - marge && p[0] <= x1 + marge && p[1] >= y0 - marge && p[1] <= y1 + marge;
+}
+
+/** Poignées : taille (deuxième x et hauteur, ou rayon), ou chaque point d’un élastique et d’un câble. */
+export function poignees(o: Accessoire): Pt[] {
+  const v = lire(o);
+  if (v.pts) return v.pts;
+  if (v.r !== undefined && o[0] !== 'plan-incline') return [[(v.xs[0] ?? 0) + v.r, v.y ?? 0]];
+  if (v.xs.length >= 2 && o[0] !== 'anneaux') {
+    return [[v.xs[1] ?? 0, v.ys[1] ?? v.y ?? boite(o)[1]]];
+  }
+  return [];
+}
+
+/** La poignée n tirée au point p. */
+export function tirerPoignee(o: Accessoire, n: number, p: Pt): Accessoire {
+  const v = lire(o);
+  if (v.pts) return ecrire(o, (role, x) => (role === 'pts' ? (x as Pt[]).map((q, i): Pt => (i === n ? [r1(p[0]), r1(p[1])] : q)) : x));
+  if (v.r !== undefined && o[0] !== 'plan-incline') {
+    const r = r1(Math.max(8, Math.hypot(p[0] - (v.xs[0] ?? 0), p[1] - (v.y ?? 0))));
+    return ecrire(o, (role, x) => (role === 'r' ? r : x));
+  }
+  return ecrire(o, (role, x, nx) => {
+    if (role === 'x' && nx === 1) return r1(o[0] === 'plan-incline' ? p[0] : Math.max((v.xs[0] ?? 0) + 20, p[0]));
+    if (role === 'y' && o[0] !== 'barre-face' && nx === v.ys.length - 1) return r1(Math.min(SOL - 10, Math.max(10, p[1])));
+    return x;
+  });
+}
+
+/** Tourne un haltère de d degrés ; retourne une chaise ou un mur. */
+export const peutTourner = (o: Accessoire) => o[0] === 'haltere';
+export const peutRetourner = (o: Accessoire) => o[0] === 'chaise' || o[0] === 'mur';
+export const tournerAccessoire = (o: Accessoire, d: number): Accessoire => ecrire(o, (role, x) => (role === 'a' ? r1(norm(nombre(x) + d)) : x));
+export const retournerAccessoire = (o: Accessoire): Accessoire => ecrire(o, (role, x) => (role === 'cote' ? (x === 'g' ? 'd' : 'g') : x));
+
+// ───────────── Mannequin de départ
+
+/** Personne debout de profil, regard vers la droite (mêmes longueurs que corps() de poses.py). */
+export function debout(): Mannequin {
+  const d = (p: Pt, a: number, l: number): Pt => [Math.round(p[0] + l * Math.sin(a * RAD)), Math.round(p[1] + l * Math.cos(a * RAD))];
+  const h: Pt = [500, 444];
+  const e = d(h, 180, 150);
+  const cou = d(e, 180, 22);
+  const a: Record<string, Pt> = { hanche: h, epaule: e, cou, tete: d(cou, 180, 42) };
+  for (const c of ['p', 'l']) {
+    const co = d(e, 0, 95);
+    const po = d(co, 0, 80);
+    a[`coude_${c}`] = co;
+    a[`poignet_${c}`] = po;
+    a[`main_${c}`] = d(po, 0, 40);
+    const ge = d(h, 0, 130);
+    const ch = d(ge, 0, 130);
+    a[`genou_${c}`] = ge;
+    a[`cheville_${c}`] = ch;
+    a[`pied_${c}`] = d(ch, 90, 62);
+  }
+  return { vue: 'profil', avant: 1, articulations: a, objets: [], ordre: [...PARTIES] };
+}
+
+// ───────────── Vérification (import)
+
+const fini = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) < 5000;
+const point = (p: unknown) => Array.isArray(p) && p.length === 2 && p.every(fini);
+
+export function accessoireValide(o: unknown): o is Accessoire {
+  if (!Array.isArray(o) || !(TYPES_ACCESSOIRE as readonly unknown[]).includes(o[0])) return false;
+  const roles = ROLES[o[0] as TypeAccessoire];
+  if (o.length - 1 > roles.length || o.length - 1 < roles.length - (o[0] === 'anneaux' ? 1 : 0)) return false;
+  return o.slice(1).every((v, i) => (roles[i] === 'cote' ? v === 'g' || v === 'd' : roles[i] === 'pts' ? Array.isArray(v) && v.length >= 2 && v.length <= 20 && v.every(point) : fini(v)));
+}
+
+export function mannequinValide(x: unknown): x is Mannequin {
+  if (!x || typeof x !== 'object') return false;
+  const m = x as Mannequin;
+  if (!(['profil', 'face', 'trois-quarts', 'dessus'] as unknown[]).includes(m.vue) || (m.avant !== 1 && m.avant !== -1)) return false;
+  if (m.regard !== undefined && m.regard !== -1) return false;
+  if (m.largeur !== undefined && !fini(m.largeur)) return false;
+  if (!m.articulations || typeof m.articulations !== 'object') return false;
+  if (!ARTICULATIONS_BASE.every((k) => point(m.articulations[k]))) return false;
+  if (!Object.entries(m.articulations).every(([k, p]) => (ARTICULATIONS_BASE.includes(k) || ARTICULATIONS_FACE.includes(k)) && point(p))) return false;
+  if (!Array.isArray(m.objets) || m.objets.length > 30 || !m.objets.every(accessoireValide)) return false;
+  if (!Array.isArray(m.ordre)) return false;
+  const attendus = new Set<string>([...PARTIES, ...m.objets.map((_, i) => `o:${i}`)]);
+  return m.ordre.length === attendus.size && m.ordre.every((c) => attendus.delete(c));
+}

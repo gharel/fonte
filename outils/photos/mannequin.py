@@ -1,6 +1,7 @@
 # Mannequins de pose (spec 006, ADR 0005) : silhouette simple, dessinée d'après des articulations, donnée en image
 # de référence à l'édition FLUX (« transforme ce mannequin en photo réaliste ») pour les poses que le texte seul rate.
 # python outils/photos/mannequin.py <id> [...] | tout  ->  mannequins/<id>.png (hors Git, reproductible)
+# python outils/photos/mannequin.py --retouches fonte-mannequins-AAAA-MM-JJ.json [id ...]  ->  mannequins retouchés dans l'appli
 # Repère : 1024 x 768, sol des pieds vers y = 712. En profil, regard vers la droite ; « p » = membre côté appareil.
 # De face, « p » = côté gauche de l'image (bras droit de l'homme), avec epaule_p/epaule_l et hanche_p/hanche_l.
 import sys
@@ -128,24 +129,29 @@ def accessoires(d, liste):
             d.rectangle([x1 + 14, 380, x2 - 14, 640], fill=NOIR)
             for y in (130, 690):
                 d.ellipse([x1 + 10, y - 14, x1 + 38, y + 14], fill=NOIR)
+        elif t == 'plan-incline':  # dossier ou coussin incliné : x1, y1, x2, y2, largeur
+            x1, y1, x2, y2, larg = v
+            d.polygon([(x1 - larg / 2 - 7, y1 - 7), (x1 + larg / 2 + 7, y1 - 7), (x2 + larg / 2 + 7, y2 + 7), (x2 - larg / 2 - 7, y2 + 7)], fill=NOIR)
         elif t == 'canape':  # x1, x2
             x1, x2 = v
             d.rectangle([x1, 520, x2, 712], fill=(128, 128, 132))
             d.rectangle([x1, 420, x1 + 60, 712], fill=(118, 118, 122))
 
 
-def dessiner(pose: dict, sortie: Path) -> Path:
-    im = Image.new('RGB', (W, H), MUR)
-    d = ImageDraw.Draw(im)
-    d.rectangle([0, HORIZON, W, H], fill=SOL)
-    j = pose['articulations']
-    ombre = Image.new('L', (W, H), 0)
-    xs = [p[0] for p in j.values()]
-    ImageDraw.Draw(ombre).ellipse([min(xs) - 20, 706, max(xs) + 20, 730], fill=70)
-    im.paste((150, 150, 146), (0, 0), ombre.filter(ImageFilter.GaussianBlur(10)))
-    accessoires(d, pose.get('derriere', []))
-    _bras(d, j, 'l', PEAU_L)
-    _jambe(d, j, 'l', PEAU_L)
+def _nez(d, pose, j):
+    """Nez (mannequins retouchés dans l'appli, spec 012) : devant le visage, du côté du ventre ou dans le dos."""
+    from math import atan2, cos, radians, sin, degrees
+    if 'avant' not in pose or pose.get('vue', 'profil') in ('face', 'dessus'):
+        return
+    (x, y), (cx, cy) = j['tete'], j['cou']
+    a = radians(degrees(atan2(y - cy, x - cx)) + pose['avant'] * pose.get('regard', 1) * 90)
+    nx, ny = x + 42 * cos(a), y + 42 * sin(a)
+    mx, my = x + (nx - x) * 0.5, y + (ny - y) * 0.5
+    px, py = -(ny - y) * 0.22, (nx - x) * 0.22
+    d.polygon([(mx + px, my + py), (nx, ny), (mx - px, my - py)], fill=PEAU, outline=PEAU, width=8)
+
+
+def _buste(d, pose, j):
     if 'epaule_p' in j and 'epaule_l' in j:  # de face : buste en trapèze
         ep, el, hp, hl = j['epaule_p'], j['epaule_l'], j.get('hanche_p', j['hanche']), j.get('hanche_l', j['hanche'])
         d.polygon([(ep[0] - 14, ep[1] - 8), (el[0] + 14, el[1] - 8), (hl[0] + 18, hl[1]), (hp[0] - 18, hp[1])], fill=TSHIRT)
@@ -153,15 +159,44 @@ def dessiner(pose: dict, sortie: Path) -> Path:
     else:
         _membre(d, j['cou'], j['hanche'], pose.get('largeur', 84), TSHIRT)
     _membre(d, j['cou'], j['tete'], 26, PEAU)
+    _nez(d, pose, j)
     x, y = j['tete']
     d.ellipse([x - 34, y - 40, x + 34, y + 40], fill=PEAU)
     d.chord([x - 36, y - 44, x + 36, y + 30], 180, 360, fill=CHEVEUX)
-    _jambe(d, j, 'p', PEAU)
-    _bras(d, j, 'p', PEAU)
-    accessoires(d, pose.get('devant', []))
+
+
+def dessiner(pose: dict, sortie: Path) -> Path:
+    im = Image.new('RGB', (W, H), MUR)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, HORIZON, W, H], fill=SOL)
+    j = {k: tuple(v) for k, v in pose['articulations'].items()}
+    ombre = Image.new('L', (W, H), 0)
+    xs = [p[0] for p in j.values()]
+    ImageDraw.Draw(ombre).ellipse([min(xs) - 20, 706, max(xs) + 20, 730], fill=70)
+    im.paste((150, 150, 146), (0, 0), ombre.filter(ImageFilter.GaussianBlur(10)))
+    # Mannequin retouché dans l'appli (spec 012) : accessoires et parties dans l'ordre des calques.
+    ordre = pose.get('ordre') or ([f'o:{i}' for i in range(len(pose.get('derriere', [])))] + ['bras_l', 'jambe_l', 'buste', 'jambe_p', 'bras_p']
+                                  + [f'o:{len(pose.get("derriere", [])) + i}' for i in range(len(pose.get('devant', [])))])
+    objets = pose.get('objets') or (pose.get('derriere', []) + pose.get('devant', []))
+    for c in ordre:
+        if c.startswith('o:'):
+            accessoires(d, [tuple(objets[int(c[2:])])])
+        elif c == 'buste':
+            _buste(d, pose, j)
+        else:
+            (_bras if c.startswith('bras') else _jambe)(d, j, c[-1], PEAU if c.endswith('_p') else PEAU_L)
     sortie.parent.mkdir(exist_ok=True)
     im.filter(ImageFilter.GaussianBlur(1.2)).save(sortie)
     return sortie
+
+
+def retouches(fichier: str) -> dict[str, dict]:
+    """Mannequins retouchés exportés depuis l'appli (Profil, Mannequins retouchés), par exercice."""
+    import json
+    f = json.loads(Path(fichier).read_text(encoding='utf-8'))
+    if f.get('application') != 'fonte' or f.get('type') != 'mannequins-retouches':
+        raise SystemExit(f'{fichier} : ce n’est pas un export de mannequins de Fonte.')
+    return {m['exercice']: m['mannequin'] for m in f['mannequins']}
 
 
 def chemin(id_: str) -> Path:
@@ -172,6 +207,14 @@ if __name__ == '__main__':
     sys.path.insert(0, str(ICI))
     from poses import POSES  # noqa: E402
 
-    ids = list(POSES) if sys.argv[1:] == ['tout'] else sys.argv[1:]
+    args = sys.argv[1:]
+    poses = dict(POSES)
+    if '--retouches' in args:
+        i = args.index('--retouches')
+        r = retouches(args[i + 1])
+        del args[i : i + 2]
+        poses |= r
+        args = args or list(r)
+    ids = list(poses) if args == ['tout'] else args
     for id_ in ids:
-        print(dessiner(POSES[id_], chemin(id_)))
+        print(dessiner(poses[id_], chemin(id_)))

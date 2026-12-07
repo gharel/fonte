@@ -3,6 +3,7 @@ import { CarteMuscles } from '../app/CarteCorps';
 import { BarreDonnee, EncartsSante, ListeSources, PastilleTier, PhotoExercice, Refs } from '../app/composants';
 import { contexte, noter, PAR_ID, profil, series } from '../app/etat';
 import { Icone } from '../app/icones';
+import { SectionMannequin } from '../app/SectionMannequin';
 import { ancre } from '../app/routage';
 import { records } from '../domaine/force';
 import { LIBELLES_ATOUT, LIBELLES_CONTRAINTE, LIBELLES_MOUVEMENT, LIBELLES_MUSCLE, LIBELLES_NIVEAU_EXERCICE, LIBELLES_TYPE, SENS_TIER } from '../domaine/libelles';
@@ -239,6 +240,7 @@ export function FicheExercice({ ex }: { ex: Exercice }) {
               </p>
             )}
           </section>
+          <SectionMannequin ex={ex} />
           <section class="carte" aria-labelledby="titre-variantes">
             <h2 id="titre-variantes">Progression</h2>
             <Variantes titre="Plus facile" ids={ex.plusFacile} />

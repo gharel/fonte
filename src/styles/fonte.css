@@ -2127,3 +2127,108 @@ body {
 .proposer-correction a:hover {
   color: var(--primary);
 }
+
+/* ---------- Mannequins de pose (spec 012) ---------- */
+.mannequin-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mannequin,
+.editeur-mannequin__dessin svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+}
+.editeur-mannequin {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.editeur-mannequin__barre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.editeur-mannequin__dessin svg {
+  touch-action: none;
+  cursor: crosshair;
+}
+.editeur-mannequin__dessin svg:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.editeur-mannequin__point {
+  fill: #fff;
+  stroke: #18181a;
+  stroke-width: 3;
+  opacity: 0.85;
+}
+.editeur-mannequin__choix {
+  fill: none;
+  stroke: #18181a;
+  stroke-width: 5;
+}
+.editeur-mannequin__hors {
+  fill: none;
+  stroke: #c42b1c;
+  stroke-width: 5;
+  stroke-dasharray: 8 5;
+}
+.editeur-mannequin__objet rect {
+  fill: none;
+  stroke: #18181a;
+  stroke-width: 4;
+  stroke-dasharray: 12 8;
+}
+.editeur-mannequin__objet .editeur-mannequin__poignee {
+  fill: #fff;
+  stroke-dasharray: none;
+}
+.editeur-mannequin__bloc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.editeur-mannequin__calques {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.editeur-mannequin__calques li {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 6px;
+  border-radius: var(--radius-md);
+}
+.editeur-mannequin__calques li.actif {
+  background: var(--muted);
+}
+.editeur-mannequin__nom {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.editeur-mannequin__ajout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.editeur-mannequin__ajout .ui-select {
+  flex: 1 1 160px;
+  min-width: 0;
+}

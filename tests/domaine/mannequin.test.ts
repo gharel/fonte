@@ -1,0 +1,178 @@
+import { describe, expect, it } from 'vitest';
+import MANNEQUINS from '../../src/donnees/mannequins.json';
+import { PAR_ID } from '../../src/donnees/exercices';
+import {
+  ajouterAccessoire,
+  angleDe,
+  borner,
+  changerVue,
+  debout,
+  deplacerAccessoire,
+  deplacerCalque,
+  descendants,
+  horsLimites,
+  LIMITES,
+  mannequinValide,
+  nez,
+  nouvelAccessoire,
+  parent,
+  pivoter,
+  poignees,
+  pt,
+  retirerAccessoire,
+  retournerTete,
+  tirerPoignee,
+  tournerPersonne,
+  TYPES_ACCESSOIRE,
+  type Mannequin,
+  type Pt,
+} from '../../src/domaine/mannequin';
+import { fichierMannequins, lireFichierMannequins } from '../../src/domaine/mannequins-fichier';
+import { lireSauvegarde } from '../../src/domaine/sauvegarde';
+
+const TOUS = MANNEQUINS as unknown as Record<string, Mannequin>;
+const ecart = (p: Pt, q: Pt) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+/** Longueur de chaque segment (articulation → articulation du dessus). */
+const longueurs = (m: Mannequin) =>
+  Object.fromEntries(Object.keys(m.articulations).flatMap((k) => {
+    const p = parent(k, m.articulations);
+    return p ? [[k, ecart(pt(m.articulations, k), pt(m.articulations, p))]] : [];
+  }));
+
+describe('mannequins de poses.py dans l’appli', () => {
+  it('121 mannequins, tous valides, tous pour un exercice de la bibliothèque', () => {
+    expect(Object.keys(TOUS)).toHaveLength(121);
+    for (const [id, m] of Object.entries(TOUS)) {
+      expect(mannequinValide(m), id).toBe(true);
+      expect(PAR_ID.has(id), id).toBe(true);
+    }
+  });
+  it('deux bras et deux jambes complets : coude, poignet, main, genou, cheville, pied', () => {
+    for (const m of Object.values(TOUS))
+      for (const c of ['p', 'l']) for (const k of ['coude', 'poignet', 'main', 'genou', 'cheville', 'pied']) expect(m.articulations[`${k}_${c}`]).toBeDefined();
+  });
+});
+
+describe('gestes', () => {
+  const m = TOUS['goblet-squat'] ?? debout();
+
+  it('chaque geste garde les longueurs', () => {
+    const l0 = longueurs(m);
+    for (const [a, vers] of [['genou_p', [100, 100]], ['cheville_l', [900, 700]], ['main_p', [0, 0]], ['epaule', [800, 300]], ['tete', [600, 100]], ['pied_p', [500, 760]]] as [string, Pt][]) {
+      const l1 = longueurs(pivoter(m, a, vers));
+      for (const k of Object.keys(l0)) expect(l1[k]).toBeCloseTo(l0[k] ?? 0, 0);
+    }
+    const t = longueurs(tournerPersonne(m, 30));
+    for (const k of Object.keys(l0)) expect(t[k]).toBeCloseTo(l0[k] ?? 0, 0);
+  });
+
+  it('l’articulation du dessus reste fixe, la suite du membre suit', () => {
+    const r = pivoter(m, 'cheville_p', [100, 700]);
+    expect(r.articulations.genou_p).toEqual(m.articulations.genou_p);
+    expect(r.articulations.hanche).toEqual(m.articulations.hanche);
+    expect(r.articulations.pied_p).not.toEqual(m.articulations.pied_p);
+    expect(descendants('coude_p', m.articulations)).toEqual(['coude_p', 'poignet_p', 'main_p']);
+  });
+
+  it('le bassin déplace toute la personne', () => {
+    const r = pivoter(m, 'hanche', [600, 500]);
+    expect(r.articulations.hanche).toEqual([600, 500]);
+    expect(ecart(pt(r.articulations, 'tete'), pt(r.articulations, 'hanche'))).toBeCloseTo(ecart(pt(m.articulations, 'tete'), pt(m.articulations, 'hanche')), 0);
+  });
+
+  it('la tête se tourne vers l’arrière puis vers l’avant', () => {
+    const d = debout();
+    expect(nez(d)?.[0]).toBeGreaterThan(pt(d.articulations, 'tete')[0]);
+    expect(nez(retournerTete(d))?.[0]).toBeLessThan(pt(d.articulations, 'tete')[0]);
+    expect(retournerTete(retournerTete(d))).toEqual(d);
+  });
+});
+
+describe('amplitudes', () => {
+  const d = debout();
+  it('debout : hanche, genou, épaule, coude et cou à zéro, cheville à 90', () => {
+    expect(angleDe(d, 'hanche_p')).toBeCloseTo(0);
+    expect(angleDe(d, 'genou_p')).toBeCloseTo(0);
+    expect(angleDe(d, 'cheville_p')).toBeCloseTo(90);
+    expect(angleDe(d, 'epaule_p')).toBeCloseTo(0);
+    expect(angleDe(d, 'coude_p')).toBeCloseTo(0);
+    expect(angleDe(d, 'cou')).toBeCloseTo(0);
+    expect(horsLimites(d)).toEqual([]);
+  });
+  it('la flexion se mesure du côté du ventre', () => {
+    // Cuisse levée devant (regard vers la droite) : hanche fléchie à 90°.
+    const h = pt(d.articulations, 'hanche');
+    expect(angleDe(pivoter(d, 'genou_p', [h[0] + 100, h[1]]), 'hanche_p')).toBeCloseTo(90, 0);
+  });
+  it('un geste ne dépasse jamais une amplitude', () => {
+    const g = pt(d.articulations, 'genou_p');
+    // Genou plié vers l’avant, à l’envers : ramené à la borne.
+    const r = borner(d, pivoter(d, 'cheville_p', [g[0] + 100, g[1] + 20]));
+    const v = angleDe(r, 'genou_p') ?? NaN;
+    expect(v).toBeGreaterThanOrEqual(LIMITES.genou[0] - 0.5);
+    expect(horsLimites(r)).toEqual([]);
+  });
+  it('pas de mesure de face', () => {
+    expect(angleDe(changerVue(d, 'face'), 'genou_p')).toBeNull();
+  });
+});
+
+describe('calques, vues, accessoires', () => {
+  const d = debout();
+  it('monte et descend un calque', () => {
+    expect(deplacerCalque(d.ordre, 0, 1)[1]).toBe(d.ordre[0]);
+    expect(deplacerCalque(d.ordre, 0, -1)).toBe(d.ordre);
+  });
+  it('de face : épaules et hanches des deux côtés, longueurs des membres gardées ; retour en profil', () => {
+    const f = changerVue(d, 'face');
+    expect(f.articulations.epaule_p).toBeDefined();
+    expect(ecart(pt(f.articulations, 'epaule_p'), pt(f.articulations, 'coude_p'))).toBeCloseTo(ecart(pt(d.articulations, 'epaule'), pt(d.articulations, 'coude_p')), 0);
+    expect(mannequinValide(f)).toBe(true);
+    const p = changerVue(f, 'profil');
+    expect(p.articulations.epaule_p).toBeUndefined();
+    expect(p.articulations.coude_p).toEqual(d.articulations.coude_p);
+  });
+  it('chaque accessoire s’ajoute, se déplace, se règle et se retire', () => {
+    for (const t of TYPES_ACCESSOIRE) {
+      const a = ajouterAccessoire(d, nouvelAccessoire(t));
+      expect(mannequinValide(a), t).toBe(true);
+      const o = a.objets[0];
+      if (!o) throw new Error(t);
+      const dep = deplacerAccessoire(o, 10, 5);
+      expect(dep).not.toEqual(o);
+      const pg = poignees(dep);
+      const p0 = pg[0];
+      if (p0) expect(tirerPoignee(dep, 0, [p0[0] + 30, p0[1]])).not.toEqual(dep);
+      expect(retirerAccessoire(a, 0)).toEqual(d);
+    }
+  });
+  it('élastiques et câbles devant la personne, tapis derrière', () => {
+    expect(ajouterAccessoire(d, nouvelAccessoire('elastique')).ordre.at(-1)).toBe('o:0');
+    expect(ajouterAccessoire(d, nouvelAccessoire('tapis')).ordre[0]).toBe('o:0');
+  });
+  it('refuse un mannequin abîmé', () => {
+    expect(mannequinValide({ ...d, ordre: d.ordre.slice(1) })).toBe(false);
+    expect(mannequinValide({ ...d, objets: [['fusee', 1]] })).toBe(false);
+    const sans = Object.fromEntries(Object.entries(d.articulations).filter(([k]) => k !== 'genou_p'));
+    expect(mannequinValide({ ...d, articulations: sans })).toBe(false);
+  });
+});
+
+describe('fichier des mannequins retouchés', () => {
+  it('s’exporte, se relit, refuse un autre fichier', () => {
+    const r = [{ exerciceId: 'goblet-squat', mannequin: debout(), date: '2026-12-08T00:00:00.000Z' }];
+    const f = fichierMannequins(r, (id) => PAR_ID.get(id)?.nom ?? id);
+    expect(f).toMatchObject({ application: 'fonte', type: 'mannequins-retouches', version: 1 });
+    expect(f.mannequins[0]?.nom).toBe(PAR_ID.get('goblet-squat')?.nom);
+    expect(lireFichierMannequins(JSON.stringify(f), new Set(PAR_ID.keys()))).toEqual(r);
+    expect(lireFichierMannequins(JSON.stringify(f), new Set())).toEqual([]);
+    expect(() => lireFichierMannequins('{"application":"acro"}', new Set())).toThrow();
+  });
+  it('la sauvegarde complète garde les mannequins et refuse un mannequin abîmé', () => {
+    const base = { format: 1, application: 'fonte', exporteLe: '', profil: { id: 'profil', materiel: [], sante: [] }, programmes: [], seances: [], series: [], notesPerso: [] };
+    const ok = lireSauvegarde({ ...base, mannequins: [{ exerciceId: 'goblet-squat', mannequin: debout(), date: 'x' }] });
+    expect(ok.ok && ok.donnees.mannequins).toHaveLength(1);
+    expect(lireSauvegarde(base).ok).toBe(true);
+    expect(lireSauvegarde({ ...base, mannequins: [{ exerciceId: 'x', mannequin: {}, date: 'x' }] }).ok).toBe(false);
+  });
+});

@@ -1,6 +1,7 @@
 // Export et import des données (ADR 0002) : JSON versionné (format 1) et CSV des séries.
 import { PROBLEME_PAR_ID } from '../donnees/sante';
-import { profilDefaut, REGLAGES_DEFAUT, type NotePerso, type Profil, type Programme, type Seance, type Serie } from './modele';
+import { mannequinValide } from './mannequin';
+import { profilDefaut, REGLAGES_DEFAUT, type MannequinRetouche, type NotePerso, type Profil, type Programme, type Seance, type Serie } from './modele';
 import { MATERIELS, type Exercice } from './types';
 
 export const FORMAT = 1;
@@ -14,6 +15,8 @@ export interface Sauvegarde {
   seances: Seance[];
   series: Serie[];
   notesPerso: NotePerso[];
+  /** Mannequins retouchés (spec 012), facultatif : les sauvegardes plus anciennes n’en ont pas. */
+  mannequins?: MannequinRetouche[];
 }
 
 export function creerSauvegarde(d: Omit<Sauvegarde, 'format' | 'application' | 'exporteLe'>, maintenant: number): Sauvegarde {
@@ -73,6 +76,10 @@ export function lireSauvegarde(x: unknown): Resultat {
     if (!estObjet(n) || !estTexte(n.exerciceId) || !estNombre(n.note) || n.note < 0 || n.note > 10)
       return { ok: false, erreur: 'Sauvegarde refusée : une note personnelle est invalide.' };
 
+  const mannequins = x.mannequins === undefined ? [] : x.mannequins;
+  if (!Array.isArray(mannequins) || !mannequins.every((m) => estObjet(m) && estTexte(m.exerciceId) && typeof m.date === 'string' && mannequinValide(m.mannequin)))
+    return { ok: false, erreur: 'Sauvegarde refusée : un mannequin retouché est invalide.' };
+
   // Réglages ajoutés plus tard : les valeurs manquantes reprennent le défaut.
   const base = profilDefaut();
   const p = profil as unknown as Profil;
@@ -90,6 +97,7 @@ export function lireSauvegarde(x: unknown): Resultat {
       seances: seances as Seance[],
       series: series as Serie[],
       notesPerso: notesPerso as NotePerso[],
+      ...(x.mannequins === undefined ? {} : { mannequins: mannequins as MannequinRetouche[] }),
     },
   };
 }
