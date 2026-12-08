@@ -4,15 +4,15 @@ import { useMemo, useRef, useState } from 'preact/hooks';
 import {
   ajouterAccessoire,
   boite,
+  cadre,
+  deboutDepuis,
   borner,
   changerVue,
   contient,
   deplacerAccessoire,
   deplacerCalque,
-  HAUTEUR,
   horsLimites,
   inverserAvant,
-  LARGEUR,
   NOMS_ACCESSOIRE,
   nouvelAccessoire,
   peutRetourner,
@@ -78,6 +78,8 @@ export default function EditeurMannequin({ depart, nom, retouche, onEnregistrer,
   const [objet, setObjet] = useState<number | null>(null);
   const [ajout, setAjout] = useState<TypeAccessoire>('tapis');
   const [annonce, setAnnonce] = useState('');
+  // Cadre du dessin, fixé à l’ouverture pour que rien ne bouge pendant un geste ; « Recadrer » le recalcule.
+  const [vb, setVb] = useState(() => cadre(depart));
   const svg = useRef<SVGSVGElement>(null);
   const glisse = useRef<{ avant: Mannequin; objet?: { i: number; depart: Pt; poignee: number | null } } | null>(null);
   const m = h.present;
@@ -228,21 +230,25 @@ export default function EditeurMannequin({ depart, nom, retouche, onEnregistrer,
       <div class="editeur-mannequin__barre">
         <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" disabled={!h.passe.length} onClick={annuler}>Annuler le geste</button>
         <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" disabled={!h.futur.length} onClick={retablir}>Rétablir</button>
+        <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick={() => { const d = deboutDepuis(m); valider(m, d); setObjet(null); setVb(cadre(d)); }}><Icone nom="personne" />Défaut</button>
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick={() => setVb(cadre(m))}>Recadrer</button>
       </div>
       <fieldset class="champ-groupe">
         <legend class="ui-label">Vue</legend>
         <div class="ui-tabs ui-tabs--block ui-tabs--serre">
           {vues.map((v) => (
-            <button key={v} type="button" class="ui-tabs__trigger" aria-pressed={m.vue === v} onClick={() => { changer((x) => changerVue(x, v)); setObjet(null); }}>{NOM_VUE[v]}</button>
+            <button key={v} type="button" class="ui-tabs__trigger" aria-pressed={m.vue === v} onClick={() => { const d = changerVue(m, v); valider(m, d); setObjet(null); setVb(cadre(d)); }}>{NOM_VUE[v]}</button>
           ))}
         </div>
       </fieldset>
 
+      {/* Ordinateur : le dessin à gauche, toujours visible ; les réglages à droite. */}
+      <div class="editeur-mannequin__gauche">
       <div class="editeur-mannequin__dessin">
-        <svg ref={svg} viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`} tabindex={0} role="application" aria-roledescription="éditeur de mannequin" aria-describedby="aide-mannequin"
+        <svg ref={svg} viewBox={vb.join(' ')} tabindex={0} role="application" aria-roledescription="éditeur de mannequin" aria-describedby="aide-mannequin"
           aria-label={`Mannequin de ${nom}, ${sel ? NOMS_ACCESSOIRE[sel[0]] : nomArticulation(art, m.vue)} choisi`}
           onPointerDown={surAppui} onPointerMove={surGlisse} onPointerUp={surLache} onPointerCancel={surLache} onKeyDown={surTouche}>
-          <Scene m={m} />
+          <Scene m={m} vb={vb} />
           {articulations.map((a) => {
             const p = pt(m.articulations, a);
             return <circle key={a} cx={p[0]} cy={p[1]} r={a === 'hanche' ? 11 : 8} class="editeur-mannequin__point" />;
@@ -266,7 +272,9 @@ export default function EditeurMannequin({ depart, nom, retouche, onEnregistrer,
       <p id="aide-mannequin" class="ui-note">Faites glisser une articulation : le segment tourne autour de l’articulation du dessus, qui reste fixe. Le bassin déplace la personne. Au clavier : flèches (Maj : plus loin), R et Maj+R pour tourner, Suppr pour retirer un accessoire.</p>
       <p class="visuellement-cache" role="status">{annonce}</p>
       {hors.length > 0 && <p class="encart encart--eviter"><Icone nom="alerte" /><span>Au-delà de l’amplitude : {hors.map((x) => `${nomJointure(x.j)} (${x.angle}°)`).join(', ')}.</span></p>}
+      </div>
 
+      <div class="editeur-mannequin__droite">
       <section class="editeur-mannequin__bloc" aria-labelledby="titre-mq-personne">
         <h3 id="titre-mq-personne">Personne</h3>
         <label class="ui-label" for="mq-articulation">Articulation</label>
@@ -325,6 +333,7 @@ export default function EditeurMannequin({ depart, nom, retouche, onEnregistrer,
         <button type="button" class="ui-btn" onClick={() => onEnregistrer(m)}>Enregistrer</button>
         <button type="button" class="ui-btn ui-btn--ghost" onClick={onAnnuler}>Annuler</button>
         {retouche && onOrigine && <button type="button" class="ui-btn ui-btn--ghost" onClick={onOrigine}>Revenir au mannequin d’origine</button>}
+      </div>
       </div>
     </div>
   );

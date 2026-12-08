@@ -1,7 +1,7 @@
 // Dessin d’un mannequin de pose (spec 012), au même rendu que outils/photos/mannequin.py : ce que l’on voit dans la
 // fiche est la référence donnée à l’IA locale pour la photo.
 import type { JSX } from 'preact';
-import { HAUTEUR, LARGEUR, nez, pt, SOL, type Accessoire, type Calque, type Mannequin, type Pt } from '../domaine/mannequin';
+import { cadre, HAUTEUR, LARGEUR, nez, pt, SOL, type Accessoire, type Calque, type Mannequin, type Pt } from '../domaine/mannequin';
 
 const rgb = (c: number[]) => `rgb(${c.join(' ')})`;
 const PEAU = rgb([198, 150, 120]);
@@ -39,6 +39,13 @@ function bras(j: Record<string, Pt>, c: 'p' | 'l', peau: string) {
   return <g>{membre(mi, co, 30, peau)}{membre(co, po, 26, peau)}{membre(e, mi, 36, TSHIRT)}{m && membre(po, m, 22, peau)}</g>;
 }
 
+/** Tronc de profil : les bouts arrondis rentrés vers l’intérieur, pour ne dépasser ni au-dessus des épaules ni sous le bassin. */
+function troncProfil(cou: Pt, hanche: Pt, larg: number) {
+  const l = Math.hypot(hanche[0] - cou[0], hanche[1] - cou[1]) || 1;
+  const r = Math.min((larg / 2) * 0.75, l * 0.3) / l;
+  return membre(entre(cou, hanche, r), entre(hanche, cou, r), larg, TSHIRT);
+}
+
 function buste(m: Mannequin) {
   const j = m.articulations;
   const [x, y] = pt(j, 'tete');
@@ -55,7 +62,7 @@ function buste(m: Mannequin) {
         <polygon points={`${hp[0] - 22},${hp[1] - 30} ${hl[0] + 22},${hl[1] - 30} ${hl[0] + 26},${hl[1] + 40} ${hp[0] - 26},${hp[1] + 40}`} fill={SHORT} />
       </g>
     );
-  } else tronc = membre(pt(j, 'cou'), pt(j, 'hanche'), m.largeur ?? 84, TSHIRT);
+  } else tronc = troncProfil(pt(j, 'cou'), pt(j, 'hanche'), m.largeur ?? 84);
   return (
     <g>
       {tronc}
@@ -137,12 +144,13 @@ export function calque(m: Mannequin, c: Calque): JSX.Element | null {
 }
 
 /** Fond (mur, sol, ombre) puis les calques dans l’ordre. */
-export function Scene({ m }: { m: Mannequin }) {
+export function Scene({ m, vb = [0, 0, LARGEUR, HAUTEUR] }: { m: Mannequin; vb?: [number, number, number, number] }) {
   const xs = Object.values(m.articulations).map((p) => p[0]);
   return (
     <>
-      <rect width={LARGEUR} height={HAUTEUR} fill={MUR} />
-      <rect y={HORIZON} width={LARGEUR} height={HAUTEUR - HORIZON} fill={SOLC} />
+      {/* Mur et sol limités au cadre affiché. */}
+      <rect x={vb[0]} y={vb[1]} width={vb[2]} height={vb[3]} fill={MUR} />
+      <rect x={vb[0]} y={HORIZON} width={vb[2]} height={Math.max(vb[1] + vb[3] - HORIZON, 0)} fill={SOLC} />
       <ellipse cx={(Math.min(...xs) + Math.max(...xs)) / 2} cy="718" rx={(Math.max(...xs) - Math.min(...xs)) / 2 + 20} ry="12" fill="rgb(150 150 146)" opacity=".35" />
       {m.ordre.map((c) => <g key={c}>{calque(m, c)}</g>)}
     </>
@@ -151,8 +159,8 @@ export function Scene({ m }: { m: Mannequin }) {
 
 export function DessinMannequin({ m, titre }: { m: Mannequin; titre: string }) {
   return (
-    <svg class="mannequin" viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`} role="img" aria-label={titre}>
-      <Scene m={m} />
+    <svg class="mannequin" viewBox={cadre(m).join(' ')} role="img" aria-label={titre}>
+      <Scene m={m} vb={cadre(m)} />
     </svg>
   );
 }

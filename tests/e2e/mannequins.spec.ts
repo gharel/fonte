@@ -46,6 +46,10 @@ test('retoucher un mannequin : pivot, tête, calques, vue, accessoires, export',
   await page.getByLabel('Ajouter').selectOption('banc');
   await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
 
+  // « Défaut » : debout, de profil ; « Annuler le geste » revient en arrière.
+  await page.getByRole('button', { name: 'Défaut', exact: true }).click();
+  await page.getByRole('button', { name: 'Annuler le geste' }).click();
+
   // Vue de face puis retour en profil.
   await page.getByRole('button', { name: 'Face', exact: true }).click();
   await expect(page.getByLabel('Articulation').locator('option', { hasText: 'épaule à gauche' })).toHaveCount(1);

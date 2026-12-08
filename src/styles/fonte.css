@@ -2148,6 +2148,34 @@ body {
   flex-direction: column;
   gap: 12px;
 }
+.editeur-mannequin__gauche,
+.editeur-mannequin__droite {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+/* Ordinateur : la page s’élargit pendant la retouche, le dessin reste visible à gauche des réglages. */
+@media (min-width: 1100px) {
+  .editeur-mannequin {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 12px 24px;
+    align-items: start;
+  }
+  .editeur-mannequin__barre,
+  .editeur-mannequin > .champ-groupe {
+    grid-column: 1 / -1;
+  }
+  .editeur-mannequin__gauche {
+    position: sticky;
+    top: 16px;
+  }
+}
+/* Pendant la retouche, la fiche passe sur une colonne : l’éditeur prend toute la largeur. */
+.deux-colonnes:has(.editeur-mannequin) {
+  grid-template-columns: minmax(0, 1fr);
+}
 .editeur-mannequin__barre {
   display: flex;
   flex-wrap: wrap;

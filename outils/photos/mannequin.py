@@ -157,7 +157,11 @@ def _buste(d, pose, j):
         d.polygon([(ep[0] - 14, ep[1] - 8), (el[0] + 14, el[1] - 8), (hl[0] + 18, hl[1]), (hp[0] - 18, hp[1])], fill=TSHIRT)
         d.polygon([(hp[0] - 22, hp[1] - 30), (hl[0] + 22, hl[1] - 30), (hl[0] + 26, hl[1] + 40), (hp[0] - 26, hp[1] + 40)], fill=SHORT)
     else:
-        _membre(d, j['cou'], j['hanche'], pose.get('largeur', 84), TSHIRT)
+        # Bouts arrondis rentrés : le tronc ne dépasse ni au-dessus des épaules ni sous le bassin.
+        (cx, cy), (hx, hy), larg = j['cou'], j['hanche'], pose.get('largeur', 84)
+        l = max(((hx - cx) ** 2 + (hy - cy) ** 2) ** 0.5, 1)
+        r = min(larg / 2 * 0.75, l * 0.3) / l
+        _membre(d, (cx + (hx - cx) * r, cy + (hy - cy) * r), (hx + (cx - hx) * r, hy + (cy - hy) * r), larg, TSHIRT)
     _membre(d, j['cou'], j['tete'], 26, PEAU)
     _nez(d, pose, j)
     x, y = j['tete']

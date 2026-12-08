@@ -431,6 +431,38 @@ export function debout(): Mannequin {
   return { vue: 'profil', avant: 1, articulations: a, objets: [], ordre: [...PARTIES] };
 }
 
+/** Bouton « Défaut » de l’éditeur : la personne debout, de profil ; les accessoires et les calques restent. */
+export function deboutDepuis(m: Mannequin): Mannequin {
+  const d = debout();
+  return { ...d, objets: m.objets, ordre: m.ordre, ...(m.largeur !== undefined ? { largeur: m.largeur } : {}) };
+}
+
+/**
+ * Cadre d’affichage (x, y, largeur, hauteur) en 4/3 : la personne et ses accessoires avec une marge, le sol visible,
+ * dans le repère 1024 × 768. Le mannequin y paraît plus grand que dans le repère entier.
+ */
+export function cadre(m: Mannequin): [number, number, number, number] {
+  const pts = Object.values(m.articulations);
+  const xs = pts.map((p) => p[0]);
+  const ys = pts.map((p) => p[1]);
+  for (const o of m.objets) {
+    const [x0, y0, x1, y1] = boite(o);
+    xs.push(x0, x1);
+    ys.push(y0, y1);
+  }
+  const marge = 70;
+  const x0 = Math.min(...xs) - marge;
+  const x1 = Math.max(...xs) + marge;
+  const y0 = Math.min(...ys) - marge;
+  const y1 = Math.max(Math.max(...ys) + marge, SOL + 40);
+  const h = Math.round(Math.min(HAUTEUR, Math.max(y1 - y0, ((x1 - x0) * 3) / 4, 420)));
+  const w = Math.round((h * 4) / 3);
+  if (w >= LARGEUR) return [0, 0, LARGEUR, HAUTEUR];
+  const x = Math.round(Math.min(Math.max((x0 + x1) / 2 - w / 2, 0), LARGEUR - w));
+  const y = Math.round(Math.min(Math.max(y1 - h, 0), HAUTEUR - h));
+  return [x, y, w, h];
+}
+
 // ───────────── Vérification (import)
 
 const fini = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) < 5000;

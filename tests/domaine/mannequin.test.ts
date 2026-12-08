@@ -5,6 +5,8 @@ import {
   ajouterAccessoire,
   angleDe,
   borner,
+  cadre,
+  deboutDepuis,
   changerVue,
   debout,
   deplacerAccessoire,
@@ -174,5 +176,33 @@ describe('fichier des mannequins retouchés', () => {
     expect(ok.ok && ok.donnees.mannequins).toHaveLength(1);
     expect(lireSauvegarde(base).ok).toBe(true);
     expect(lireSauvegarde({ ...base, mannequins: [{ exerciceId: 'x', mannequin: {}, date: 'x' }] }).ok).toBe(false);
+  });
+});
+
+describe('défaut et cadre', () => {
+  it('« Défaut » remet debout, de profil, en gardant accessoires et calques', () => {
+    const m = TOUS['oiseau-banc-incline'] ?? debout();
+    const d = deboutDepuis(changerVue(m, 'face'));
+    expect(d.vue).toBe('profil');
+    expect(d.objets).toEqual(changerVue(m, 'face').objets);
+    expect(d.articulations).toEqual(debout().articulations);
+    expect(mannequinValide(d)).toBe(true);
+  });
+  it('le cadre garde tout le mannequin et le sol, en 4/3, dans le repère', () => {
+    for (const [id, m] of Object.entries(TOUS)) {
+      const [x, y, w, h] = cadre(m);
+      expect(w / h, id).toBeCloseTo(4 / 3, 1);
+      expect(x, id).toBeGreaterThanOrEqual(0);
+      expect(y + h, id).toBeLessThanOrEqual(768);
+      expect(y + h, id).toBeGreaterThan(712);
+      // Un point hors du repère 1024 × 768 (il en existe dans poses.py) reste hors du cadre comme avant.
+      for (const q of Object.values(m.articulations)) {
+        const px = Math.min(Math.max(q[0], 0), 1024);
+        const py = Math.min(Math.max(q[1], 0), 768);
+        expect(px >= x && px <= x + w && py >= y && py <= y + h, `${id} ${q.join(',')}`).toBe(true);
+      }
+    }
+    // Debout, le mannequin prend une bonne part du cadre : il paraît plus grand.
+    expect(cadre(debout())[2]).toBeLessThan(900);
   });
 });
