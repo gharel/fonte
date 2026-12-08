@@ -204,16 +204,89 @@ export function bornerJointure(m: Mannequin, j: Jointure): Mannequin {
   return avecPoints(m, (_, q) => tournerPt(q, x.o, e / x.k), descendants(x.bout, m.articulations));
 }
 
-/** Après un geste : seules les jointures que le geste a changées sont ramenées dans leurs bornes. */
-export function borner(avant: Mannequin, apres: Mannequin): Mannequin {
+/**
+ * Après un geste : seules les jointures que le geste a changées sont ramenées dans leurs bornes. Dit aussi la première
+ * jointure arrêtée à sa borne (la butée), pour la montrer.
+ */
+export function bornerAvecButee(avant: Mannequin, apres: Mannequin): { m: Mannequin; butee: Jointure | null } {
   let q = apres;
+  let butee: Jointure | null = null;
   for (const j of JOINTURES) {
     const v0 = angleDe(avant, j);
     const v1 = angleDe(q, j);
     if (v1 === null || (v0 !== null && Math.abs(norm(v1 - v0)) < 0.01)) continue;
-    q = bornerJointure(q, j);
+    const r = bornerJointure(q, j);
+    if (r !== q) butee ??= j;
+    q = r;
   }
+  return { m: q, butee };
+}
+
+export const borner = (avant: Mannequin, apres: Mannequin): Mannequin => bornerAvecButee(avant, apres).m;
+
+/** Bouton « Ramener dans l’amplitude » : chaque jointure au-delà de ses bornes y revient. */
+export function ramenerDansAmplitude(m: Mannequin): Mannequin {
+  let q = m;
+  for (const { j } of horsLimites(m)) q = bornerJointure(q, j);
   return q;
+}
+
+/** Les amplitudes ne se mesurent que de profil (une seule épaule, un seul bassin). */
+export const amplitudesMesurees = (m: Mannequin) => m.vue === 'profil' && !m.articulations.epaule_p;
+
+/** Sommet d’une jointure : le point du dessin autour duquel elle plie. */
+export const sommetDe = (j: Jointure): string => j.replace(/^(hanche|epaule)_[pl]$/, '$1');
+
+/** Bout de chaque jointure : le point que l’on fait glisser pour la plier. */
+const BOUT: Record<Genre, string> = { hanche: 'genou', genou: 'cheville', cheville: 'pied', epaule: 'coude', coude: 'poignet', poignet: 'main', cou: 'tete' };
+export const boutDe = (j: Jointure): string => (j === 'cou' ? 'tete' : `${BOUT[genre(j)]}_${j.slice(-1)}`);
+
+/** Jointure que plie le glissement d’une articulation (genou proche : la hanche proche), ou null (bassin, épaules, cou). */
+export const jointureDe = (a: string): Jointure | null => JOINTURES.find((j) => boutDe(j) === a) ?? null;
+
+/** Ligne d’état : la jointure que plie l’articulation choisie et son angle (« hanche », 112), de profil seulement. */
+export function angleDuGeste(m: Mannequin, a: string): { nom: string; angle: number } | null {
+  const j = jointureDe(a);
+  const v = j && angleDe(m, j);
+  if (!j || v === null) return null;
+  return { nom: NOM_BASE[genre(j)]?.[0] ?? genre(j), angle: Math.round(v) };
+}
+
+// ───────────── Noms (casse de phrase pour les listes, minuscules dans une phrase)
+
+export const NOMS_PARTIE: Record<Partie, string> = { bras_l: 'Bras éloigné', jambe_l: 'Jambe éloignée', buste: 'Buste et tête', jambe_p: 'Jambe proche', bras_p: 'Bras proche' };
+/** Un clic sur un calque choisit cette articulation. */
+export const ARTICULATION_DU_CALQUE: Record<Partie, string> = { bras_p: 'coude_p', bras_l: 'coude_l', jambe_p: 'genou_p', jambe_l: 'genou_l', buste: 'hanche' };
+/** Calque d’une articulation (pour le surligner). */
+export const partieDe = (a: string): Partie =>
+  (/^(coude|poignet|main|epaule)_/.test(a) ? `bras_${a.slice(-1)}` : /^(genou|cheville|pied|hanche)_/.test(a) ? `jambe_${a.slice(-1)}` : 'buste') as Partie;
+
+const NOM_BASE: Record<string, [string, boolean]> = {
+  hanche: ['hanche', true], epaule: ['épaule', true], cou: ['cou', false], tete: ['tête', true], coude: ['coude', false], poignet: ['poignet', false],
+  main: ['main', true], genou: ['genou', false], cheville: ['cheville', true], pied: ['pointe du pied', true],
+};
+export const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Nom d’une articulation, en casse de phrase : proche et éloigné de profil, gauche et droite de face et de dessus. */
+export function nomArticulation(a: string, vue: Vue): string {
+  if (a === 'hanche') return 'Bassin (déplace la personne)';
+  if (a === 'epaule') return 'Épaules';
+  const m = /^(.*)_([pl])$/.exec(a);
+  const [nom, feminin] = NOM_BASE[m?.[1] ?? a] ?? [a, false];
+  if (!m) return majuscule(nom);
+  const deFace = vue === 'face' || vue === 'dessus';
+  const cote = m[2] === 'p' ? (deFace ? 'gauche' : 'proche') : deFace ? (feminin ? 'droite' : 'droit') : feminin ? 'éloignée' : 'éloigné';
+  return majuscule(`${nom} ${cote}`);
+}
+
+/** Nom d’une jointure dans une phrase : « genou proche », « épaule éloignée », « cou ». */
+export const nomJointure = (j: Jointure): string => nomArticulation(j, 'profil').toLowerCase();
+
+/** Même dessin (pour savoir si une retouche a changé quelque chose ou revient à l’origine). */
+export function memeMannequin(a: Mannequin, b: Mannequin): boolean {
+  const cle = (m: Mannequin) =>
+    JSON.stringify([m.vue, m.avant, m.regard ?? 1, m.largeur ?? null, Object.keys(m.articulations).sort().map((k) => [k, m.articulations[k]]), m.objets, m.ordre]);
+  return a === b || cle(a) === cle(b);
 }
 
 // ───────────── Calques

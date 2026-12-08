@@ -2143,10 +2143,23 @@ body {
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-lg);
 }
+/*
+ * Couleurs posées sur le dessin (points, choix, butées) : la scène reste claire dans les deux thèmes (c’est la référence
+ * des photos), ces jetons gardent donc les mêmes valeurs en clair et en sombre.
+ */
+:root {
+  --mq-point: oklch(1 0 0);
+  --mq-trait: oklch(0.21 0.006 285.9);
+  --mq-choix: var(--marque);
+  --mq-butee: oklch(0.505 0.213 27.518);
+  /* Hauteur de la barre du haut de la coque (sticky), pour placer le dessin dessous. */
+  --barre-h: calc(56px + env(safe-area-inset-top));
+}
 .editeur-mannequin {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  scroll-margin-top: calc(var(--barre-h) + 8px);
 }
 .editeur-mannequin__gauche,
 .editeur-mannequin__droite {
@@ -2155,31 +2168,54 @@ body {
   gap: 12px;
   min-width: 0;
 }
-/* Ordinateur : la page s’élargit pendant la retouche, le dessin reste visible à gauche des réglages. */
-@media (min-width: 1100px) {
-  .editeur-mannequin {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 12px 24px;
-    align-items: start;
-  }
-  .editeur-mannequin__barre,
-  .editeur-mannequin > .champ-groupe {
-    grid-column: 1 / -1;
-  }
-  .editeur-mannequin__gauche {
-    position: sticky;
-    top: 16px;
-  }
-}
-/* Pendant la retouche, la fiche passe sur une colonne : l’éditeur prend toute la largeur. */
-.deux-colonnes:has(.editeur-mannequin) {
-  grid-template-columns: minmax(0, 1fr);
-}
 .editeur-mannequin__barre {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
+}
+.editeur-mannequin__vues .ui-tabs__trigger {
+  padding-inline: 10px;
+}
+/* Au doigt : onglets de 44 px comme les autres cibles. */
+@media (pointer: coarse) {
+  .editeur-mannequin .ui-tabs__trigger {
+    min-height: 44px;
+  }
+}
+/* Téléphone étroit : onglets de réglages resserrés, sur deux rangées sous 360 px. */
+@media (max-width: 419px) {
+  .editeur-mannequin__onglets .ui-tabs__trigger {
+    padding-inline: 4px;
+    font-size: 0.8125rem;
+  }
+}
+/* Sous 360 px, Défaire et Refaire en icônes seules (le nom reste lu). */
+@media (max-width: 359px) {
+  .editeur-mannequin__barre {
+    gap: 6px;
+  }
+  .editeur-mannequin__vues .ui-tabs__trigger {
+    min-width: 44px;
+    padding-inline: 5px;
+    font-size: 0.8125rem;
+  }
+  .editeur-mannequin__onglets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editeur-mannequin__libelle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .editeur-mannequin__barre > .ui-btn:has(.editeur-mannequin__libelle) {
+    width: var(--control-h);
+    padding: 0;
+  }
 }
 .editeur-mannequin__dessin svg {
   touch-action: none;
@@ -2189,37 +2225,82 @@ body {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
+.editeur-mannequin__etat {
+  min-height: 1.45em;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+.editeur-mannequin__etat-butee {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--destructive);
+  font-weight: 500;
+}
 .editeur-mannequin__point {
-  fill: #fff;
-  stroke: #18181a;
-  stroke-width: 3;
-  opacity: 0.85;
+  fill: var(--mq-point);
+  stroke: var(--mq-trait);
+  opacity: 0.9;
 }
 .editeur-mannequin__choix {
   fill: none;
-  stroke: #18181a;
+  stroke: var(--mq-choix);
   stroke-width: 5;
 }
 .editeur-mannequin__hors {
   fill: none;
-  stroke: #c42b1c;
+  stroke: var(--mq-butee);
   stroke-width: 5;
   stroke-dasharray: 8 5;
 }
+.editeur-mannequin__butee {
+  fill: color-mix(in oklab, var(--mq-butee) 25%, transparent);
+  stroke: var(--mq-butee);
+  stroke-width: 4;
+  pointer-events: none;
+  animation: halo-butee 0.9s ease-out forwards;
+}
+@keyframes halo-butee {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
 .editeur-mannequin__objet rect {
   fill: none;
-  stroke: #18181a;
+  stroke: var(--mq-trait);
   stroke-width: 4;
   stroke-dasharray: 12 8;
 }
 .editeur-mannequin__objet .editeur-mannequin__poignee {
-  fill: #fff;
+  fill: var(--mq-point);
   stroke-dasharray: none;
 }
 .editeur-mannequin__bloc {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+.editeur-mannequin__bloc > h3 {
+  font-size: var(--text-base);
+}
+.editeur-mannequin__alerte ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.editeur-mannequin__alerte .ui-btn--ghost {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.editeur-mannequin__alerte > div > .ui-btn {
+  align-self: flex-start;
 }
 .editeur-mannequin__calques {
   list-style: none;
@@ -2251,12 +2332,150 @@ body {
   cursor: pointer;
   overflow-wrap: anywhere;
 }
-.editeur-mannequin__ajout {
+.editeur-mannequin__choisi {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--muted);
+}
+.editeur-mannequin__types {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 112px), 1fr));
+  gap: 6px;
+}
+.editeur-mannequin__types .ui-btn {
+  justify-content: flex-start;
+  text-align: left;
+}
+.editeur-mannequin__raccourcis summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+.editeur-mannequin__raccourcis dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.editeur-mannequin__raccourcis dt {
+  font-weight: 500;
+}
+.editeur-mannequin__raccourcis dd {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+@media (max-width: 479px) {
+  .editeur-mannequin__raccourcis dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .editeur-mannequin__raccourcis dd {
+    margin-bottom: 6px;
+  }
+}
+/* Barre d’actions collée en bas de l’écran (au-dessus des onglets de l’appli sur téléphone). */
+.editeur-mannequin__actions {
+  position: sticky;
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  z-index: 5;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin: 0 -16px -16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  background: var(--card);
 }
-.editeur-mannequin__ajout .ui-select {
-  flex: 1 1 160px;
-  min-width: 0;
+.editeur-mannequin__court {
+  display: none;
+}
+@media (max-width: 479px) {
+  .editeur-mannequin__court {
+    display: inline;
+  }
+  .editeur-mannequin__long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 900px) {
+  .editeur-mannequin__actions {
+    bottom: 0;
+  }
+}
+
+/* Téléphone et tablette : dessin fixé en haut, un onglet de réglages à la fois. */
+@media (max-width: 1099px) {
+  .editeur-mannequin__gauche {
+    position: sticky;
+    top: var(--barre-h);
+    z-index: 6;
+    gap: 4px;
+    margin-inline: -16px;
+    padding: 8px 16px 6px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+  }
+  .editeur-mannequin__dessin svg {
+    width: min(100%, calc(42dvh * 4 / 3));
+    margin-inline: auto;
+  }
+  .editeur-mannequin__etat {
+    text-align: center;
+  }
+  .editeur-mannequin__bloc:not(.est-ouvert) {
+    display: none;
+  }
+  .editeur-mannequin__bloc > h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+/* Ordinateur : la page s’élargit pendant la retouche, le dessin reste visible à gauche des réglages. */
+@media (min-width: 1100px) {
+  .editeur-mannequin {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 12px 24px;
+    align-items: start;
+  }
+  .editeur-mannequin__barre {
+    grid-column: 1 / -1;
+  }
+  .editeur-mannequin__gauche {
+    position: sticky;
+    top: calc(var(--barre-h) + 12px);
+  }
+  .editeur-mannequin__droite {
+    align-self: stretch;
+  }
+  .editeur-mannequin__onglets {
+    display: none;
+  }
+  .editeur-mannequin__actions {
+    margin: auto 0 0;
+    padding: 12px 0;
+    border-radius: 0;
+  }
+}
+/* Pendant la retouche, la fiche passe sur une colonne : l’éditeur prend toute la largeur. */
+.deux-colonnes:has(.editeur-mannequin) {
+  grid-template-columns: minmax(0, 1fr);
 }

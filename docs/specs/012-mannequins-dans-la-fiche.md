@@ -18,10 +18,25 @@ Voir dans l’appli le mannequin qui guide la photo d’un exercice, le corriger
 - **Profil, page « Mannequins retouchés »** : le nombre, Exporter (`fonte-mannequins-AAAA-MM-JJ.json`), Importer, Tout effacer (confirmé).
 - **Dans le dépôt** : `python outils/photos/mannequin.py --retouches <fichier>` dessine les mannequins retouchés ; `python outils/photos/generer.py --retouches <fichier>` régénère leurs photos en prenant le mannequin retouché comme référence.
 
+## Interface commune (8 décembre 2026)
+Application de l’analyse UX des trois éditeurs de schémas (`perso/docs/editeurs-schemas-ux.md`, points 1 à 11 ; le module partagé entre dépôts, point 12, reste à faire).
+- **Barre du haut** : « Défaire » et « Refaire » (icônes seules sous 360 px), la vue Profil, Face ou Dessus en onglets, « Défaut », « Recadrer ». « Annuler » ne sert plus qu’à quitter.
+- **Téléphone et tablette (sous 1100 px)** : dessin fixé en haut (42 % de la hauteur au plus, proportions gardées), ligne d’état dessous (« Genou proche · hanche 112° »), onglets Personne, Calques, Équipements, Options, un seul ouvert ; barre Enregistrer, Annuler, « Revenir au mannequin d’origine » collée en bas, au-dessus des onglets de l’appli. Ordinateur : deux colonnes, barre d’actions collée en bas de la colonne de droite.
+- **Toucher** : tolérance de 22 px d’écran (via `getScreenCTM`), points d’au moins 4 px de rayon (6 px au doigt), poignées d’au moins 12 px (16 px au doigt) ; l’écart entre le doigt et le point est gardé pendant le glissement.
+- **Butées** : « Amplitude atteinte : genou proche (-5°) » dans la ligne d’état, halo rouge bref, annonce pour les lecteurs d’écran ; la liste « Au-delà de l’amplitude » choisit l’articulation à faire glisser, « Ramener dans l’amplitude » corrige tout ; de face, de dessus ou de trois-quarts, « Amplitudes non mesurées dans cette vue ».
+- **Vocabulaire** : « Équipements », casse de phrase (« Bassin (déplace la personne) », « Épaule gauche » de face), « Tourner de 15° à gauche », « Tourner l’équipement de 15° à droite », « Inverser le sens du corps ».
+- **Calques** : un clic sur un calque de la personne choisit son articulation (bras : coude, jambe : genou, buste : bassin), sur un équipement le choisit.
+- **Équipements** : un bouton « + Type » par équipement ; l’équipement ajouté est choisi ; Tourner (s’il tourne), Retourner, Retirer selon le choix ; R tourne l’équipement choisi s’il tourne, sinon la personne.
+- **Enregistrer** : désactivé tant que rien n’a changé ; un mannequin redevenu celui d’origine retire la retouche ; quitter avec des changements affiche « Retouches abandonnées » avec « Rétablir » ; « Revenir au mannequin d’origine » propose « Annuler ».
+- **Clavier** : flèches de 1 % du cadre (5 % avec Maj), `[` et `]`, Échap, Suppr, R et Maj+R, Ctrl+Z, Ctrl+Maj+Z et Ctrl+Y ; liste « Raccourcis » repliée dans Options.
+- **Ouverture et fermeture** : défilement vers l’éditeur et focus sur le dessin ; à la fermeture, focus rendu à « Retoucher le mannequin ».
+- **Couleurs du dessin** : jetons `--mq-point`, `--mq-trait`, `--mq-choix`, `--mq-butee` (la scène reste claire dans les deux thèmes).
+
 ## Hors périmètre
 - Pas d’IA dans l’appli, rien n’est envoyé. Pas de 3D : la vue de face ou de dessus ne se déduit pas de la vue de profil.
 - Le report dans `poses.py` reste manuel.
 
 ## Tests
 - Vitest : les 121 mannequins se lisent ; chaque geste garde les longueurs et l’articulation du dessus ; amplitudes ; calques ; vues ; accessoires ; fichier exporté relu par l’import, fichier abîmé refusé.
-- Playwright (320, 390, 820, 1440 px, clair et sombre) : retoucher, enregistrer, voir « Retouché », exporter depuis le Profil ; axe-core sans violation.
+- Playwright (320, 390, 820, 1440 px, clair et sombre) : retoucher, enregistrer, voir « Retouché », exporter depuis le Profil ; axe-core sans violation. Interface commune : point qui ne saute pas, butée affichée et annoncée, alerte cliquable et « Ramener dans l’amplitude », équipements en boutons, R sur l’haltère, Enregistrer désactivé sans changement, « Rétablir » après Annuler, retouche retirée si identique à l’origine, focus à l’ouverture et à la fermeture, téléphone (dessin fixé, onglets, barre d’actions au-dessus des onglets de l’appli).
+- Vitest : butée nommée, « Ramener dans l’amplitude » sur les 121 mannequins, noms en casse de phrase, calque vers articulation, comparaison de mannequins.

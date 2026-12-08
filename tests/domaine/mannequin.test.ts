@@ -3,8 +3,13 @@ import MANNEQUINS from '../../src/donnees/mannequins.json';
 import { PAR_ID } from '../../src/donnees/exercices';
 import {
   ajouterAccessoire,
+  amplitudesMesurees,
   angleDe,
+  angleDuGeste,
+  ARTICULATION_DU_CALQUE,
   borner,
+  bornerAvecButee,
+  boutDe,
   cadre,
   deboutDepuis,
   changerVue,
@@ -13,16 +18,25 @@ import {
   deplacerCalque,
   descendants,
   horsLimites,
+  jointureDe,
+  JOINTURES,
   LIMITES,
   mannequinValide,
+  memeMannequin,
   nez,
+  nomArticulation,
+  nomJointure,
   nouvelAccessoire,
   parent,
+  PARTIES,
+  partieDe,
   pivoter,
   poignees,
   pt,
+  ramenerDansAmplitude,
   retirerAccessoire,
   retournerTete,
+  sommetDe,
   tirerPoignee,
   tournerPersonne,
   TYPES_ACCESSOIRE,
@@ -204,5 +218,84 @@ describe('défaut et cadre', () => {
     }
     // Debout, le mannequin prend une bonne part du cadre : il paraît plus grand.
     expect(cadre(debout())[2]).toBeLessThan(900);
+  });
+});
+
+describe('butées et ligne d’état', () => {
+  const d = debout();
+  const g = pt(d.articulations, 'genou_p');
+  it('un geste arrêté à la borne nomme la jointure ; un geste libre, aucune', () => {
+    const r = bornerAvecButee(d, pivoter(d, 'cheville_p', [g[0] + 100, g[1] + 20]));
+    expect(r.butee).toBe('genou_p');
+    expect(angleDe(r.m, 'genou_p')).toBeCloseTo(LIMITES.genou[0], 0);
+    const h = pt(d.articulations, 'hanche');
+    expect(bornerAvecButee(d, pivoter(d, 'genou_p', [h[0] + 100, h[1]])).butee).toBeNull();
+  });
+  it('« Ramener dans l’amplitude » remet chaque jointure dans ses bornes sans changer les longueurs', () => {
+    // Genou plié à l’envers, sans borne : hors amplitude.
+    const hors = pivoter(d, 'cheville_p', [g[0] + 100, g[1] + 20]);
+    expect(horsLimites(hors).map((x) => x.j)).toContain('genou_p');
+    const r = ramenerDansAmplitude(hors);
+    expect(horsLimites(r)).toEqual([]);
+    const l0 = longueurs(hors);
+    const l1 = longueurs(r);
+    for (const k of Object.keys(l0)) expect(l1[k]).toBeCloseTo(l0[k] ?? 0, 0);
+    // Les mannequins de poses.py déjà au-delà se ramènent tous.
+    for (const [id, m] of Object.entries(TOUS)) expect(horsLimites(ramenerDansAmplitude(m)), id).toEqual([]);
+  });
+  it('chaque jointure a un sommet et un bout dans le squelette ; le bout plie sa jointure', () => {
+    for (const j of JOINTURES) {
+      expect(d.articulations[sommetDe(j)], j).toBeDefined();
+      expect(d.articulations[boutDe(j)], j).toBeDefined();
+      expect(jointureDe(boutDe(j))).toBe(j);
+    }
+    expect(jointureDe('genou_p')).toBe('hanche_p');
+    expect(jointureDe('tete')).toBe('cou');
+    expect(jointureDe('hanche')).toBeNull();
+  });
+  it('ligne d’état : angle de la jointure pliée, de profil seulement', () => {
+    const h = pt(d.articulations, 'hanche');
+    expect(angleDuGeste(pivoter(d, 'genou_p', [h[0] + 100, h[1]]), 'genou_p')).toEqual({ nom: 'hanche', angle: 90 });
+    expect(angleDuGeste(d, 'tete')).toEqual({ nom: 'cou', angle: 0 });
+    expect(angleDuGeste(d, 'hanche')).toBeNull();
+    expect(amplitudesMesurees(d)).toBe(true);
+    const f = changerVue(d, 'face');
+    expect(amplitudesMesurees(f)).toBe(false);
+    expect(angleDuGeste(f, 'genou_p')).toBeNull();
+  });
+});
+
+describe('noms et calques', () => {
+  it('casse de phrase ; proche et éloigné de profil, gauche et droite de face', () => {
+    expect(nomArticulation('hanche', 'profil')).toBe('Bassin (déplace la personne)');
+    expect(nomArticulation('genou_l', 'profil')).toBe('Genou éloigné');
+    expect(nomArticulation('main_l', 'profil')).toBe('Main éloignée');
+    expect(nomArticulation('pied_p', 'profil')).toBe('Pointe du pied proche');
+    expect(nomArticulation('epaule_p', 'face')).toBe('Épaule gauche');
+    expect(nomArticulation('coude_l', 'dessus')).toBe('Coude droit');
+    expect(nomArticulation('tete', 'profil')).toBe('Tête');
+    expect(nomJointure('epaule_l')).toBe('épaule éloignée');
+    expect(nomJointure('cou')).toBe('cou');
+  });
+  it('un clic sur un calque de la personne choisit une articulation de ce calque', () => {
+    const d = debout();
+    for (const c of PARTIES) {
+      const a = ARTICULATION_DU_CALQUE[c];
+      expect(d.articulations[a], c).toBeDefined();
+      expect(partieDe(a)).toBe(c);
+    }
+  });
+});
+
+describe('même mannequin', () => {
+  const d = debout();
+  it('reconnaît le même dessin, quel que soit l’ordre des clés, et voit un changement', () => {
+    expect(memeMannequin(d, debout())).toBe(true);
+    expect(memeMannequin(retournerTete(retournerTete(d)), d)).toBe(true);
+    const inverse = { ...d, articulations: Object.fromEntries(Object.entries(d.articulations).reverse()) };
+    expect(memeMannequin(inverse, d)).toBe(true);
+    expect(memeMannequin(pivoter(d, 'main_p', [0, 0]), d)).toBe(false);
+    expect(memeMannequin(retournerTete(d), d)).toBe(false);
+    expect(memeMannequin(ajouterAccessoire(d, nouvelAccessoire('tapis')), d)).toBe(false);
   });
 });
