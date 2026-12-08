@@ -19,12 +19,12 @@
     "mannequin": true
   },
   "pompe-large": {
-    "pose": "performing a wide push-up at the bottom position, seen from the front and slightly above: hands flat on a black exercise mat clearly wider than the shoulders, elbows bent and open about 60 degrees from the body, chest just above the mat, body in one straight line from head to toes receding behind him",
+    "pose": "performing a wide push-up at the bottom position, seen from the front: hands flat on a black exercise mat placed much wider than the shoulders, about one and a half shoulder widths apart, elbows bent and flared out about 60 degrees, chest just above the mat between the hands, head in line with the body, legs straight behind him",
     "vue": "face",
     "mannequin": true
   },
   "pompe-diamant": {
-    "pose": "performing a diamond push-up at the mid-low position: in a plank on a black exercise mat, hands directly under the chest with index fingers and thumbs touching to form a diamond, elbows tucked close to the ribs pointing back, body in one straight line from head to heels, elbows bent at about 90 degrees, chest about a hand-width above the floor",
+    "pose": "performing a diamond push-up at the low position on a black exercise mat: both hands together directly under the chest, the tips of the thumbs and index fingers touching to form a clear diamond shape between the hands, elbows bent at 90 degrees and tucked close to the ribs, body in one straight line from head to heels, chest a hand-width above the hands",
     "vue": "profil",
     "mannequin": true
   },
@@ -72,7 +72,7 @@
     "mannequin": true
   },
   "traction-scapulaire": {
-    "pose": "performing a scapular pull-up at the top position: hanging from a black pull-up bar with an overhand grip a little wider than the shoulders, arms fully straight, shoulders pulled down away from the ears so the neck looks long, chest slightly lifted, legs straight together with the feet just off the floor, body still",
+    "pose": "performing a scapular pull-up: hanging at full arm length from the top crossbar of a black steel pull-up station, overhand grip a little wider than the shoulders, arms completely straight, shoulders pulled down away from the ears so the neck looks long, chest slightly lifted, legs straight together, feet just off the floor. The bar is held by the two vertical floor posts of the station; nothing floats in the air",
     "vue": "face",
     "mannequin": true
   },
@@ -81,7 +81,7 @@
     "vue": "profil"
   },
   "traction-negative": {
-    "pose": "performing a negative pull-up at the starting top position: hanging from a horizontal bar with an overhand grip a little wider than the shoulders, chin above the bar, elbows bent and pulled down, knees bent with feet off the floor, about to lower himself slowly",
+    "pose": "performing a negative pull-up at the top position: hanging from the top crossbar of a black steel pull-up station with an overhand grip a little wider than the shoulders, his chin clearly above the bar, elbows fully bent and pulled down to the ribs, knees bent behind him with the feet well off the floor. The bar is held by the two vertical floor posts of the station; nothing floats in the air",
     "vue": "profil",
     "mannequin": true
   },
@@ -91,7 +91,7 @@
     "mannequin": true
   },
   "traction-supination": {
-    "pose": "performing a chin-up at the top position, seen from the front: underhand grip with palms facing him on a horizontal black pull-up bar at shoulder width, chin clearly above the bar, elbows pulled down against the ribs, shoulders low, legs hanging straight, feet off the floor",
+    "pose": "performing a chin-up at the top position, seen from the front: underhand grip with palms facing his face, hands at shoulder width on the top crossbar of a black steel pull-up station, chin clearly above the bar, elbows bent and pulled down against the ribs, legs hanging straight, feet off the floor. The bar is held by the two vertical floor posts of the station; nothing floats in the air",
     "vue": "face",
     "mannequin": true
   },
@@ -106,12 +106,12 @@
     "mannequin": true
   },
   "muscle-up": {
-    "pose": "performing a muscle-up at the top support position: above a high horizontal pull-up bar, arms fully straight pushing down on the bar with the hands in an overhand grip, bar at hip level, torso upright and slightly forward, legs hanging together with the feet off the floor",
+    "pose": "performing a muscle-up at the top support position: his body is above the top crossbar of a black steel pull-up station, both arms locked straight pushing down on the bar, the bar touching the front of his hips, torso upright, legs hanging together below the bar with the feet far off the floor. The bar is held by the two vertical floor posts of the station; nothing floats in the air",
     "vue": "profil",
     "mannequin": true
   },
   "traction-australienne": {
-    "pose": "performing an inverted row at the top position: lying under a black horizontal bar fixed at hip height in a rack, overhand grip at shoulder width, chest pulled up to touch the bar, elbows close to the ribs, shoulder blades squeezed, body in one straight line from head to heels, heels on the floor with toes pointing up",
+    "pose": "performing an inverted row at the top position: lying face up under a black barbell set at waist height across the two front posts of a black steel squat rack, overhand grip at shoulder width, chest pulled up to touch the bar, body in one straight rigid line from head to heels, only the heels on the floor, toes pointing up",
     "vue": "profil",
     "mannequin": true
   },
@@ -182,7 +182,7 @@
     "vue": "profil"
   },
   "nordic-curl": {
-    "pose": "performing a nordic hamstring curl, lowering phase: kneeling on a folded black exercise mat, both heels hooked under the bottom edge of a low grey sofa behind him, body in one rigid straight line from the knees to the head leaning forward about 45 degrees, hips extended, both arms reaching forward with open hands ready to catch",
+    "pose": "performing a nordic hamstring curl, lowering phase: kneeling upright on a folded black exercise mat, both ankles held down under the bottom edge of a heavy grey sofa behind him, body in one rigid straight line from the knees to the head leaning forward about 45 degrees, hips straight, arms in front of the chest with open hands ready to catch",
     "vue": "profil",
     "mannequin": true
   },
@@ -205,7 +205,7 @@
     "mannequin": true
   },
   "glissade-ischio": {
-    "pose": "performing a sliding hamstring curl in the extended position: lying on his back on a black exercise mat, hips lifted in a bridge, shoulders on the mat, legs almost straight with only the heels resting on small sliding towels far from the glutes, toes pointing up, arms flat on the mat",
+    "pose": "performing a sliding hamstring curl in the extended position: lying on his back on a black exercise mat, hips lifted in a bridge, shoulders on the mat, legs nearly straight, both heels resting ON TOP of two small folded white towels lying on the floor beyond the end of the mat, arms flat on the mat",
     "vue": "profil",
     "mannequin": true
   },
@@ -287,8 +287,9 @@
     "vue": "profil"
   },
   "releve-jambes-suspendu": {
-    "pose": "performing a hanging leg raise at the top position: hanging from a black pull-up bar with straight arms, shoulders low, legs straight and together raised to horizontal with the pelvis curled, upper body still and vertical, feet off the floor",
-    "vue": "profil"
+    "pose": "performing a hanging leg raise at the top position: hanging with straight arms from the top crossbar of a black steel pull-up station, both hands holding the bar with an overhand grip, legs straight and together raised forward to horizontal, upper body vertical, feet far off the floor. The bar is held by the two vertical floor posts of the station; nothing floats in the air",
+    "vue": "profil",
+    "mannequin": true
   },
   "l-sit": {
     "pose": "performing an L-sit hold: hands on two low black parallettes beside the hips, arms straight and locked, shoulders pushed down away from the ears, torso upright, legs straight together and lifted to horizontal in front of him, buttocks and feet off the floor",

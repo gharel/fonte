@@ -26,8 +26,8 @@
     "vue": "profil"
   },
   "face-pull-elastique": {
-    "pose": "performing a band face pull at the finish: standing tall facing a wall where a light blue resistance band is anchored at face height, elbows raised high and wide at shoulder height, forearms pointing up, both hands holding the band ends beside the ears, band taut from the anchor to the hands, shoulders down, torso upright",
-    "vue": "trois-quarts",
+    "pose": "performing a band face pull at the finish, seen from the side: standing tall facing a wall on the right of the picture, a light blue resistance band looped around a sturdy hook on that wall at face height, both hands pulled back beside his ears holding the band, elbows raised high and wide at shoulder height, the band one single continuous taut strip from the hook to his hands",
+    "vue": "profil",
     "mannequin": true
   },
   "pull-apart-elastique": {
@@ -130,7 +130,7 @@
     "mannequin": true
   },
   "tirage-vertical-poulie": {
-    "pose": "performing a lat pulldown at the bottom position: seated at a cable machine with the thighs under the knee pad, feet flat, a straight bar attached to the high pulley cable, bar pulled down to the upper chest with an overhand grip, elbows driven down toward the hips, chest up, torso leaning back slightly",
+    "pose": "performing a lat pulldown at the bottom position: seated on the seat of a lat pulldown cable machine, thighs locked under its padded knee roller, both hands gripping a long straight lat pulldown bar, much wider than his shoulders, overhand grip, the bar pulled down in front of his upper chest, the cable running up from the middle of the bar to the high pulley, elbows pointing down, chest up",
     "vue": "profil",
     "mannequin": true
   },

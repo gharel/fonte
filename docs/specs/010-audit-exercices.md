@@ -161,6 +161,16 @@ Le dessin (react-native-body-highlighter, MIT) n’a pas de zone propre pour plu
 - **Carte du corps** : sous la carte, « Zone approchée » nomme les muscles sans zone propre (coiffe sur les deltoïdes, moyen fessier sur les fessiers, psoas en haut de la cuisse, grand dorsal et haut du dos ensemble) ; les 5 échauffements cardio gardent leurs muscles secondaires sur la carte et disent « aucun muscle principal ». Dessiner des zones propres reste possible plus tard.
 - Tests : chaque exercice a une source ; chaque exercice de force ou de gainage a une respiration ; seul le relevé tibial, au poids du corps, est sans variante ; chaque muscle allume une zone existante, et toute zone partagée (hors deltoïdes) est dite approchée.
 
+## Lot 5 : mannequins retouchés (8 décembre 2026)
+- **Relecture des 46 photos douteuses publiées** (les 13 autres avaient été retirées) : 44 gardées ; 2 retirées puis refaites, `kickback-haltere` (jambe qui flottait au lieu du genou sur le banc) et `releve-jambes-suspendu` (barre courte qui flottait).
+- **Mannequins** (`outils/photos/poses_lot5.py`) : barre de traction portée par un portique à deux montants posés au sol (de face, la barre entre ses montants ; de profil, le cadre vu de côté), plus jamais une barre qui flotte ou traverse le corps ; nouveau mannequin pour le relevé de jambes suspendu (122 mannequins dans l’appli).
+- **Invites réécrites** pour 26 exercices : portique décrit, matériel nommé (banc en travers et barre chargée du hip thrust, crochet au mur du face pull vu de côté, deux mains sur l’haltère), position clé dite plus fermement.
+- Phrase du portique raccourcie après la génération (limite de 80 mots par invite) : les photos publiées des tractions et du muscle-up viennent de sa version longue, à relancer avec la courte si on les refait.
+- 2 graines par exercice (33 et 57), puis 81 et 99 pour 7 exercices encore faux ; relecture une à une sur planches, cas douteux agrandis.
+- **21 photos publiées** : `extension-triceps-nuque-haltere`, `face-pull-elastique`, `goblet-squat`, `hip-thrust-barre`, `kickback-haltere`, `livre-ouvert`, `muscle-up`, `nordic-curl`, `oiseau-halteres`, `pompe-diamant`, `pompe-large`, `releve-jambes-suspendu`, `rentrer-menton`, `rotation-lombaire-allonge`, `rowing-menton-halteres`, `traction-australienne`, `traction-negative`, `traction-scapulaire`, `traction-supination` (19 des 24 sans photo, plus les 2 douteuses refaites).
+- **7 toujours sans photo** : `cercles-epaules` et `hanches-90-90` (mouvement ou position que l’IA ne rend pas, homme simplement debout ou jambe tendue) ; `curl-poignet-haltere` (paume vers le haut, avant-bras sur la cuisse jamais rendus) ; `glissade-ischio` (serviettes à côté des talons, jamais dessous) ; `mollets-assis-halteres` (haltères tenus en l’air, jamais posés sur les genoux) ; `oiseau-banc-incline` (debout contre un pupitre au lieu d’allongé sur le banc) ; `tirage-vertical-poulie` (poignée simple au lieu de la barre large).
+- Bilan : 222 photos publiées sur 229 exercices.
+
 ## Hors périmètre
 - Vidéos, autres modèles que l’homme de référence, texturage 3D.
 

@@ -302,7 +302,7 @@ POSES: dict[str, dict] = {
 }
 
 # Lots de poses ajoutés pour la spec 010 (un fichier par lot, fusionnés ici).
-for _lot in ('poses_lot1', 'poses_lot2', 'poses_lot3', 'poses_lot4'):
+for _lot in ('poses_lot1', 'poses_lot2', 'poses_lot3', 'poses_lot4', 'poses_lot5'):
     try:
         POSES |= __import__(_lot).POSES_LOT
     except ModuleNotFoundError:

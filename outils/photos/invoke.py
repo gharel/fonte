@@ -2,9 +2,10 @@
 # Avec une image de référence (édition FLUX Kontext, « <ref_image_0> » dans l'invite) : même personne, même cadre.
 # Avec une image de départ (img2img, « force » de 0 à 1) : la composition d'un mannequin de pose est gardée.
 # python invoke.py <sortie.png> <invite> [graine] [largeur] [hauteur]
-import json, sys, time, uuid, urllib.request
+import json, os, sys, time, uuid, urllib.request
 
-API = 'http://127.0.0.1:9191/api'
+# Port 9191 par défaut ; INVOKE_API pour une autre instance (ex. http://127.0.0.1:9192/api).
+API = os.environ.get('INVOKE_API', 'http://127.0.0.1:9191/api')
 
 
 def req(methode, chemin, corps=None, brut=False):

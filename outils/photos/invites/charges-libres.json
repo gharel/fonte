@@ -92,12 +92,12 @@
     "vue": "profil"
   },
   "oiseau-halteres": {
-    "pose": "performing a bent-over dumbbell reverse fly at the top position: feet hip-width apart, knees softly bent, hips pushed back, flat back leaning forward about 60 degrees, head in line with the spine, both arms opened out to the sides up to torso height with slightly bent elbows, a hex dumbbell in each hand",
+    "pose": "performing a bent-over dumbbell reverse fly at the top position: hips pushed back, knees soft, flat back leaning forward almost parallel to the floor, both arms raised out wide to the sides up to shoulder height with slightly bent elbows, a hex dumbbell in each hand, head in line with the spine",
     "vue": "trois-quarts",
     "mannequin": true
   },
   "oiseau-banc-incline": {
-    "pose": "performing a chest-supported reverse fly at the top position: lying face down with the chest pressed against a black adjustable weight bench inclined at 45 degrees, chin just above the top of the backrest, feet on the floor behind, both arms opened out wide to the sides up to shoulder height like a T, elbows slightly bent, a hex dumbbell in each hand",
+    "pose": "performing a chest-supported reverse fly at the top position: lying face down on a long black adjustable weight bench whose backrest is inclined at 45 degrees, his chest and stomach pressed against the backrest, his feet on the floor behind the bench, both arms opened out wide to the sides at shoulder height like a T, a hex dumbbell in each hand",
     "vue": "trois-quarts",
     "mannequin": true
   },
@@ -106,7 +106,7 @@
     "vue": "trois-quarts"
   },
   "rowing-menton-halteres": {
-    "pose": "performing a dumbbell upright row at the top: standing tall facing the camera, hands wider than the shoulders, a hex dumbbell in each hand held horizontally close to the body at the height of the sternum, elbows raised out to the sides just below shoulder height, shoulders low and relaxed",
+    "pose": "performing a dumbbell upright row at the top: standing tall facing the camera, a hex dumbbell in each hand, the two dumbbells held apart at shoulder width at chest height, elbows raised out to the sides higher than the hands, just below shoulder height",
     "vue": "face",
     "mannequin": true
   },
@@ -144,7 +144,7 @@
     "vue": "profil"
   },
   "extension-triceps-nuque-haltere": {
-    "pose": "performing a standing overhead dumbbell triceps extension at the bottom stretched position: standing tall with a neutral lower back, both hands cupping the top plate of one hex dumbbell, upper arms vertical with the elbows pointing up close to the ears, forearms folded down behind the head, the dumbbell hanging vertically behind the neck and upper back",
+    "pose": "performing a standing overhead dumbbell triceps extension at the bottom stretched position: standing tall, BOTH hands together holding one single hex dumbbell behind his head by its top plate, both elbows pointing straight up at the ceiling beside his ears, both forearms folded down so the dumbbell hangs vertically behind his neck",
     "vue": "profil",
     "mannequin": true
   },
@@ -158,12 +158,12 @@
     "vue": "trois-quarts"
   },
   "kickback-haltere": {
-    "pose": "performing a dumbbell triceps kickback at full extension: left knee and left hand resting on a black flat bench, back flat and parallel to the floor, right foot on the floor, right upper arm held against the side of the torso parallel to the floor, right elbow straight so the forearm and the hex dumbbell point straight back toward the hips",
+    "pose": "performing a dumbbell triceps kickback at full extension: his left knee is kneeling on top of a black flat bench and his left hand is pressed flat on the bench, his right foot stands on the floor beside the bench, back flat and parallel to the floor, right upper arm against the side of the torso, right elbow straight so the forearm and the hex dumbbell point straight back toward the hips",
     "vue": "profil",
     "mannequin": true
   },
   "curl-poignet-haltere": {
-    "pose": "performing a dumbbell wrist curl at the top position: sitting on a flat black bench, torso leaning forward, right forearm resting on the thigh with the wrist hanging just past the knee, palm facing up, hex dumbbell curled up by bending only the wrist, other hand resting on the other thigh",
+    "pose": "performing a seated dumbbell wrist curl: sitting on a black flat bench, leaning forward, right forearm resting flat along the top of the right thigh with the palm facing up toward the ceiling, the hand just past the knee, the wrist bent up curling a small hex dumbbell held horizontally in the open palm, left hand on the left knee",
     "vue": "profil",
     "mannequin": true
   },
@@ -173,7 +173,7 @@
     "mannequin": true
   },
   "goblet-squat": {
-    "pose": "performing a goblet squat at the bottom position: holding one hex dumbbell vertically against the chest with both hands cupped under the top end, elbows pointing down inside the knees, thighs below parallel, heels flat on the floor, knees over the toes, torso fairly upright with a flat back",
+    "pose": "performing a goblet squat at the very bottom of a deep squat: hips lower than the knees, thighs below parallel, holding one hex dumbbell vertically right against his upper chest with both hands cupped under the top plate, elbows down inside the knees, heels flat, torso upright with a flat back",
     "vue": "profil",
     "mannequin": true
   },
@@ -226,7 +226,7 @@
     "mannequin": true
   },
   "hip-thrust-barre": {
-    "pose": "performing a barbell hip thrust at the top position: shoulder blades resting on the edge of a black flat bench placed crosswise behind him, a barbell with black bumper plates across the hip crease held by both hands, hips lifted so the torso is horizontal and in line with the thighs, knees bent at 90 degrees with vertical shins, feet flat on the floor, chin tucked",
+    "pose": "performing a barbell hip thrust at the top position: his upper back and shoulder blades rest across the long side of a black flat bench placed crosswise behind him, a long steel barbell loaded with a large black bumper plate on each end lies across his hip crease, both hands holding the bar beside the hips, hips lifted so the torso and thighs form one horizontal line, knees bent at 90 degrees, shins vertical, feet flat on the floor",
     "vue": "profil",
     "mannequin": true
   },
@@ -241,7 +241,7 @@
     "mannequin": true
   },
   "mollets-assis-halteres": {
-    "pose": "performing a seated calf raise with dumbbells at the top: sitting upright on a black flat bench, the balls of both feet on the edge of a low black step with the heels raised high off the edge, a hex dumbbell standing upright on each knee, hands steadying the dumbbells",
+    "pose": "performing a seated calf raise with dumbbells at the top: sitting upright on a black flat bench, the balls of both feet on a low black step in front of the bench, heels raised high, two hex dumbbells lying horizontally across the tops of his thighs just above the knees, both hands resting on the dumbbells to hold them down",
     "vue": "profil",
     "mannequin": true
   },

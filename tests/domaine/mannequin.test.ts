@@ -56,8 +56,8 @@ const longueurs = (m: Mannequin) =>
   }));
 
 describe('mannequins de poses.py dans l’appli', () => {
-  it('121 mannequins, tous valides, tous pour un exercice de la bibliothèque', () => {
-    expect(Object.keys(TOUS)).toHaveLength(121);
+  it('122 mannequins, tous valides, tous pour un exercice de la bibliothèque', () => {
+    expect(Object.keys(TOUS)).toHaveLength(122);
     for (const [id, m] of Object.entries(TOUS)) {
       expect(mannequinValide(m), id).toBe(true);
       expect(PAR_ID.has(id), id).toBe(true);
