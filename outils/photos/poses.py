@@ -64,16 +64,16 @@ POSES: dict[str, dict] = {
     'front-lever-groupe': {'derriere': [('barre', 110, 40, 990)], 'articulations': {
         'hanche': (430, 300), 'epaule': (580, 300), 'cou': (602, 302), 'tete': (642, 306),
         'coude_p': (560, 210), 'poignet_p': (546, 132), 'main_p': (546, 114), 'coude_l': (552, 210), 'poignet_l': (538, 132), 'main_l': (538, 114),
-        'genou_p': (540, 236), 'cheville_p': (424, 210), 'pied_p': (372, 200), 'genou_l': (532, 244), 'cheville_l': (418, 220), 'pied_l': (366, 212)}},
+        'genou_p': (540, 236), 'cheville_p': (424, 210), 'pied_p': (374, 193), 'genou_l': (532, 244), 'cheville_l': (418, 220), 'pied_l': (368, 204)}},
     # --- Dips ---------------------------------------------------------------------------------------------------
     'dips-anneaux': {'derriere': [('anneaux', 524, 424, 22)], 'devant': [('anneaux', 512, 428, 22)], 'articulations': {
         'hanche': (522, 494), 'epaule': (590, 360), 'cou': (608, 346), 'tete': (640, 318),
         'coude_p': (500, 346), 'poignet_p': (512, 420), 'main_p': (514, 430), 'coude_l': (510, 342), 'poignet_l': (522, 416), 'main_l': (524, 426),
-        'genou_p': (556, 618), 'cheville_p': (434, 590), 'pied_p': (378, 568), 'genou_l': (544, 622), 'cheville_l': (444, 576), 'pied_l': (390, 556)}},
+        'genou_p': (556, 618), 'cheville_p': (434, 590), 'pied_p': (374, 583), 'genou_l': (544, 622), 'cheville_l': (444, 576), 'pied_l': (390, 556)}},
     'dips-barres': {'derriere': [('barres-dips', 340, 700, 430)], 'articulations': {
         'hanche': (522, 500), 'epaule': (590, 366), 'cou': (608, 352), 'tete': (640, 324),
         'coude_p': (500, 352), 'poignet_p': (512, 426), 'main_p': (520, 432), 'coude_l': (510, 348), 'poignet_l': (522, 422), 'main_l': (530, 430),
-        'genou_p': (556, 624), 'cheville_p': (434, 596), 'pied_p': (378, 574), 'genou_l': (544, 628), 'cheville_l': (444, 582), 'pied_l': (390, 562)}},
+        'genou_p': (556, 624), 'cheville_p': (434, 596), 'pied_p': (374, 589), 'genou_l': (544, 628), 'cheville_l': (444, 582), 'pied_l': (390, 562)}},
     'dips-banc': {'derriere': [('banc', 180, 432, 582)], 'articulations': {
         'hanche': (492, 642), 'epaule': (480, 472), 'cou': (486, 452), 'tete': (500, 412),
         'coude_p': (384, 504), 'poignet_p': (428, 578), 'main_p': (456, 584), 'coude_l': (392, 500), 'poignet_l': (436, 576), 'main_l': (462, 582),
@@ -100,7 +100,7 @@ POSES: dict[str, dict] = {
     'planche-genoux': {'derriere': [('tapis', 120, 900, SOL_T)], 'articulations': {
         'epaule': (700, 586), 'cou': (721, 579), 'tete': (762, 568), 'hanche': (558, 634),
         'coude_p': (700, 678), 'poignet_p': (780, 682), 'main_p': (818, 682), 'coude_l': (708, 676), 'poignet_l': (788, 680), 'main_l': (826, 680),
-        'genou_p': (420, 682), 'cheville_p': (330, 590), 'pied_p': (300, 556), 'genou_l': (426, 680), 'cheville_l': (350, 586), 'pied_l': (318, 552)}},
+        'genou_p': (420, 682), 'cheville_p': (330, 590), 'pied_p': (295, 561), 'genou_l': (426, 680), 'cheville_l': (350, 586), 'pied_l': (318, 552)}},
     'planche-ours': {'derriere': [('tapis', 120, 900, SOL_T)], 'articulations': {
         'epaule': (650, 525), 'cou': (672, 520), 'tete': (712, 512), 'hanche': (500, 525),
         'coude_p': (650, 616), 'poignet_p': (650, 690), 'main_p': (682, 698), 'coude_l': (658, 614), 'poignet_l': (658, 688), 'main_l': (690, 696),
@@ -123,26 +123,26 @@ POSES: dict[str, dict] = {
         'genou_p': (652, 522), 'cheville_p': (532, 470), 'pied_p': (498, 446), 'genou_l': (644, 528), 'cheville_l': (526, 478), 'pied_l': (492, 456)}},
     'extension-dos-banc': {'derriere': [('canape', 30, 210), ('banc', 240, 562, 582)], 'articulations': {
         'hanche': (560, 558), 'epaule': (710, 558), 'cou': (732, 560), 'tete': (772, 568),
-        'coude_p': (702, 632), 'poignet_p': (650, 600), 'main_p': (622, 588), 'coude_l': (712, 628), 'poignet_l': (664, 596), 'main_l': (636, 584),
+        'coude_p': (702, 632), 'poignet_p': (738, 583), 'main_p': (752, 556), 'coude_l': (712, 628), 'poignet_l': (739, 577), 'main_l': (749, 548),
         'genou_p': (430, 560), 'cheville_p': (300, 562), 'pied_p': (244, 580), 'genou_l': (434, 556), 'cheville_l': (304, 558), 'pied_l': (248, 576)}},
     'dragon-flag': {'derriere': [('banc', 380, 830, 582)], 'articulations': {
         'epaule': (720, 560), 'cou': (742, 562), 'tete': (782, 560), 'hanche': (614, 454),
         'coude_p': (792, 514), 'poignet_p': (836, 572), 'main_p': (842, 594), 'coude_l': (786, 518), 'poignet_l': (830, 576), 'main_l': (836, 596),
         'genou_p': (522, 362), 'cheville_p': (430, 270), 'pied_p': (392, 230), 'genou_l': (528, 368), 'cheville_l': (436, 276), 'pied_l': (398, 236)}},
     'rollout-anneaux': {'derriere': [('tapis', 100, 900, SOL_T), ('anneaux', 800, 498, 22, 620)], 'articulations': {
-        'pied_p': (150, 692), 'cheville_p': (210, 692), 'genou_p': (330, 690), 'hanche': (448, 635),
+        'pied_p': (150, 699), 'cheville_p': (210, 692), 'genou_p': (330, 690), 'hanche': (448, 635),
         'epaule': (584, 572), 'cou': (604, 563), 'tete': (642, 548),
         'coude_p': (673, 540), 'poignet_p': (750, 512), 'main_p': (790, 500), 'coude_l': (668, 536), 'poignet_l': (744, 508), 'main_l': (784, 496),
-        'genou_l': (336, 686), 'cheville_l': (216, 688), 'pied_l': (156, 688)}},
+        'genou_l': (336, 686), 'cheville_l': (216, 688), 'pied_l': (156, 695)}},
     # --- Allongé sur le dos ---------------------------------------------------------------------------------------
     'leg-curl-anneaux': {'derriere': [('tapis', 110, 960, SOL_T), ('anneaux', 392, 636, 22)], 'articulations': {
         'tete': (790, 660), 'cou': (750, 664), 'epaule': (722, 665), 'hanche': (560, 590),
         'coude_p': (630, 684), 'poignet_p': (550, 690), 'main_p': (512, 692), 'coude_l': (636, 680), 'poignet_l': (556, 686), 'main_l': (518, 688),
-        'genou_p': (442, 535), 'cheville_p': (388, 640), 'pied_p': (398, 586), 'genou_l': (448, 540), 'cheville_l': (396, 642), 'pied_l': (406, 590)}},
+        'genou_p': (442, 535), 'cheville_p': (388, 640), 'pied_p': (351, 600), 'genou_l': (448, 540), 'cheville_l': (396, 642), 'pied_l': (360, 603)}},
     'leg-curl-swiss-ball': {'derriere': [('tapis', 110, 960, SOL_T), ('ballon', 372, 650, 62)], 'articulations': {
         'tete': (790, 660), 'cou': (750, 664), 'epaule': (722, 665), 'hanche': (560, 588),
         'coude_p': (630, 684), 'poignet_p': (550, 690), 'main_p': (512, 692), 'coude_l': (636, 680), 'poignet_l': (556, 686), 'main_l': (518, 688),
-        'genou_p': (446, 518), 'cheville_p': (402, 596), 'pied_p': (414, 542), 'genou_l': (452, 522), 'cheville_l': (410, 598), 'pied_l': (422, 546)}},
+        'genou_p': (446, 518), 'cheville_p': (402, 596), 'pied_p': (366, 554), 'genou_l': (452, 522), 'cheville_l': (410, 598), 'pied_l': (375, 558)}},
     'hip-thrust-barre': {'derriere': [('banc', 180, 420, 582)], 'devant': [('disque', 562, 512)], 'articulations': {
         'epaule': (410, 560), 'cou': (390, 556), 'tete': (352, 540), 'hanche': (562, 560),
         'coude_p': (500, 590), 'poignet_p': (548, 528), 'main_p': (562, 514), 'coude_l': (506, 586), 'poignet_l': (554, 524), 'main_l': (568, 510),
@@ -213,16 +213,16 @@ POSES: dict[str, dict] = {
         'genou_p': (394, 576), 'cheville_p': (440, 700), 'pied_p': (486, 656), 'genou_l': (388, 578), 'cheville_l': (432, 702), 'pied_l': (478, 658)}},
     'mollets-marche': {'derriere': [('mur', 660, 'd'), ('marche', 420, 640, 650)], 'articulations': maj(corps(
         (428, 352), 178, bp=(100, 92), bl=(98, 90), jp=(0, 0, 130), jl=(2, 2, 130)),
-        cheville_p=(428, 610), genou_p=(428, 480), pied_p=(474, 648), cheville_l=(410, 606), genou_l=(412, 478), pied_l=(456, 646))},
+        cheville_p=(428, 610), genou_p=(428, 480), pied_p=(474, 648), cheville_l=(398, 605), genou_l=(412, 478), pied_l=(440, 649))},
     'mollets-marche-unilateral': {'derriere': [('mur', 660, 'd'), ('marche', 420, 640, 650)], 'articulations': maj(corps(
         (428, 352), 178, bp=(100, 92), bl=(20, 60)),
-        genou_p=(428, 480), cheville_p=(428, 610), pied_p=(474, 648), genou_l=(440, 482), cheville_l=(404, 600), pied_l=(380, 570))},
+        genou_p=(428, 480), cheville_p=(428, 610), pied_p=(474, 648), genou_l=(440, 482), cheville_l=(404, 600), pied_l=(442, 593))},
     'extension-genou-terminale-elastique': {'derriere': [('mur', 800, 'd')], 'devant': [('elastique', [(800, 574), (536, 572), (520, 588), (504, 572)])],
                                             'articulations': corps((520, 444), 178, bp=(-30, 34), bl=(-28, 36), jp=(0, 0, 90), jl=(-12, -12, 70))},
     'curl-poulie-derriere': {'derriere': [('poulie', 80, 160), ('cable', [(110, 690), (612, 380)])], 'articulations': corps(
         (520, 444), 178, bp=(-16, 96), bl=(14, 60), jp=(10, 0, 90), jl=(-12, -6, 90))},
-    'extension-triceps-nuque-poulie': {'derriere': [('poulie', 80, 160), ('cable', [(110, 690), (476, 304)])], 'articulations': corps(
-        (500, 448), 178, 172, bp=(174, -20), bl=(176, -18), jp=(16, 0, 90), jl=(-16, -14, 90))},
+    'extension-triceps-nuque-poulie': {'derriere': [('poulie', 80, 160), ('cable', [(110, 690), (444, 301)])], 'articulations': corps(
+        (500, 448), 178, 172, bp=(174, -36), bl=(176, -34), jp=(16, 0, 90), jl=(-16, -14, 90))},
     'pushdown-poulie': {'derriere': [('poulie', 760, 840), ('cable', [(774, 132), (576, 498)])], 'articulations': corps(
         (520, 444), 172, bp=(5, 10), bl=(7, 12), jp=(4, 0, 90), jl=(-6, -2, 90))},
     'rentrer-menton': {'articulations': corps((520, 444), 180, 186)},
@@ -275,9 +275,9 @@ POSES: dict[str, dict] = {
         'cou': (496, 420), 'tete': (496, 378),
         'coude_p': (456, 530), 'poignet_p': (486, 482), 'main_p': (494, 468), 'coude_l': (536, 530), 'poignet_l': (506, 482), 'main_l': (498, 468),
         'genou_p': (344, 586), 'cheville_p': (336, 704), 'pied_p': (316, 712), 'genou_l': (642, 640), 'cheville_l': (762, 690), 'pied_l': (772, 656)}},
-    'traction-australienne-pieds-sureleves': {'derriere': [('chaise', 140, 262, 582, 'g'), ('barres-dips', 600, 780, 448)], 'articulations': {
+    'traction-australienne-pieds-sureleves': {'derriere': [('chaise', 140, 262, 582, 'g'), ('barres-dips', 560, 780, 436)], 'articulations': {
         'epaule': (640, 495), 'cou': (662, 492), 'tete': (702, 488), 'hanche': (492, 520),
-        'coude_p': (588, 562), 'poignet_p': (644, 470), 'main_p': (652, 452), 'coude_l': (594, 558), 'poignet_l': (648, 466), 'main_l': (656, 448),
+        'coude_p': (588, 562), 'poignet_p': (603, 455), 'main_p': (603, 436), 'coude_l': (594, 558), 'poignet_l': (605, 452), 'main_l': (605, 432),
         'genou_p': (364, 542), 'cheville_p': (236, 564), 'pied_p': (214, 520), 'genou_l': (368, 538), 'cheville_l': (240, 560), 'pied_l': (218, 516)}},
     'kickback-haltere': {'derriere': [('banc', 380, 780, 582)], 'devant': [('haltere-bout', 480, 458)], 'articulations': {
         'hanche': (540, 440), 'epaule': (690, 440), 'cou': (712, 438), 'tete': (752, 432),
@@ -287,18 +287,18 @@ POSES: dict[str, dict] = {
     # --- Reprise des positions clés (2026-12-05) ---
     'pompe': {'derriere': [('tapis', 120, 900, 700)], 'articulations': {'epaule': (652, 640), 'cou': (674, 636), 'tete': (714, 628), 'hanche': (508, 662), 'coude_p': (584, 598), 'poignet_p': (636, 690), 'main_p': (664, 698), 'coude_l': (592, 596), 'poignet_l': (644, 690), 'main_l': (672, 698), 'genou_p': (384, 680), 'cheville_p': (260, 694), 'pied_p': (224, 706), 'genou_l': (386, 677), 'cheville_l': (262, 691), 'pied_l': (226, 703)}},
     'pompe-elastique': {'derriere': [('tapis', 120, 900, 700)], 'devant': [('elastique', [(640, 696), (604, 622), (650, 618), (676, 696)])], 'articulations': {'epaule': (652, 640), 'cou': (674, 636), 'tete': (714, 628), 'hanche': (508, 662), 'coude_p': (584, 598), 'poignet_p': (636, 690), 'main_p': (664, 698), 'coude_l': (592, 596), 'poignet_l': (644, 690), 'main_l': (672, 698), 'genou_p': (384, 680), 'cheville_p': (260, 694), 'pied_p': (224, 706), 'genou_l': (386, 677), 'cheville_l': (262, 691), 'pied_l': (226, 703)}},
-    'pompe-genoux': {'derriere': [('tapis', 120, 900, 700)], 'articulations': {'epaule': (652, 640), 'cou': (674, 636), 'tete': (714, 628), 'hanche': (530, 664), 'coude_p': (584, 598), 'poignet_p': (636, 690), 'main_p': (664, 698), 'coude_l': (592, 596), 'poignet_l': (644, 690), 'main_l': (672, 698), 'genou_p': (420, 694), 'cheville_p': (330, 640), 'pied_p': (300, 620), 'genou_l': (424, 692), 'cheville_l': (336, 636), 'pied_l': (306, 616)}},
-    'pompe-inclinee': {'derriere': [('banc', 640, 860, 582)], 'articulations': {'epaule': (700, 540), 'cou': (722, 534), 'tete': (762, 522), 'hanche': (522, 606), 'coude_p': (636, 496), 'poignet_p': (690, 574), 'main_p': (718, 582), 'coude_l': (644, 492), 'poignet_l': (698, 572), 'main_l': (726, 580), 'genou_p': (398, 654), 'cheville_p': (276, 700), 'pied_p': (240, 708), 'genou_l': (400, 651), 'cheville_l': (278, 697), 'pied_l': (242, 705)}},
-    'pompe-declinee': {'derriere': [('tapis', 300, 900, 700), ('chaise', 140, 262, 582, 'g')], 'articulations': {'epaule': (652, 640), 'cou': (674, 636), 'tete': (714, 628), 'hanche': (520, 616), 'coude_p': (584, 598), 'poignet_p': (636, 690), 'main_p': (664, 698), 'coude_l': (592, 596), 'poignet_l': (644, 690), 'main_l': (672, 698), 'genou_p': (392, 594), 'cheville_p': (264, 578), 'pied_p': (228, 570), 'genou_l': (394, 591), 'cheville_l': (266, 575), 'pied_l': (230, 567)}},
+    'pompe-genoux': {'derriere': [('tapis', 120, 900, 700)], 'articulations': {'epaule': (652, 640), 'cou': (674, 636), 'tete': (714, 628), 'hanche': (530, 664), 'coude_p': (584, 598), 'poignet_p': (636, 690), 'main_p': (664, 698), 'coude_l': (592, 596), 'poignet_l': (644, 690), 'main_l': (672, 698), 'genou_p': (420, 694), 'cheville_p': (330, 640), 'pied_p': (297, 625), 'genou_l': (424, 692), 'cheville_l': (336, 636), 'pied_l': (304, 620)}},
+    'pompe-inclinee': {'derriere': [('banc', 640, 860, 582)], 'articulations': {'epaule': (700, 540), 'cou': (722, 534), 'tete': (762, 522), 'hanche': (522, 606), 'coude_p': (636, 496), 'poignet_p': (690, 574), 'main_p': (718, 582), 'coude_l': (634, 507), 'poignet_l': (699, 578), 'main_l': (728, 582), 'genou_p': (398, 654), 'cheville_p': (276, 700), 'pied_p': (240, 708), 'genou_l': (400, 651), 'cheville_l': (278, 697), 'pied_l': (242, 705)}},
+    'pompe-declinee': {'derriere': [('tapis', 300, 900, 700), ('chaise', 140, 262, 582, 'g')], 'articulations': {'epaule': (652, 640), 'cou': (674, 636), 'tete': (714, 628), 'hanche': (520, 616), 'coude_p': (584, 598), 'poignet_p': (636, 690), 'main_p': (664, 698), 'coude_l': (592, 596), 'poignet_l': (644, 690), 'main_l': (672, 698), 'genou_p': (392, 594), 'cheville_p': (264, 578), 'pied_p': (227, 577), 'genou_l': (394, 591), 'cheville_l': (266, 575), 'pied_l': (229, 574)}},
     'pompe-deficit': {'derriere': [('tapis', 120, 900, 700), ('barres-dips', 610, 690, 640)], 'articulations': {'epaule': (654, 650), 'cou': (676, 646), 'tete': (716, 638), 'hanche': (508, 664), 'coude_p': (586, 608), 'poignet_p': (640, 640), 'main_p': (668, 640), 'coude_l': (594, 606), 'poignet_l': (648, 640), 'main_l': (676, 640), 'genou_p': (384, 680), 'cheville_p': (260, 694), 'pied_p': (224, 706), 'genou_l': (386, 677), 'cheville_l': (262, 691), 'pied_l': (226, 703)}},
-    'developpe-couche-halteres': {'derriere': [('banc', 300, 770, 582)], 'devant': [('haltere', 628, 498, 0)], 'articulations': {'hanche': (430, 560), 'epaule': (640, 556), 'cou': (662, 556), 'tete': (704, 550), 'coude_p': (612, 610), 'poignet_p': (626, 528), 'main_p': (628, 504), 'coude_l': (620, 606), 'poignet_l': (632, 524), 'main_l': (634, 500), 'genou_p': (318, 520), 'cheville_p': (318, 700), 'pied_p': (262, 708), 'genou_l': (322, 516), 'cheville_l': (324, 698), 'pied_l': (268, 706)}},
+    'developpe-couche-halteres': {'derriere': [('banc', 300, 770, 582)], 'devant': [('haltere', 601, 498, 0)], 'articulations': {'hanche': (430, 560), 'epaule': (640, 556), 'cou': (662, 556), 'tete': (704, 550), 'coude_p': (612, 610), 'poignet_p': (608, 527), 'main_p': (605, 503), 'coude_l': (620, 606), 'poignet_l': (608, 524), 'main_l': (603, 500), 'genou_p': (318, 520), 'cheville_p': (318, 700), 'pied_p': (262, 708), 'genou_l': (322, 516), 'cheville_l': (324, 698), 'pied_l': (268, 706)}},
     'developpe-couche-barre': {'derriere': [('banc', 300, 770, 582)], 'devant': [('disque', 628, 500)], 'articulations': {'hanche': (430, 560), 'epaule': (640, 556), 'cou': (662, 556), 'tete': (704, 550), 'coude_p': (604, 606), 'poignet_p': (622, 520), 'main_p': (626, 502), 'coude_l': (612, 602), 'poignet_l': (628, 516), 'main_l': (632, 498), 'genou_p': (318, 520), 'cheville_p': (318, 700), 'pied_p': (262, 708), 'genou_l': (322, 516), 'cheville_l': (324, 698), 'pied_l': (268, 706)}},
     'developpe-sol-halteres': {'derriere': [('tapis', 120, 900, 700)], 'devant': [('haltere', 632, 596, 0)], 'articulations': {'hanche': (450, 680), 'epaule': (640, 676), 'cou': (662, 676), 'tete': (704, 670), 'coude_p': (612, 690), 'poignet_p': (628, 616), 'main_p': (632, 598), 'coude_l': (620, 688), 'poignet_l': (634, 612), 'main_l': (638, 594), 'genou_p': (362, 588), 'cheville_p': (330, 698), 'pied_p': (272, 706), 'genou_l': (366, 586), 'cheville_l': (336, 696), 'pied_l': (278, 704)}},
     'developpe-militaire-debout-halteres': {'vue': 'face', 'devant': [('haltere', 386, 230, 0), ('haltere', 614, 230, 0)], 'articulations': {'cou': (500, 274), 'tete': (500, 232), 'epaule': (500, 294), 'hanche': (500, 444), 'epaule_p': (452, 294), 'epaule_l': (548, 294), 'hanche_p': (474, 444), 'hanche_l': (526, 444), 'coude_p': (358, 310), 'poignet_p': (364, 230), 'main_p': (367, 194), 'coude_l': (642, 310), 'poignet_l': (636, 230), 'main_l': (633, 194), 'genou_p': (465, 574), 'cheville_p': (460, 704), 'pied_p': (446, 718), 'genou_l': (535, 574), 'cheville_l': (540, 704), 'pied_l': (554, 718)}},
     'developpe-militaire-elastique': {'vue': 'face', 'devant': [('elastique', [(470, 706), (400, 250)]), ('elastique', [(530, 706), (600, 250)])], 'articulations': {'cou': (500, 274), 'tete': (500, 232), 'epaule': (500, 294), 'hanche': (500, 444), 'epaule_p': (452, 294), 'epaule_l': (548, 294), 'hanche_p': (474, 444), 'hanche_l': (526, 444), 'coude_p': (358, 310), 'poignet_p': (364, 230), 'main_p': (367, 194), 'coude_l': (642, 310), 'poignet_l': (636, 230), 'main_l': (633, 194), 'genou_p': (465, 574), 'cheville_p': (460, 704), 'pied_p': (446, 718), 'genou_l': (535, 574), 'cheville_l': (540, 704), 'pied_l': (554, 718)}},
     'developpe-militaire-barre': {'vue': 'face', 'devant': [('barre-face', 290, 360, 640)], 'articulations': {'cou': (500, 274), 'tete': (500, 232), 'epaule': (500, 294), 'hanche': (500, 444), 'epaule_p': (452, 294), 'epaule_l': (548, 294), 'hanche_p': (474, 444), 'hanche_l': (526, 444), 'coude_p': (420, 383), 'poignet_p': (398, 306), 'main_p': (388, 271), 'coude_l': (580, 383), 'poignet_l': (602, 306), 'main_l': (612, 271), 'genou_p': (465, 574), 'cheville_p': (460, 704), 'pied_p': (446, 718), 'genou_l': (535, 574), 'cheville_l': (540, 704), 'pied_l': (554, 718)}},
     'developpe-militaire-assis-halteres': {'vue': 'face', 'derriere': [('banc', 360, 640, 560)], 'devant': [('haltere', 386, 346, 0), ('haltere', 614, 346, 0)], 'articulations': {'cou': (500, 390), 'tete': (500, 348), 'epaule': (500, 410), 'hanche': (500, 560), 'epaule_p': (452, 410), 'epaule_l': (548, 410), 'hanche_p': (474, 560), 'hanche_l': (526, 560), 'coude_p': (358, 426), 'poignet_p': (364, 346), 'main_p': (367, 310), 'coude_l': (642, 426), 'poignet_l': (636, 346), 'main_l': (633, 310), 'genou_p': (361, 625), 'cheville_p': (361, 755), 'pied_p': (347, 769), 'genou_l': (639, 625), 'cheville_l': (639, 755), 'pied_l': (653, 769)}},
-    'kickback-elastique': {'devant': [('elastique', [(610, 708), (486, 456)])], 'articulations': {'hanche': (520, 450), 'epaule': (680, 430), 'cou': (702, 426), 'tete': (744, 418), 'coude_p': (600, 444), 'poignet_p': (522, 454), 'main_p': (486, 456), 'coude_l': (668, 512), 'poignet_l': (636, 540), 'main_l': (616, 552), 'genou_p': (476, 572), 'cheville_p': (430, 694), 'pied_p': (474, 708), 'genou_l': (604, 562), 'cheville_l': (596, 700), 'pied_l': (656, 706)}},
+    'kickback-elastique': {'devant': [('elastique', [(610, 708), (486, 456)])], 'articulations': {'hanche': (520, 450), 'epaule': (680, 430), 'cou': (702, 426), 'tete': (744, 418), 'coude_p': (600, 444), 'poignet_p': (522, 454), 'main_p': (486, 456), 'coude_l': (668, 512), 'poignet_l': (658, 553), 'main_l': (649, 575), 'genou_p': (476, 572), 'cheville_p': (430, 694), 'pied_p': (474, 708), 'genou_l': (604, 562), 'cheville_l': (596, 700), 'pied_l': (656, 706)}},
     'burpee': {'derriere': [('tapis', 120, 900, 700)], 'articulations': {'hanche': (470, 560), 'epaule': (600, 520), 'cou': (620, 512), 'tete': (656, 494), 'coude_p': (626, 610), 'poignet_p': (640, 690), 'main_p': (676, 698), 'coude_l': (632, 608), 'poignet_l': (646, 688), 'main_l': (682, 696), 'genou_p': (560, 620), 'cheville_p': (470, 690), 'pied_p': (520, 704), 'genou_l': (566, 616), 'cheville_l': (476, 686), 'pied_l': (526, 700)}},
     'mollets-debout-haltere': {'derriere': [('marche', 420, 640, 650)], 'devant': [('haltere', 432, 414, 0)], 'articulations': {'tete': (435, 138), 'cou': (434, 180), 'epaule': (433, 202), 'hanche': (428, 352), 'coude_p': (436, 297), 'poignet_p': (436, 377), 'main_p': (436, 417), 'coude_l': (430, 297), 'poignet_l': (430, 377), 'main_l': (430, 417), 'genou_p': (428, 480), 'cheville_p': (428, 610), 'pied_p': (474, 648), 'genou_l': (412, 478), 'cheville_l': (410, 606), 'pied_l': (456, 646)}},
 }
@@ -314,3 +314,19 @@ for _lot in ('poses_lot1', 'poses_lot2', 'poses_lot3', 'poses_lot4', 'poses_lot5
 _RETOUCHES = Path(__file__).parent / 'retouches.json'
 if _RETOUCHES.exists():
     POSES |= json.loads(_RETOUCHES.read_text(encoding='utf-8'))
+
+# Trois poses reprises pour rester dans les amplitudes de l'appli (8 décembre 2026).
+# Pompe déficit, en bas : mains sur des poignées sous les coudes, avant-bras verticaux, poitrine plus basse que les
+# mains, coudes au-dessus du dos (longueurs réelles).
+_j = {'epaule': (640, 662), 'cou': (662, 658), 'tete': (704, 650), 'hanche': (492, 672),
+      'genou_p': (362, 678), 'cheville_p': (232, 668), 'pied_p': (246, 712), 'genou_l': (364, 676), 'cheville_l': (234, 666), 'pied_l': (248, 710),
+      'coude_p': (600, 578), 'poignet_p': (600, 658), 'main_p': (624, 666), 'coude_l': (606, 576), 'poignet_l': (606, 656), 'main_l': (630, 664)}
+POSES['pompe-deficit'] = {'derriere': [('tapis', 120, 900, 700)], 'devant': [('barres-dips', 576, 650, 668)], 'articulations': _j}
+
+# Pompe inclinée : chevilles un peu plus hautes, pointes des pieds posées au sol.
+_p = POSES['pompe-inclinee']['articulations']
+_p |= {'genou_p': (400, 646), 'cheville_p': (282, 690), 'pied_p': (236, 712), 'genou_l': (402, 643), 'cheville_l': (284, 687), 'pied_l': (238, 709)}
+
+# Releveurs du pied : genou arrière poussé vers l'avant, dessus des orteils au sol derrière soi.
+_p = POSES['etirement-releveurs-pied']['articulations']
+_p |= {'genou_p': (612, 590), 'cheville_p': (500, 655), 'pied_p': (476, 712)}

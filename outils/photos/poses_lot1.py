@@ -107,7 +107,7 @@ POSES_LOT['bird-dog'] = {'derriere': [('tapis', 150, 880, SOL_T)], 'articulation
 
 # --- Curl poulie basse bras derrière : dos à la poulie, coude droit en arrière du buste, câble tendu jusqu'à la main --
 def _curl_derriere():
-    j = corps((500, 446), 172, 174, bp=(-40, 24), bl=(10, 14), jp=(14, 2, 88), jl=(-12, -6, 86))
+    j = corps((500, 446), 172, 174, bp=(-40, 24), bl=(10, 14), jp=(14, 2, 88), jl=(-10, -10, 86))
     j['main_p'] = d(j['poignet_p'], 24, 34)
     return j
 
@@ -186,7 +186,7 @@ def _poirier():
         h = (j['hanche'][0] + dx, j['hanche'][1])
         j[f'genou_{c}'] = d(h, 176, 130)
         j[f'cheville_{c}'] = d(j[f'genou_{c}'], 176, 130)
-        j[f'pied_{c}'] = d(j[f'cheville_{c}'], 172, 62)
+        j[f'pied_{c}'] = d(j[f'cheville_{c}'], 180, 62)
     return j
 
 

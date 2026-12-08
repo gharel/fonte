@@ -227,7 +227,7 @@ POSES_LOT['planche'] = {'derriere': [('tapis', 110, 900, 700)], 'articulations':
 # --- Crunch au sol : tête et épaules enroulées, bas du dos au sol, genoux pliés, mains aux tempes ------------------------
 _H = (520, 668)
 _S = (663, 622)
-_j = tronc(_H, ang(_H, _S), 185)
+_j = tronc(_H, ang(_H, _S), 170)
 jambe(_j, 'p', (405, 698), (440, 570), pied=-84)
 jambe(_j, 'l', (412, 698), (448, 572), pied=-84)
 bras(_j, 'p', (_j['tete'][0] + 4, _j['tete'][1] + 22), (600, 560), main=50)

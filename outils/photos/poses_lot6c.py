@@ -56,7 +56,7 @@ def _bande_cuisse(j, c, t=0.78, larg=27):
 # Développé poitrine : élastique ancré derrière à hauteur de poitrine, bras tendus devant, fente légère.
 _j = _tronc((520, 470))
 _jambe(_j, 'p', (600, 704))
-_jambe(_j, 'l', (430, 704))
+_jambe(_j, 'l', (430, 704), pied=82)
 _bras(_j, 'p', (690, 322))
 _bras(_j, 'l', (684, 316))
 POSES_LOT['developpe-elastique'] = {'derriere': [('mur', 200, 'g'), ('elastique', [(204, 318), (500, 318)])],
@@ -114,8 +114,8 @@ POSES_LOT['curl-elastique'] = {'devant': [('elastique', [(532, 708), _j['main_p'
 _j = _tronc((500, 456), 180, 184)
 _jambe(_j, 'p', (575, 704))
 _jambe(_j, 'l', (425, 704))
-_bras(_j, 'p', d(_j['epaule'], 176, 173), sens=-1)
-_bras(_j, 'l', d(_j['epaule'], 173, 172), sens=-1)
+_bras(_j, 'p', d(_j['epaule'], 176, 173), sens=1)
+_bras(_j, 'l', d(_j['epaule'], 173, 172), sens=1)
 POSES_LOT['extension-triceps-nuque-elastique'] = {'derriere': [('elastique', [(600, 708), (446, 540), (440, 340), _j['main_p']])],
                                                   'articulations': _j}
 
@@ -140,8 +140,8 @@ POSES_LOT['souleve-terre-roumain-elastique'] = {'devant': [('elastique', [(552, 
 _j = {'hanche': (572, 592), 'epaule': (445, 672), 'cou': (415, 674), 'tete': (376, 670)}
 _jambe(_j, 'p', (692, 706))
 _jambe(_j, 'l', (682, 706))
-_bras(_j, 'p', (612, 696), sens=-1)
-_bras(_j, 'l', (606, 694), sens=-1)
+_bras(_j, 'p', (612, 696), sens=1)
+_bras(_j, 'l', (606, 694), sens=1)
 POSES_LOT['pont-fessier-mini-bande'] = {'derriere': [('tapis', 150, 900, SOL_T)],
                                         'devant': [('elastique', _bande_cuisse(_j, 'p'))], 'articulations': _j}
 
@@ -217,8 +217,8 @@ POSES_LOT['crunch-poulie'] = {'derriere': [('tapis', 150, 760, SOL_T), ('poulie'
 # --- Anneaux --------------------------------------------------------------------------------------------------------------
 # Rowing : corps incliné sous les anneaux, talons au sol, coudes tirés derrière, anneaux contre la poitrine.
 _j = _tronc((471, 552), 122, 130)
-_jambe(_j, 'p', (250, 690), pied=185)
-_jambe(_j, 'l', (256, 692), pied=185)
+_jambe(_j, 'p', (250, 690), sens=1, pied=205)
+_jambe(_j, 'l', (262, 692), sens=1, pied=205)
 _bras(_j, 'p', (566, 452), sens=-1, main=(576, 448))
 _bras(_j, 'l', (560, 456), sens=-1, main=(570, 452))
 POSES_LOT['rowing-anneaux'] = {'derriere': [('tapis', 120, 700, SOL_T), ('anneaux', 590, 450, 22, 570)],
@@ -238,15 +238,15 @@ POSES_LOT['ecarte-anneaux'] = {'vue': 'face', 'derriere': [('tapis', 120, 900, S
 _j = _tronc((450, 468), 205, 195)
 _jambe(_j, 'p', (560, 704))
 _jambe(_j, 'l', (552, 704))
-_bras(_j, 'p', (418, 270), sens=1, main=(430, 262))
-_bras(_j, 'l', (412, 274), sens=1, main=(424, 266))
+_bras(_j, 'p', (418, 270), sens=1)
+_bras(_j, 'l', (412, 274), sens=1)
 POSES_LOT['curl-anneaux'] = {'derriere': [('tapis', 280, 760, SOL_T), ('anneaux', 430, 262, 22, 560)],
                              'devant': [('anneaux', 424, 266, 22, 556)], 'articulations': _j}
 
 # Extension des triceps aux anneaux : planche inclinée, coudes pliés, front près des mains entre les anneaux.
 _j = _tronc((492, 566), 118, 110)
-_jambe(_j, 'p', (262, 688), pied=-72)
-_jambe(_j, 'l', (268, 690), pied=-72)
+_jambe(_j, 'p', (262, 688), sens=1, pied=-72)
+_jambe(_j, 'l', (276, 690), sens=1, pied=-72)
 _bras(_j, 'p', (693, 456), sens=-1, main=(700, 452))
 _bras(_j, 'l', (687, 460), sens=-1, main=(694, 456))
 POSES_LOT['extension-triceps-anneaux'] = {'derriere': [('tapis', 120, 700, SOL_T), ('anneaux', 700, 452, 22, 700)],
@@ -263,11 +263,11 @@ POSES_LOT['releve-jambes-banc'] = {'derriere': [('banc', 360, 700, 582)], 'artic
 
 # Écarté aux anneaux, revu de profil : corps gainé incliné, pieds au sol, bras ouverts vers le bas sous la poitrine,
 # anneaux pendus de leur attache en haut (la vue de face en plongée se lisait mal).
-_ch = (300, 700)
+_ch = (300, 656)
 _h = d(_ch, 115, 260)
 _j = _tronc(_h, 115, 112)
-_jambe(_j, 'p', _ch, pied=200)
-_jambe(_j, 'l', (306, 702), pied=200)
+_jambe(_j, 'p', _ch, pied=28)
+_jambe(_j, 'l', (306, 658), pied=28)
 _bras(_j, 'p', (700, 652), sens=1, main=(710, 664))
 _bras(_j, 'l', (692, 656), sens=1, main=(702, 668))
 POSES_LOT['ecarte-anneaux'] = {'derriere': [('tapis', 120, 900, SOL_T), ('anneaux', 702, 668, 22, 702)],

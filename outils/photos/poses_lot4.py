@@ -128,12 +128,12 @@ _dir, _n = (0.866, -0.5), (0.5, 0.866)
 _sh = (round(_hip[0] + 150 * _dir[0]), round(_hip[1] + 150 * _dir[1]))
 _j = tronc(_hip, _sh)
 _j |= {'genou_p': (312, 570), 'cheville_p': (300, 698), 'pied_p': (240, 706), 'genou_l': (318, 566), 'cheville_l': (306, 696), 'pied_l': (246, 704)}
-_co = d(_sh, 168, 95)
-_po = d(_co, 190, 80)
-_j |= {'coude_p': _co, 'poignet_p': _po, 'main_p': d(_po, 190, 30)}
-_co = d(_sh, 170, 95)
-_po = d(_co, 188, 80)
-_j |= {'coude_l': _co, 'poignet_l': _po, 'main_l': d(_po, 188, 30)}
+_co = d(_sh, 190, 95)
+_po = d(_co, 172, 80)
+_j |= {'coude_p': _co, 'poignet_p': _po, 'main_p': d(_po, 172, 30)}
+_co = d(_sh, 188, 95)
+_po = d(_co, 172, 80)
+_j |= {'coude_l': _co, 'poignet_l': _po, 'main_l': d(_po, 172, 30)}
 _pad = []
 for _k in range(-4, 5):
     _o = 60 + _k * 4
@@ -150,11 +150,11 @@ POSES_LOT['ecarte-incline-halteres'] = {
 # --- Étirement du soléaire (petit pas, talons au sol, les deux genoux fléchis, mains sur la cuisse avant) ----------------
 _hip = (505, 500)
 _j = tronc(_hip, d(_hip, 155, 150), tete=172)
-jambe(_j, 'l', _hip, (440, 692), -1, pied=(500, 710))
+jambe(_j, 'l', _hip, (446, 692), -1, pied=(496, 712))
 jambe(_j, 'p', _hip, (610, 692), -1, pied=(672, 708))
 _cible = ((_j['hanche'][0] + _j['genou_p'][0]) // 2 + 30, (_j['hanche'][1] + _j['genou_p'][1]) // 2 - 12)
-bras(_j, 'p', _j['epaule'], _cible, -1)
-bras(_j, 'l', _j['epaule'], (_cible[0] - 14, _cible[1] + 6), -1)
+bras(_j, 'p', _j['epaule'], _cible, 1)
+bras(_j, 'l', _j['epaule'], (_cible[0] - 14, _cible[1] + 6), 1)
 POSES_LOT['etirement-soleaire'] = {'articulations': _j}
 
 # --- Gainage latéral (vue de face, avant-bras sous l'épaule, pieds empilés, corps aligné) -----------------------------
@@ -170,8 +170,8 @@ POSES_LOT['gainage-lateral'] = {'vue': 'face', 'derriere': [('tapis', 110, 920, 
 # --- Leg curl à l'élastique, assis au sol (ancrage au mur devant, boucle à la cheville) -------------------------------
 _hip = (470, 675)
 _j = tronc(_hip, d(_hip, 190, 150), tete=185)
-jambe(_j, 'l', _hip, (730, 690), 1, pied=(750, 640))
-jambe(_j, 'p', _hip, (596, 690), -1, pied=(622, 640))
+jambe(_j, 'l', _hip, (722, 690), -1, pied=(742, 640))
+jambe(_j, 'p', _hip, (596, 690), -1, pied=(640, 646))
 _ep = _j['epaule']
 bras(_j, 'p', _ep, (396, 672), 1, main=(386, 694))
 bras(_j, 'l', _ep, (404, 674), 1, main=(396, 695))

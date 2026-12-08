@@ -53,7 +53,7 @@ _hip = (400, 446)
 _j = tronc(_hip, d(_hip, 176, 150), tete=170)
 bras(_j, 'p', _j['epaule'], (592, 306), 1)
 bras(_j, 'l', _j['epaule'], (588, 310), 1)
-jambe(_j, 'p', _hip, d(_hip, 46, 255), -1, pied=25)
+jambe(_j, 'p', _hip, d(_hip, 46, 255), -1, pied=45)
 jambe(_j, 'l', _hip, (_hip[0], 700), -1, pied=90)
 POSES_LOT['balanciers-jambes-avant'] = {'derriere': [('mur', 676, 'd')], 'articulations': _j}
 
@@ -93,7 +93,7 @@ POSES_LOT['squat-echauffement'] = {'articulations': _j}
 _hip = (470, 598)
 _j = tronc(_hip, d(_hip, 112, 150), tete=150)
 bras(_j, 'p', _j['epaule'], (574, 698), 1, main=(596, 706))
-_j |= {'coude_l': d(_j['epaule'], 186, 95), 'poignet_l': d(_j['epaule'], 186, 175), 'main_l': d(_j['epaule'], 186, 211)}
+_j |= {'coude_l': d(_j['epaule'], 214, 95), 'poignet_l': d(_j['epaule'], 214, 175), 'main_l': d(_j['epaule'], 214, 211)}
 jambe(_j, 'p', _hip, (666, 702), -1, pied=90)
 jambe(_j, 'l', _hip, (246, 694), -1, pied=(224, 710))
 POSES_LOT['worlds-greatest-stretch'] = {'articulations': _j}
@@ -105,7 +105,7 @@ POSES_LOT['dislocations-epaule-elastique'] = {'vue': 'face', 'devant': [('elasti
 
 # --- Rotations thoraciques à quatre pattes : main p derrière la tête, coude ouvert vers le plafond ------------------------
 _j = {'hanche': (498, 562), 'epaule': (644, 524), 'cou': (664, 534), 'tete': (702, 552),
-      'coude_p': (654, 436), 'poignet_p': (668, 508), 'main_p': (684, 530),
+      'coude_p': (602, 439), 'poignet_p': (609, 520), 'main_p': (648, 530),
       'coude_l': (646, 614), 'poignet_l': (646, 692), 'main_l': (676, 700),
       'genou_p': (500, 690), 'cheville_p': (372, 690), 'pied_p': (310, 696), 'genou_l': (508, 688), 'cheville_l': (380, 688), 'pied_l': (318, 694)}
 POSES_LOT['rotations-thoraciques-quadrupedie'] = {'derriere': [TAPIS], 'articulations': _j}
@@ -142,7 +142,7 @@ POSES_LOT['extension-allonge'] = {'derriere': [TAPIS], 'articulations': {
 POSES_LOT['rouleau-quadriceps'] = {'derriere': [TAPIS, ('ballon', 400, 660, 40)], 'articulations': {
     'hanche': (494, 584), 'epaule': (632, 590), 'cou': (652, 598), 'tete': (692, 610),
     'coude_p': (634, 684), 'poignet_p': (714, 686), 'main_p': (752, 688), 'coude_l': (640, 684), 'poignet_l': (720, 686), 'main_l': (758, 688),
-    'genou_p': (366, 604), 'cheville_p': (240, 640), 'pied_p': (194, 676), 'genou_l': (426, 682), 'cheville_l': (298, 686), 'pied_l': (250, 696)}}
+    'genou_p': (366, 604), 'cheville_p': (237, 622), 'pied_p': (194, 676), 'genou_l': (426, 682), 'cheville_l': (298, 686), 'pied_l': (250, 696)}}
 
 # Rouleau sous les mollets : assis, mains en appui derrière, fesses décollées, jambe l croisée sur la jambe p.
 _hip = (430, 615)
@@ -156,7 +156,7 @@ POSES_LOT['rouleau-mollets'] = {'derriere': [TAPIS, ('ballon', 625, 672, 28)], '
 # Respiration diaphragmatique : sur le dos, genoux fléchis, une main sur le ventre, l'autre sur la poitrine.
 _hip = (574, 668)
 _j = {'hanche': _hip, 'epaule': (724, 668), 'cou': (746, 668), 'tete': (788, 668)}
-_j |= {'genou_p': (520, 552), 'cheville_p': (444, 690), 'pied_p': (506, 698), 'genou_l': (530, 556), 'cheville_l': (454, 692), 'pied_l': (516, 700),
+_j |= {'genou_p': (520, 552), 'cheville_p': (444, 690), 'pied_p': (384, 698), 'genou_l': (530, 556), 'cheville_l': (454, 692), 'pied_l': (394, 700),
        'coude_p': (644, 688), 'poignet_p': (640, 642), 'main_p': (632, 628), 'coude_l': (692, 690), 'poignet_l': (702, 646), 'main_l': (704, 628)}
 POSES_LOT['respiration-diaphragmatique'] = {'derriere': [TAPIS], 'articulations': _j}
 
@@ -205,9 +205,9 @@ POSES_LOT['etirement-dos-enfant'] = {'derriere': [TAPIS], 'articulations': _j}
 # Ischio-jambiers allongé : une jambe pliée, pied au sol ; l'autre jambe tendue vers le plafond, tenue derrière la cuisse.
 _hip = (574, 668)
 _j = {'hanche': _hip, 'epaule': (724, 668), 'cou': (746, 668), 'tete': (788, 668)}
-_j |= {'genou_p': (618, 546), 'cheville_p': (662, 424), 'pied_p': (690, 384), 'genou_l': (519, 550), 'cheville_l': (440, 690), 'pied_l': (502, 698)}
-bras(_j, 'p', _j['epaule'], (610, 556), 1, main=(600, 540))
-bras(_j, 'l', _j['epaule'], (600, 564), 1, main=(590, 548))
+_j |= {'genou_p': (563, 538), 'cheville_p': (552, 410), 'pied_p': d((552, 410), 260, 62), 'genou_l': (519, 550), 'cheville_l': (636, 607), 'pied_l': d((636, 607), 140, 62)}
+bras(_j, 'p', _j['epaule'], (592, 560), 1, main=(580, 548))
+bras(_j, 'l', _j['epaule'], (598, 568), 1, main=(586, 556))
 POSES_LOT['etirement-ischio-jambiers'] = {'derriere': [TAPIS], 'articulations': _j}
 
 # Psoas en fente : genou l au sol (sur un coussin), pied p devant, genou à 90 degrés, bassin avancé, buste droit.
@@ -215,8 +215,8 @@ _hip = (520, 572)
 _j = tronc(_hip, d(_hip, 180, 150), tete=180)
 jambe(_j, 'p', _hip, (652, 702), -1, pied=90)
 _j |= {'genou_l': (461, 684), 'cheville_l': (334, 688), 'pied_l': (290, 696)}
-bras(_j, 'p', _j['epaule'], (548, 566), -1, main=(560, 576))
-bras(_j, 'l', _j['epaule'], (540, 570), -1, main=(552, 580))
+bras(_j, 'p', _j['epaule'], (548, 566), 1, main=(560, 576))
+bras(_j, 'l', _j['epaule'], (540, 570), 1, main=(552, 580))
 POSES_LOT['etirement-psoas-fente'] = {'derriere': [('tapis', 330, 560, SOL_T)], 'articulations': _j}
 
 # Quadriceps debout : main l sur le mur, genou p fléchi, la main p tient le pied derrière soi.
@@ -231,7 +231,7 @@ POSES_LOT['etirement-quadriceps-debout'] = {'derriere': [('mur', 716, 'd')], 'ar
 # Fessiers en figure 4 : sur le dos, jambe l repliée, cheville p croisée sur le genou l, mains derrière la cuisse l.
 _hip = (574, 668)
 _j = {'hanche': _hip, 'epaule': (724, 668), 'cou': (746, 668), 'tete': (788, 668)}
-_j |= {'genou_l': (540, 545), 'cheville_l': (418, 590), 'pied_l': (372, 592), 'genou_p': (470, 585), 'cheville_p': (548, 530), 'pied_p': (566, 510)}
+_j |= {'genou_l': (540, 545), 'cheville_l': (633, 636), 'pied_l': (690, 664), 'genou_p': (470, 585), 'cheville_p': (548, 530), 'pied_p': (566, 510)}
 bras(_j, 'p', _j['epaule'], (558, 622), 1, main=(552, 612))
 bras(_j, 'l', _j['epaule'], (564, 612), 1, main=(556, 602))
 POSES_LOT['etirement-fessiers-figure-4'] = {'derriere': [TAPIS], 'articulations': _j}
@@ -260,8 +260,8 @@ from poses_lot1 import _ik  # noqa: E402
 _j = dict(POSES_LOT['etirement-quadriceps-debout']['articulations'])
 _g = (512, 578)
 _c = (452, 464)
-_j |= {'genou_p': _g, 'cheville_p': _c, 'pied_p': d(_c, 192, 62)}
+_j |= {'genou_p': _g, 'cheville_p': _c, 'pied_p': d(_c, 216, 62)}
 _e = _j['epaule']
 _po = (_c[0] + 4, _c[1] - 6)
-_j |= {'coude_p': _ik(_e, _po, 95, 80, -1), 'poignet_p': _po, 'main_p': (_c[0] - 6, _c[1] - 14)}
+_j |= {'coude_p': _ik(_e, _po, 95, 80, -1), 'poignet_p': _po, 'main_p': d(_po, 275, 17)}
 POSES_LOT['etirement-quadriceps-debout']['articulations'] = _j

@@ -73,6 +73,9 @@ describe('mannequins de poses.py dans l’appli', () => {
       expect(PAR_ID.has(id), id).toBe(true);
     }
   });
+  it('aucun mannequin ne s’ouvre hors amplitude (contrôle : outils/photos/amplitudes.ts)', () => {
+    for (const [id, m] of Object.entries(TOUS)) expect(horsLimites(m), id).toEqual([]);
+  });
   it('deux bras et deux jambes complets : coude, poignet, main, genou, cheville, pied', () => {
     for (const m of Object.values(TOUS))
       for (const c of ['p', 'l']) for (const k of ['coude', 'poignet', 'main', 'genou', 'cheville', 'pied']) expect(m.articulations[`${k}_${c}`]).toBeDefined();

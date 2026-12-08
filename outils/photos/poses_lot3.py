@@ -98,8 +98,8 @@ _j = maj(corps((552, 554), 268, bp=(0, 0), jp=(0, 0, 90)),
          genou_l=(674, 562), cheville_l=(678, 696), pied_l=(740, 704))
 _j['poignet_p'], _j['main_p'] = (540, 512), (548, 502)
 _j['poignet_l'], _j['main_l'] = (546, 510), (554, 500)
-_j['coude_p'] = ik(_j['epaule'], _j['poignet_p'], cote=-1)
-_j['coude_l'] = ik(_j['epaule'], _j['poignet_l'], cote=-1)
+_j['coude_p'] = ik(_j['epaule'], _j['poignet_p'], cote=1)
+_j['coude_l'] = ik(_j['epaule'], _j['poignet_l'], cote=1)
 POSES_LOT['hip-thrust-haltere'] = {'derriere': [('banc', 180, 420, 590)], 'devant': [('haltere-bout', 552, 508)],
                                    'articulations': _j}
 

@@ -77,12 +77,12 @@ _pu |= {'cou': d((478, 544), -115, 22)}
 _pu |= {'tete': d(_pu['cou'], -140, 42)}
 _pu = jambe(_pu, 'p', _pu['hanche'], (776, 690), (838, 700), s=-1)
 _pu = jambe(_pu, 'l', _pu['hanche'], (770, 688), (832, 698), s=-1)
-_pu |= {'coude_p': d((478, 544), -84, 95)}
-_pu |= {'poignet_p': d(_pu['coude_p'], -82, 80)}
-_pu |= {'main_p': d(_pu['poignet_p'], -82, 34)}
-_pu |= {'coude_l': d((478, 544), -86, 95)}
-_pu |= {'poignet_l': d(_pu['coude_l'], -84, 80)}
-_pu |= {'main_l': d(_pu['poignet_l'], -84, 34)}
+_pu |= {'coude_p': d((478, 544), -100, 95)}
+_pu |= {'poignet_p': d(_pu['coude_p'], -100, 80)}
+_pu |= {'main_p': d(_pu['poignet_p'], -100, 34)}
+_pu |= {'coude_l': d((478, 544), -100, 95)}
+_pu |= {'poignet_l': d(_pu['coude_l'], -100, 80)}
+_pu |= {'main_l': d(_pu['poignet_l'], -100, 34)}
 
 # --- Tirage vertical : assis, barre en haut de la poitrine, coudes vers les hanches -----------------------------
 _tv = {'hanche': (460, 556), 'epaule': d((460, 556), 194, 150)}
@@ -145,17 +145,17 @@ _lo = projeter({
     'genou_p': (-.30, .25, .45), 'cheville_p': (-.75, .25, .45), 'pied_p': (-.92, .22, .50),
     'genou_l': (-.30, .09, .43), 'cheville_l': (-.75, .09, .43), 'pied_l': (-.92, .06, .48),
     'coude_l': (.22, .04, .33), 'poignet_l': (.22, .04, .61), 'main_l': (.22, .03, .73),
-    'coude_p': (.22, .12, -.47), 'poignet_p': (.22, .05, -.74), 'main_p': (.22, .03, -.86),
+    'coude_p': (.055, .12, -.386), 'poignet_p': (-.083, .05, -.625), 'main_p': (-.152, .03, -.745),
 }, cx=520, cy=418)
 
 # --- Rotation lombaire (vue de dessus) : sur le dos, bras en croix, genoux pliés tombés à gauche, tête à droite ---
 _rl = projeter({
     'hanche': (-.30, .14, .05), 'hanche_p': (-.30, .20, -.02), 'hanche_l': (-.30, .08, .10),
     'epaule': (.22, .12, 0), 'cou': (.30, .12, 0), 'tete': (.44, .13, -.03),
-    'genou_l': (-.08, .07, .46), 'cheville_l': (-.50, .07, .58), 'pied_l': (-.68, .05, .62),
+    'genou_l': (-.08, .07, .46), 'cheville_l': (-.50, .07, .58), 'pied_l': (-.68, .05, .66),
     'genou_p': (-.10, .21, .40), 'cheville_p': (-.52, .21, .50), 'pied_p': (-.70, .19, .54),
     'coude_l': (.22, .05, .40), 'poignet_l': (.22, .04, .67), 'main_l': (.22, .03, .79),
-    'coude_p': (.22, .05, -.40), 'poignet_p': (.22, .04, -.67), 'main_p': (.22, .03, -.79),
+    'coude_p': (.051, .05, -.362), 'poignet_p': (-.063, .04, -.607), 'main_p': (-.114, .03, -.716),
 }, cx=520, cy=418)
 
 # --- Hip thrust : haut du dos sur le bord du banc (vu en bout, perpendiculaire au corps), barre sur le pli des hanches,
@@ -180,7 +180,7 @@ POSES_LOT: dict[str, dict] = {
                                 'devant': [('elastique', [(576, 432), (574, 652), (554, 662), (536, 650), (550, 432)])], 'articulations': {
         'hanche': (522, 500), 'epaule': (590, 366), 'cou': (608, 352), 'tete': (640, 324),
         'coude_p': (496, 350), 'poignet_p': (514, 428), 'main_p': (522, 434), 'coude_l': (498, 350), 'poignet_l': (524, 426), 'main_l': (532, 432),
-        'genou_p': (556, 624), 'cheville_p': (429, 595), 'pied_p': (373, 573), 'genou_l': (544, 628), 'cheville_l': (426, 574), 'pied_l': (370, 552)}},
+        'genou_p': (556, 624), 'cheville_p': (429, 595), 'pied_p': (373, 590), 'genou_l': (544, 628), 'cheville_l': (426, 574), 'pied_l': (370, 552)}},
     'etirement-avant-bras': {'articulations': bras(corps(
         (520, 444), 180, bl=(90, 90, 0), jp=(4, 0, 90), jl=(-6, -4, 90)), 'p', (520, 294), (680, 352), (702, 318), s=1)},
     'face-pull-elastique': {'vue': 'trois-quarts', 'derriere': [('mur', _ancre[0], 'd'), ('elastique', [_ancre, _fp['main_l']]),

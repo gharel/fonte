@@ -20,6 +20,10 @@ for _id, _src in (('traction-negative', poses_lot3), ('muscle-up', poses_lot3)):
     _p = copy.deepcopy(_src.POSES_LOT[_id])
     _x, _y = _main(_p['articulations'])
     _p['derriere'] = [('barres-dips', _x - 210, _x + 210, _y + 6)]
+    if _id == 'muscle-up':  # coudes dans le bon sens (bras presque tendus)
+        _a = _p['articulations']
+        for _c in ('p', 'l'):
+            _a[f'coude_{_c}'] = poses_lot3.ik(_a['epaule'], _a[f'poignet_{_c}'], cote=1)
     POSES_LOT[_id] = _p
 
 # --- De face : barre portée par deux montants au sol ------------------------------------------------------------------
@@ -34,4 +38,4 @@ POSES_LOT['traction-supination'] = _p
 POSES_LOT['releve-jambes-suspendu'] = {'derriere': [('barres-dips', 290, 710, 80)], 'articulations': {
     'main_p': (504, 74), 'poignet_p': (504, 96), 'coude_p': (506, 172), 'main_l': (496, 74), 'poignet_l': (496, 96), 'coude_l': (498, 172),
     'epaule': (506, 248), 'cou': (512, 232), 'tete': (548, 214), 'hanche': (488, 404),
-    'genou_p': (612, 404), 'cheville_p': (736, 400), 'pied_p': (770, 376), 'genou_l': (608, 412), 'cheville_l': (732, 408), 'pied_l': (766, 384)}}
+    'genou_p': (612, 404), 'cheville_p': (736, 400), 'pied_p': (770, 376), 'genou_l': (608, 412), 'cheville_l': (732, 414), 'pied_l': (766, 390)}}

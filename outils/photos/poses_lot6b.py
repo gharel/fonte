@@ -58,8 +58,8 @@ _j = corps(_h, 120, 112)
 _e = _j['epaule']
 _j = jambe(_j, 'p', _h, (548, 702), (610, 708))
 _j = jambe(_j, 'l', _h, (540, 700), (602, 706))
-_j = bras(_j, 'p', _e, (_e[0] + 4, _e[1] - 166), (_e[0] + 5, _e[1] - 204))
-_j = bras(_j, 'l', _e, (_e[0] + 10, _e[1] - 164), (_e[0] + 11, _e[1] - 202))
+_j = bras(_j, 'p', _e, (_e[0] + 70, _e[1] - 152), (_e[0] + 88, _e[1] - 188))
+_j = bras(_j, 'l', _e, (_e[0] + 76, _e[1] - 150), (_e[0] + 94, _e[1] - 186))
 POSES_LOT['developpe-incline-halteres'] = {
     'derriere': [('banc', 300, 500, 590), ('marche', 520, 556, 560), dos_pad(_h, 120, -20, 205, 64, 44), ('haltere', *_j['main_l'], 0)],
     'devant': [('haltere', *_j['main_p'], 0)],
@@ -93,7 +93,7 @@ def _prone(buste=135, hanche=(400, 610)):
     j = corps(hanche, buste, buste - 15)
     for c, a, dx in (('p', -78, 0), ('l', -80, 6)):
         ch = d(hanche, a, 256)
-        j = jambe(j, c, hanche, ch, (ch[0] - 10 + dx, 712), s=1)
+        j = jambe(j, c, hanche, ch, (ch[0] - 10 + dx, 712), s=-1)
     return j
 
 
@@ -136,8 +136,8 @@ _j = corps(_h, 180, 178)
 _e = _j['epaule']
 _j = jambe(_j, 'p', _h, (618, 700), pied_sol(618, 8))
 _j = jambe(_j, 'l', _h, (610, 698), pied_sol(610, 8))
-_j = bras(_j, 'p', _e, (_e[0] + 84, _e[1] - 30), (_e[0] + 84, _e[1] - 68), s=-1)
-_j = bras(_j, 'l', _e, (_e[0] + 78, _e[1] - 34), (_e[0] + 78, _e[1] - 72), s=-1)
+_j = bras(_j, 'p', _e, (_e[0] + 84, _e[1] - 30), (_e[0] + 84, _e[1] - 68), s=1)
+_j = bras(_j, 'l', _e, (_e[0] + 78, _e[1] - 34), (_e[0] + 78, _e[1] - 72), s=1)
 POSES_LOT['developpe-arnold'] = {
     'derriere': [('banc', 360, 560, 590), ('haltere-bout', *_j['main_l'])],
     'devant': [('haltere-bout', *_j['main_p'])],
@@ -171,8 +171,8 @@ POSES_LOT['elevations-frontales-halteres'] = {
 _h = (400, 612)
 _j = _prone(132, _h)
 _e = _j['epaule']
-_j = bras(_j, 'p', _e, d(_e, 122, 170), d(_e, 122, 208), s=-1)
-_j = bras(_j, 'l', _e, d(_e, 118, 170), d(_e, 118, 208), s=-1)
+_j = bras(_j, 'p', _e, d(_e, 122, 170), d(_e, 122, 208), s=1)
+_j = bras(_j, 'l', _e, d(_e, 118, 170), d(_e, 118, 208), s=1)
 POSES_LOT['y-raise-banc-incline'] = {
     'derriere': [dos_pad(_h, 132, 10, 125, 62, 56), ('marche', 480, 520, 650), ('haltere', *_j['main_l'], 32)],
     'devant': [('haltere', *_j['main_p'], 34)],
@@ -187,7 +187,7 @@ _e = _j['epaule']
 _co = d(_e, 8, 95)
 _po = d(_co, 128, 80)
 _j |= {'coude_p': _co, 'poignet_p': _po, 'main_p': d(_po, 140, 40)}
-_j = bras(_j, 'l', _e, (_e[0] + 20, _e[1] + 168), (_e[0] + 22, _e[1] + 208), s=-1)
+_j = bras(_j, 'l', _e, (_e[0] + 20, _e[1] + 168), (_e[0] + 22, _e[1] + 208), s=1)
 POSES_LOT['curl-halteres'] = {
     'derriere': [('haltere-bout', *_j['main_l'])],
     'devant': [('haltere-bout', _j['main_p'][0], _j['main_p'][1] + 4)],
@@ -201,8 +201,8 @@ _j = corps(_h, -142, -160)
 _e = _j['epaule']
 _j = jambe(_j, 'p', _h, (700, 702), pied_sol(700, 8))
 _j = jambe(_j, 'l', _h, (692, 700), pied_sol(692, 8))
-_j = bras(_j, 'p', _e, (_e[0] + 2, _e[1] + 172), (_e[0] + 3, _e[1] + 212), s=-1)
-_j = bras(_j, 'l', _e, (_e[0] - 6, _e[1] + 170), (_e[0] - 5, _e[1] + 210), s=-1)
+_j = bras(_j, 'p', _e, (_e[0] + 2, _e[1] + 172), (_e[0] + 3, _e[1] + 212), s=1)
+_j = bras(_j, 'l', _e, (_e[0] - 6, _e[1] + 170), (_e[0] - 5, _e[1] + 210), s=1)
 POSES_LOT['curl-incline-halteres'] = {
     'derriere': [('banc', 470, 680, 590), dos_pad(_h, -142, -30, 215, -58, 64), ('haltere-bout', *_j['main_l'])],
     'devant': [('haltere-bout', *_j['main_p'])],
@@ -322,10 +322,11 @@ _j = corps(_h, 150, 142)
 _e = _j['epaule']
 _j = jambe(_j, 'p', _h, _ch, pied_sol(500, 6))
 _j = jambe(_j, 'l', _h, (494, 701), pied_sol(494, 5))
-_bx, _by = _j['cou'][0] - 22, _j['cou'][1] + 6                    # barre derrière la nuque, sur les trapèzes
-for _c, _a in (('p', -45), ('l', -40)):                                  # coudes bas et en arrière, mains sur la barre
-    _co = d(_e, _a, 95)
-    _j |= {f'coude_{_c}': _co, f'poignet_{_c}': vers(_co, (_bx + 4, _by + 4), 80), f'main_{_c}': (_bx + 8, _by - 2)}
+_bx, _by = _e[0] - 36, _e[1] - 26                                      # barre derrière la nuque, sur les trapèzes
+for _c in ('p', 'l'):                                                    # coudes bas et en arrière, mains sur la barre
+    _m = (_bx + 6, _by - 2) if _c == 'p' else (_bx + 10, _by - 4)
+    _co = ik(_e, _m, 95, 80, 1)
+    _j |= {f'coude_{_c}': _co, f'poignet_{_c}': vers(_co, _m, 80), f'main_{_c}': vers(_co, _m, 80 + 6)}
 POSES_LOT['squat-barre'] = {
     'devant': [('disque', _bx, _by)],
     'articulations': _j}
@@ -342,8 +343,8 @@ _j['cheville_p'] = (560, 704)
 _j['genou_l'] = (356, 680)                                                 # jambe arrière
 _j['cheville_l'] = (230, 650)
 _j['pied_l'] = (219, 711)
-_j = bras(_j, 'p', _e, (_e[0] + 6, _e[1] + 170), (_e[0] + 7, _e[1] + 210), s=-1)
-_j = bras(_j, 'l', _e, (_e[0] - 2, _e[1] + 170), (_e[0] - 1, _e[1] + 210), s=-1)
+_j = bras(_j, 'p', _e, (_e[0] + 6, _e[1] + 170), (_e[0] + 7, _e[1] + 210), s=1)
+_j = bras(_j, 'l', _e, (_e[0] - 2, _e[1] + 170), (_e[0] - 1, _e[1] + 210), s=1)
 POSES_LOT['fente-arriere-halteres'] = {
     'derriere': [('haltere', _j['main_l'][0], _j['main_l'][1] - 4, 0)],
     'devant': [('haltere', _j['main_p'][0], _j['main_p'][1] - 4, 0)],
@@ -357,8 +358,8 @@ _j = corps(_h, 172, 170)
 _e = _j['epaule']
 _j = jambe(_j, 'p', _h, (585, 574), (647, 578))
 _j = jambe(_j, 'l', _h, (480, 656), (502, 714), s=-1)
-_j = bras(_j, 'p', _e, (_e[0] + 6, _e[1] + 170), (_e[0] + 7, _e[1] + 210), s=-1)
-_j = bras(_j, 'l', _e, (_e[0] - 2, _e[1] + 170), (_e[0] - 1, _e[1] + 210), s=-1)
+_j = bras(_j, 'p', _e, (_e[0] + 6, _e[1] + 170), (_e[0] + 7, _e[1] + 210), s=1)
+_j = bras(_j, 'l', _e, (_e[0] - 2, _e[1] + 170), (_e[0] - 1, _e[1] + 210), s=1)
 POSES_LOT['montee-sur-banc-halteres'] = {
     'derriere': [('banc', 545, 740, 582), ('haltere', _j['main_l'][0], _j['main_l'][1] - 4, 0)],
     'devant': [('haltere', _j['main_p'][0], _j['main_p'][1] - 4, 0)],
@@ -372,8 +373,8 @@ _j = corps(_h, 110, 106)
 _e = _j['epaule']
 _j = jambe(_j, 'p', _h, (500, 704), pied_sol(500, 4))
 _j = jambe(_j, 'l', _h, (494, 703), pied_sol(494, 4))
-_j = bras(_j, 'p', _e, (_e[0] + 2, _e[1] + 170), (_e[0] + 3, _e[1] + 210), s=-1)
-_j = bras(_j, 'l', _e, (_e[0] - 4, _e[1] + 168), (_e[0] - 3, _e[1] + 208), s=-1)
+_j = bras(_j, 'p', _e, (_e[0] + 2, _e[1] + 170), (_e[0] + 3, _e[1] + 210), s=1)
+_j = bras(_j, 'l', _e, (_e[0] - 4, _e[1] + 168), (_e[0] - 3, _e[1] + 208), s=1)
 POSES_LOT['souleve-terre-roumain-halteres'] = {
     'derriere': [('haltere', _j['main_l'][0], _j['main_l'][1] - 4, 0)],
     'devant': [('haltere', _j['main_p'][0], _j['main_p'][1] - 4, 0)],
@@ -389,8 +390,8 @@ _j = jambe(_j, 'p', _h, (500, 704), pied_sol(500, 4))                     # jamb
 _j['genou_l'] = d(_h, -94, 130)                                           # jambe libre tendue vers l'arrière
 _j['cheville_l'] = d(_j['genou_l'], -94, 130)
 _j['pied_l'] = d(_j['cheville_l'], 8, 62)
-_j = bras(_j, 'p', _e, (_e[0] + 2, _e[1] + 172), (_e[0] + 3, _e[1] + 212), s=-1)
-_j = bras(_j, 'l', _e, (_e[0] - 4, _e[1] + 170), (_e[0] - 3, _e[1] + 210), s=-1)
+_j = bras(_j, 'p', _e, (_e[0] + 2, _e[1] + 172), (_e[0] + 3, _e[1] + 212), s=1)
+_j = bras(_j, 'l', _e, (_e[0] - 4, _e[1] + 170), (_e[0] - 3, _e[1] + 210), s=1)
 POSES_LOT['souleve-terre-roumain-unilateral'] = {
     'derriere': [('haltere', _j['main_l'][0], _j['main_l'][1] - 4, 0)],
     'devant': [('haltere', _j['main_p'][0], _j['main_p'][1] - 4, 0)],
@@ -417,8 +418,8 @@ _j = corps(_h, 131.5, 130)
 _e = _j['epaule']
 _j = jambe(_j, 'p', _h, (500, 704), pied_sol(500, 4))
 _j = jambe(_j, 'l', _h, (494, 703), pied_sol(494, 4))
-_j = bras(_j, 'p', _e, (540, 612), (540, 648), s=-1)
-_j = bras(_j, 'l', _e, (534, 612), (534, 648), s=-1)
+_j = bras(_j, 'p', _e, (540, 612), (540, 648), s=1)
+_j = bras(_j, 'l', _e, (534, 612), (534, 648), s=1)
 POSES_LOT['souleve-terre-barre'] = {
     'devant': [('disque', 538, 648)],
     'articulations': _j}
@@ -446,7 +447,7 @@ _j['genou_l'] = (556, 686)
 _j['cheville_l'] = (686, 692)
 _j['pied_l'] = (742, 664)
 _j = bras(_j, 'p', _e, (_e[0] + 2, _e[1] - 170), (_e[0] + 2, _e[1] - 210), s=1)
-_j = bras(_j, 'l', _e, (_e[0] + 36, _e[1] + 152), (_e[0] + 54, _e[1] + 166), s=-1)
+_j = bras(_j, 'l', _e, (_e[0] + 36, _e[1] + 152), (_e[0] + 54, _e[1] + 166), s=1)
 POSES_LOT['turkish-get-up'] = {
     'derriere': [('tapis', 150, 900, SOL_T)],
     'devant': [('haltere-bout', _j['main_p'][0] + 2, _j['main_p'][1] - 8)],
@@ -461,8 +462,8 @@ _e = _j['epaule']
 _j |= {'genou_p': d(_h, 14, 130), 'genou_l': d(_h, -10, 130)}
 _j |= {'cheville_p': d(_j['genou_p'], 2, 130), 'cheville_l': d(_j['genou_l'], -46, 130)}
 _j |= {'pied_p': (_j['cheville_p'][0] + 58, 708), 'pied_l': (_j['cheville_l'][0] + 12, 712)}
-_j = bras(_j, 'p', _e, (_e[0] + 12, _e[1] + 170), (_e[0] + 13, _e[1] + 210), s=-1)
-_j = bras(_j, 'l', _e, (_e[0] - 6, _e[1] + 170), (_e[0] - 6, _e[1] + 210), s=-1)
+_j = bras(_j, 'p', _e, (_e[0] + 12, _e[1] + 170), (_e[0] + 13, _e[1] + 210), s=1)
+_j = bras(_j, 'l', _e, (_e[0] - 6, _e[1] + 170), (_e[0] - 6, _e[1] + 210), s=1)
 POSES_LOT['marche-fermier'] = {
     'derriere': [('haltere', _j['main_l'][0], _j['main_l'][1] - 4, 0)],
     'devant': [('haltere', _j['main_p'][0], _j['main_p'][1] - 4, 0)],

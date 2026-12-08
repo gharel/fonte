@@ -44,6 +44,7 @@ docs/                     PLAN.md, RECHERCHE.md, BENCHMARK.md, adr/, specs/
 | `npm run icones` | Icônes installables depuis `public/favicon.svg` |
 | `python outils/photos/exporter_mannequins.py` | Réécrit `src/donnees/mannequins.json` depuis `poses.py` (après une pose modifiée) |
 | `python outils/photos/reporter_retouches.py fonte-mannequins-*.json [id …]` | Reporte des mannequins retouchés dans l’appli (`retouches.json`), puis relancer l’export ; `--retirer id` les enlève |
+| `npx vite-node outils/photos/amplitudes.ts [id …]` | Contrôle les amplitudes des poses de `poses.py` comme l’appli (aucune ne doit dépasser) |
 | `python outils/photos/mannequin.py --retouches fonte-mannequins-*.json` | Dessine les mannequins retouchés exportés de l’appli |
 | `python outils/photos/generer.py --retouches fonte-mannequins-*.json` | Photos candidates depuis les mannequins retouchés (`brut/<id>-retouche-<graine>.png`) |
 | `CAPTURES=1 LARGEUR=390 npx playwright test captures` | Captures de relecture dans `captures/` (hors Git), après `npm run build` |
