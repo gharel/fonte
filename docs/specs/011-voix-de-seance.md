@@ -31,6 +31,7 @@ Fonte n’a pas de voix de lecture aujourd’hui : la fin du repos ne donne que 
 - Domaine : la phrase composée pour un repos, un début d’exercice et une fin de séance (liste de morceaux attendue) ; chaque exercice a son fichier de nom.
 - E2e : voix désactivée par défaut ; activée, la lecture est demandée au début du repos (lecteur audio simulé).
 - Écoute réelle sur iPhone et Android, avec de la musique en fond.
+- Tests muets : aucune voix ni aucun son quand `navigator.webdriver` est vrai (la voix de Windows passe outre `--mute-audio`), comme dans Acro, Braise, Horizon et Teatime.
 
 ## Sources
 - docs/PLAN.md (séance, minuteur), spec 008 (repos qui nomme l’exercice suivant).
