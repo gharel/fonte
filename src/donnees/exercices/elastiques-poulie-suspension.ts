@@ -109,6 +109,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Ouvrir les bras derrière la ligne des épaules.',
       'Se pencher en avant pour aider la fermeture.',
     ],
+    respiration: 'Expirez en refermant les bras, inspirez en ouvrant.',
     note: {
       etirement: 1,
       stabilite: 4,
@@ -190,6 +191,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Tirer avec les biceps en gardant les coudes devant.',
       'Raccourcir la montée et ne jamais retendre les bras.',
     ],
+    respiration: 'Expirez en tirant, inspirez au retour.',
     note: {
       etirement: 2,
       stabilite: 4,
@@ -230,6 +232,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Cambrer le bas du dos à bras levés.',
       'Tirer avec un élan du buste.',
     ],
+    respiration: 'Expirez en tirant, inspirez au retour.',
     note: {
       etirement: 2,
       stabilite: 4,
@@ -240,7 +243,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
         'Isole le grand dorsal sans les biceps, mais l’élastique tire le moins fort bras levés. La poulie offre ici une meilleure tension dans l’étirement, sans qu’une étude ne l’ait mesuré directement.',
     },
     plusFacile: [],
-    plusDifficile: [],
+    plusDifficile: ['pullover-haltere'],
     contraintes: ['epaule-au-dessus-tete'],
     atouts: [],
     sources: ['25'],
@@ -355,6 +358,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Pencher le buste pour gagner de l’amplitude.',
       'Choisir une bande trop forte et tricher avec le poignet.',
     ],
+    respiration: 'Expirez en tournant, inspirez au retour.',
     note: {
       etirement: 1,
       stabilite: 4,
@@ -396,6 +400,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Tourner le buste au lieu de l’épaule.',
       'Revenir trop vite et laisser l’élastique ramener la main.',
     ],
+    respiration: 'Expirez en tournant, inspirez au retour.',
     note: {
       etirement: 1,
       stabilite: 4,
@@ -477,6 +482,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Balancer le buste pour monter les bras.',
       'Dépasser l’horizontale en cas de gêne dans l’épaule.',
     ],
+    respiration: 'Expirez en montant, inspirez en descendant.',
     note: {
       etirement: 1,
       stabilite: 4,
@@ -517,6 +523,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Raccourcir la descente et ne jamais tendre les bras.',
       'Choisir une bande si dure que les poignets plient.',
     ],
+    respiration: 'Expirez en montant, inspirez en descendant.',
     note: {
       etirement: 1,
       stabilite: 4,
@@ -639,6 +646,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Arrondir le dos ou tourner le buste.',
       'Laisser le coude descendre pendant le mouvement.',
     ],
+    respiration: 'Expirez en tendant, inspirez en revenant.',
     note: {
       etirement: 0,
       stabilite: 3,
@@ -804,6 +812,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Pencher le buste du côté du pas.',
       'Laisser le genou rentrer vers l’intérieur.',
     ],
+    respiration: 'Respirez calmement, sans bloquer le souffle.',
     note: {
       etirement: 1,
       stabilite: 4,
@@ -845,6 +854,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Décoller les pieds l’un de l’autre.',
       'Aller trop vite et laisser la bande claquer.',
     ],
+    respiration: 'Expirez en ouvrant le genou, inspirez en refermant.',
     note: {
       etirement: 1,
       stabilite: 5,
@@ -896,10 +906,10 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
         'Le tronc résiste à la rotation : bon contrôle pour peu de risque, avec une progression par la distance à l’ancrage et la bande. L’amplitude est volontairement petite et l’étirement sous charge quasi nul.',
     },
     plusFacile: [],
-    plusDifficile: [],
+    plusDifficile: ['marche-valise'],
     contraintes: [],
     atouts: ['anti-rotation'],
-    sources: [],
+    sources: ['51', '25'],
   },
   {
     id: 'bucheron-elastique',
@@ -940,7 +950,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     plusDifficile: ['rotation-russe-haltere'],
     contraintes: ['torsion-chargee'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51', '25'],
   },
   {
     id: 'leg-curl-elastique',
@@ -967,6 +977,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Lancer la jambe et laisser l’élastique la ramener.',
       'Choisir une bande si faible que la tension disparaît en bas.',
     ],
+    respiration: 'Expirez en ramenant le talon, inspirez au retour.',
     note: {
       etirement: 3,
       stabilite: 4,
@@ -1008,6 +1019,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Reculer le buste pour tendre la jambe.',
       'Décoller le talon du sol.',
     ],
+    respiration: 'Expirez en tendant, inspirez en revenant.',
     note: {
       etirement: 1,
       stabilite: 4,
@@ -1104,7 +1116,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     plusDifficile: ['traction-pronation'],
     contraintes: ['suspension', 'prise-pronation'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51', '25'],
   },
   {
     id: 'dips-assistes-elastique',
@@ -1145,7 +1157,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     plusDifficile: ['dips-barres'],
     contraintes: ['epaule-extension-extreme'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51', '25'],
   },
   // ───────────── Poulie ─────────────
   {
@@ -1228,7 +1240,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     plusDifficile: ['traction-assistee-elastique'],
     contraintes: ['epaule-au-dessus-tete', 'prise-pronation'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'rowing-assis-poulie',
@@ -1269,7 +1281,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'face-pull-poulie',
@@ -1351,7 +1363,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     plusDifficile: ['ecarte-anneaux'],
     contraintes: ['epaule-extension-extreme'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'extension-triceps-nuque-poulie',
@@ -1460,6 +1472,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Se pencher en arrière avec le buste.',
       'Ne pas laisser le bras s’étendre en bas.',
     ],
+    respiration: 'Expirez en montant, inspirez en descendant.',
     note: {
       etirement: 3,
       stabilite: 4,
@@ -1679,7 +1692,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     plusDifficile: [],
     contraintes: ['epaule-extension-extreme', 'chute-possible', 'equilibre-requis'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'rowing-anneaux',
@@ -1720,7 +1733,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     plusDifficile: ['traction-australienne-pieds-sureleves'],
     contraintes: ['suspension'],
     atouts: ['stabilisation-omoplate'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'ecarte-anneaux',
@@ -1761,7 +1774,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     plusDifficile: [],
     contraintes: ['epaule-extension-extreme', 'equilibre-requis', 'chute-possible'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'curl-anneaux',
@@ -1788,6 +1801,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
       'Plier au niveau des hanches pour tricher.',
       'Raccourcir la descente et ne pas tendre les bras.',
     ],
+    respiration: 'Expirez en tirant, inspirez en redescendant.',
     note: {
       etirement: 3,
       stabilite: 4,
@@ -1883,7 +1897,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     plusDifficile: [],
     contraintes: ['pression-abdominale', 'epaule-au-dessus-tete'],
     atouts: ['anti-extension'],
-    sources: [],
+    sources: ['51'],
   },
   {
     id: 'leg-curl-anneaux',
@@ -2048,7 +2062,7 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     plusDifficile: [],
     contraintes: ['suspension', 'apnee-probable', 'prise-pronation'],
     atouts: ['isometrique'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'releve-jambes-banc',
@@ -2090,6 +2104,6 @@ export const ELASTIQUES_POULIE_SUSPENSION: Exercice[] = [
     plusDifficile: ['releve-jambes-suspendu'],
     contraintes: ['pression-abdominale', 'sur-le-dos'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
 ];

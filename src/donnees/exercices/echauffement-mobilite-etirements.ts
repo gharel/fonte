@@ -410,7 +410,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: ['rotations-thoraciques-quadrupedie'],
     contraintes: ['appui-poignets'],
     atouts: [],
-    sources: [],
+    sources: ['27', '33b'],
   },
   {
     id: 'worlds-greatest-stretch',
@@ -492,7 +492,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: ['rotations-thoraciques-quadrupedie'],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['27', '29'],
   },
   {
     id: 'rotations-thoraciques-quadrupedie',
@@ -520,7 +520,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['appui-poignets'],
     atouts: [],
-    sources: [],
+    sources: ['27', '29'],
   },
   {
     id: 'extension-thoracique-rouleau',
@@ -547,7 +547,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['sur-le-dos'],
     atouts: [],
-    sources: [],
+    sources: ['27', '29'],
   },
   {
     id: 'glissements-muraux',
@@ -574,7 +574,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: ['dislocations-epaule-elastique'],
     contraintes: ['epaule-au-dessus-tete'],
     atouts: ['stabilisation-omoplate'],
-    sources: [],
+    sources: ['27', '29'],
   },
   {
     id: 'cercles-epaules',
@@ -601,7 +601,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: ['glissements-muraux'],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['27', '29'],
   },
   {
     id: 'cercles-poignets',
@@ -628,7 +628,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['27', '29'],
   },
   {
     id: 'rentrer-menton',
@@ -655,7 +655,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['43b', '27'],
   },
   {
     id: 'cercles-hanches',
@@ -682,7 +682,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: ['hanches-90-90'],
     contraintes: ['equilibre-requis'],
     atouts: [],
-    sources: [],
+    sources: ['27', '29'],
   },
   {
     id: 'hanches-90-90',
@@ -709,7 +709,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['hanche-amplitude-extreme'],
     atouts: [],
-    sources: [],
+    sources: ['27', '29'],
   },
   {
     id: 'squat-profond-tenu',
@@ -736,7 +736,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['27', '29'],
   },
   {
     id: 'genou-au-mur',
@@ -763,7 +763,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['27', '29'],
   },
   {
     id: 'extension-allonge',
@@ -791,7 +791,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: ['extension-dos'],
-    sources: [],
+    sources: ['27', '33b'],
   },
   {
     id: 'rouleau-quadriceps',
@@ -818,7 +818,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['27', '29'],
   },
   {
     id: 'rouleau-mollets',
@@ -845,7 +845,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['appui-poignets'],
     atouts: [],
-    sources: [],
+    sources: ['27', '29'],
   },
   {
     id: 'respiration-diaphragmatique',
@@ -873,7 +873,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['sur-le-dos'],
     atouts: [],
-    sources: [],
+    sources: ['27', '29'],
   },
 
   // ---------- Étirements ----------

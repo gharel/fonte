@@ -82,7 +82,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'developpe-sol-halteres',
@@ -123,7 +123,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: ['developpe-couche-halteres'],
     contraintes: ['sur-le-dos'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'developpe-couche-barre',
@@ -289,7 +289,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: ['epaule-au-dessus-tete', 'epaule-extension-extreme', 'sur-le-dos'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'rowing-unilateral-haltere',
@@ -330,7 +330,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'rowing-buste-penche-halteres',
@@ -374,7 +374,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: ['rowing-barre'],
     contraintes: [],
     atouts: ['charniere-hanche'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'rowing-poitrine-appuyee-halteres',
@@ -415,7 +415,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: ['rowing-unilateral-haltere'],
     contraintes: [],
     atouts: ['stabilisation-omoplate'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'rowing-barre',
@@ -504,7 +504,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: ['equilibre-requis'],
     atouts: ['anti-rotation'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'shrug-halteres',
@@ -586,7 +586,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: ['developpe-militaire-debout-halteres'],
     contraintes: ['epaule-au-dessus-tete'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'developpe-militaire-debout-halteres',
@@ -627,7 +627,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: ['developpe-militaire-barre'],
     contraintes: ['epaule-au-dessus-tete', 'charge-axiale'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'developpe-arnold',
@@ -668,7 +668,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: ['epaule-au-dessus-tete'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'developpe-militaire-barre',
@@ -713,7 +713,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: ['epaule-au-dessus-tete', 'charge-axiale', 'apnee-probable'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'elevations-laterales-halteres',
@@ -754,7 +754,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: ['elevation-laterale-poulie'],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'elevation-laterale-penchee-haltere',
@@ -795,7 +795,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: ['elevation-laterale-poulie'],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'elevations-frontales-halteres',
@@ -836,7 +836,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'oiseau-halteres',
@@ -1246,7 +1246,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: ['curl-pupitre-haltere'],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'curl-araignee',
@@ -1287,7 +1287,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'curl-barre',
@@ -1533,7 +1533,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'extension-poignet-excentrique',
@@ -1699,7 +1699,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: ['equilibre-requis'],
     atouts: ['equilibre'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'fente-arriere-halteres',
@@ -1740,7 +1740,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: ['fente-bulgare-halteres'],
     contraintes: ['equilibre-requis'],
     atouts: ['equilibre'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'fente-marchee-halteres',
@@ -1781,7 +1781,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: ['equilibre-requis'],
     atouts: ['equilibre', 'fonctionnel'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'montee-sur-banc-halteres',
@@ -1822,7 +1822,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: ['equilibre-requis'],
     atouts: ['fonctionnel', 'mise-en-charge'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'cossack-squat-goblet',
@@ -1863,7 +1863,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: ['flexion-profonde-genou', 'hanche-amplitude-extreme', 'equilibre-requis'],
     atouts: ['equilibre'],
-    sources: [],
+    sources: ['18a', '51', '8'],
   },
   {
     id: 'souleve-terre-roumain-halteres',
@@ -1986,7 +1986,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: ['souleve-terre-barre'],
     contraintes: [],
     atouts: ['charniere-hanche', 'renfo-fessiers'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'souleve-terre-barre',
@@ -2278,7 +2278,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: ['epaule-kettlebell'],
     contraintes: [],
     atouts: ['charniere-hanche', 'renfo-fessiers'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'epaule-kettlebell',
@@ -2323,7 +2323,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: ['charniere-hanche'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'turkish-get-up',
@@ -2368,7 +2368,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: ['epaule-au-dessus-tete', 'equilibre-requis', 'chute-possible'],
     atouts: ['equilibre', 'stabilisation-omoplate', 'fonctionnel'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'marche-fermier',
@@ -2412,7 +2412,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: ['marche-valise'],
     contraintes: ['charge-axiale'],
     atouts: ['fonctionnel', 'mise-en-charge'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'marche-valise',
@@ -2452,11 +2452,11 @@ export const CHARGES_LIBRES: Exercice[] = [
       commentaire:
         'Exercice d’anti-flexion latérale : les obliques empêchent le buste de tomber du côté de la charge, sans mouvement du dos. Stable et sûr, mais sans étirement ni amplitude, comme les autres exercices de gainage.',
     },
-    plusFacile: ['marche-fermier'],
+    plusFacile: ['marche-fermier', 'pallof-press-elastique'],
     plusDifficile: [],
     contraintes: ['charge-axiale'],
     atouts: ['anti-flexion-laterale', 'fonctionnel', 'mise-en-charge'],
-    sources: [],
+    sources: ['51'],
   },
   {
     id: 'rotation-russe-haltere',
@@ -2497,6 +2497,6 @@ export const CHARGES_LIBRES: Exercice[] = [
     plusDifficile: [],
     contraintes: ['torsion-chargee', 'flexion-lombaire-chargee'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
 ];

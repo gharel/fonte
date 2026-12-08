@@ -1,43 +1,19 @@
 // Carte du corps (face et dos) : silhouettes de react-native-body-highlighter (licence MIT, © 2022 ELABBASSI Hicham).
 import carte from '../donnees/carte-musculaire.json';
+import { ZONES_APPROCHEES, ZONES_MUSCLE, type VueCarte } from '../donnees/carte-zones';
 import { LIBELLES_MUSCLE } from '../domaine/libelles';
 import { nombre } from '../domaine/texte';
 import type { Muscle } from '../domaine/types';
 import { profil } from './etat';
 
-type Vue = 'face' | 'dos';
+type Vue = VueCarte;
 interface Partie {
   slug: string;
   d: string[];
 }
 const VUES = carte.vues as Record<'face' | 'dos' | 'faceF' | 'dosF', { parties: Partie[]; viewBox: string }>;
 
-/** Muscles de Fonte vers les zones du dessin. */
-const ZONES: Record<Muscle, [Vue, string][]> = {
-  pectoraux: [['face', 'chest']],
-  'deltoide-anterieur': [['face', 'deltoids']],
-  'deltoide-lateral': [['face', 'deltoids'], ['dos', 'deltoids']],
-  'deltoide-posterieur': [['dos', 'deltoids']],
-  coiffe: [['dos', 'deltoids']],
-  biceps: [['face', 'biceps']],
-  triceps: [['face', 'triceps'], ['dos', 'triceps']],
-  'avant-bras': [['face', 'forearm'], ['dos', 'forearm']],
-  trapezes: [['face', 'trapezius'], ['dos', 'trapezius']],
-  'grand-dorsal': [['dos', 'upper-back']],
-  'haut-du-dos': [['dos', 'upper-back']],
-  lombaires: [['dos', 'lower-back']],
-  abdominaux: [['face', 'abs']],
-  obliques: [['face', 'obliques']],
-  fessiers: [['dos', 'gluteal']],
-  'moyen-fessier': [['dos', 'gluteal']],
-  quadriceps: [['face', 'quadriceps']],
-  'ischio-jambiers': [['dos', 'hamstring']],
-  adducteurs: [['face', 'adductors'], ['dos', 'adductors']],
-  'flechisseurs-hanche': [['face', 'quadriceps']], // Pas de zone propre dans le dessin : le haut de la cuisse.
-  mollets: [['face', 'calves'], ['dos', 'calves']],
-  tibial: [['face', 'tibialis']],
-  cou: [['face', 'neck'], ['dos', 'neck']],
-};
+const ZONES = ZONES_MUSCLE;
 
 function zonesDe(muscles: readonly Muscle[], vue: Vue): Set<string> {
   const s = new Set<string>();
@@ -71,6 +47,8 @@ export function CarteMuscles({ principaux, secondaires }: { principaux: readonly
     const s = zonesDe(secondaires, vue);
     return (slug: string) => (p.has(slug) ? 'principal' : s.has(slug) ? 'secondaire' : '');
   };
+  if (principaux.length + secondaires.length === 0) return <p class="ui-note">Échauffement général : aucun muscle ciblé en particulier.</p>;
+  const approchees = [...new Set([...principaux, ...secondaires])].filter((m) => ZONES_APPROCHEES[m]);
   return (
     <div class="empile">
       <div class="corps" role="img" aria-label={`Muscles principaux : ${principaux.map((m) => LIBELLES_MUSCLE[m]).join(', ') || 'aucun'}. Secondaires : ${secondaires.map((m) => LIBELLES_MUSCLE[m]).join(', ') || 'aucun'}.`}>
@@ -87,6 +65,12 @@ export function CarteMuscles({ principaux, secondaires }: { principaux: readonly
           Secondaires
         </li>
       </ul>
+      {principaux.length === 0 && <p class="ui-note">Échauffement général : aucun muscle principal, les muscles mis en mouvement sont en secondaires.</p>}
+      {approchees.length > 0 && (
+        <p class="ui-note">
+          Zone approchée, le dessin n’ayant pas de zone propre : {approchees.map((m) => `${LIBELLES_MUSCLE[m]} ${ZONES_APPROCHEES[m]}`).join(' ; ')}.
+        </p>
+      )}
     </div>
   );
 }

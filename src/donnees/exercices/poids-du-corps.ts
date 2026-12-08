@@ -199,6 +199,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
       'Placer les mains si loin que l’épaule bascule vers l’avant.',
       'Descendre à moitié parce que la position est instable.',
     ],
+    respiration: 'Inspirez en descendant, expirez en poussant.',
     note: note(
       4,
       4,
@@ -211,7 +212,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['pompe-declinee'],
     contraintes: ['appui-poignets'],
     atouts: [],
-    sources: [],
+    sources: ['24a', '24c', '18a'],
   },
   {
     id: 'pompe-diamant',
@@ -238,6 +239,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
       'Garder un diamant très fermé qui tord les poignets : écartez un peu les mains.',
       'Laisser les coudes s’ouvrir, ce qui annule l’intérêt de la prise serrée.',
     ],
+    respiration: 'Inspirez en descendant, expirez en poussant.',
     note: note(
       2,
       4,
@@ -360,6 +362,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
       'Plier le bras tendu et ruiner l’intérêt de la variante.',
       'Écarter les mains au point de perdre le contrôle du bassin.',
     ],
+    respiration: 'Inspirez en descendant, expirez en poussant.',
     note: note(
       4,
       3,
@@ -372,7 +375,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['pompe-pseudo-planche'],
     contraintes: ['appui-poignets'],
     atouts: [],
-    sources: [],
+    sources: ['24a', '24c', '18a'],
   },
   {
     id: 'pompe-pseudo-planche',
@@ -399,6 +402,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
       'Pencher trop d’un coup : les poignets et le biceps en pâtissent.',
       'Cambrer pour compenser quand l’épaule fatigue.',
     ],
+    respiration: 'Inspirez en descendant, expirez en poussant ; gardez le gainage sans bloquer le souffle.',
     note: note(
       3,
       3,
@@ -411,7 +415,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['appui-poignets'],
     atouts: [],
-    sources: [],
+    sources: ['24a', '24c', '18a'],
   },
   {
     id: 'pike-push-up',
@@ -452,7 +456,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['pike-push-up-sureleve'],
     contraintes: ['epaule-au-dessus-tete', 'tete-en-bas', 'appui-poignets'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'pike-push-up-sureleve',
@@ -493,7 +497,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['pompe-poirier-mur'],
     contraintes: ['epaule-au-dessus-tete', 'tete-en-bas', 'appui-poignets', 'equilibre-requis'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'pompe-poirier-mur',
@@ -534,7 +538,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['tete-en-bas', 'epaule-au-dessus-tete', 'chute-possible', 'appui-poignets'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'dips-banc',
@@ -575,7 +579,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['dips-barres'],
     contraintes: ['epaule-extension-extreme', 'appui-poignets'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'dips-barres',
@@ -616,7 +620,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['muscle-up'],
     contraintes: ['epaule-extension-extreme', 'appui-poignets'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   // Tirages et tractions
   {
@@ -658,7 +662,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['traction-negative', 'traction-pronation'],
     contraintes: ['suspension', 'prise-pronation'],
     atouts: ['stabilisation-omoplate'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'suspension-barre',
@@ -699,7 +703,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['traction-scapulaire', 'traction-negative'],
     contraintes: ['suspension', 'prise-pronation'],
     atouts: ['isometrique'],
-    sources: [],
+    sources: ['51'],
   },
   {
     id: 'traction-negative',
@@ -740,7 +744,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['traction-pronation'],
     contraintes: ['suspension', 'prise-pronation', 'excentrique-intense'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'traction-pronation',
@@ -784,7 +788,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['traction-archer', 'muscle-up'],
     contraintes: ['suspension', 'prise-pronation'],
     atouts: ['stabilisation-omoplate'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'traction-supination',
@@ -825,7 +829,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['traction-archer', 'muscle-up'],
     contraintes: ['suspension'],
     atouts: ['stabilisation-omoplate'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'traction-neutre',
@@ -866,7 +870,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['traction-archer'],
     contraintes: ['suspension'],
     atouts: ['stabilisation-omoplate'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'traction-archer',
@@ -894,6 +898,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
       'Balancer le tronc d’un côté à l’autre.',
       'Prendre la barre si large que l’épaule est mal positionnée.',
     ],
+    respiration: 'Expirez en tirant, inspirez en redescendant.',
     note: note(
       4,
       3,
@@ -906,7 +911,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['muscle-up'],
     contraintes: ['suspension', 'prise-pronation'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'muscle-up',
@@ -950,7 +955,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['suspension', 'prise-pronation', 'epaule-extension-extreme'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'traction-australienne',
@@ -994,7 +999,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['traction-australienne-pieds-sureleves', 'traction-pronation'],
     contraintes: ['prise-pronation'],
     atouts: ['stabilisation-omoplate'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'traction-australienne-pieds-sureleves',
@@ -1042,7 +1047,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['traction-pronation'],
     contraintes: ['prise-pronation'],
     atouts: ['stabilisation-omoplate'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   // Jambes : squats, fentes, montées
   {
@@ -1127,7 +1132,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['squat-poids-du-corps'],
     contraintes: [],
     atouts: ['fonctionnel', 'mise-en-charge', 'faible-impact'],
-    sources: [],
+    sources: ['18a', '51', '8'],
   },
   {
     id: 'squat-saute',
@@ -1168,7 +1173,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['pistol-squat-assiste'],
     contraintes: ['impact'],
     atouts: ['mise-en-charge'],
-    sources: [],
+    sources: ['18a', '51', '8'],
   },
   {
     id: 'fente-avant',
@@ -1256,7 +1261,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['fente-bulgare'],
     contraintes: ['equilibre-requis'],
     atouts: ['equilibre', 'fonctionnel', 'mise-en-charge'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'fente-laterale',
@@ -1297,7 +1302,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['pistol-squat-assiste'],
     contraintes: ['flexion-profonde-genou', 'equilibre-requis'],
     atouts: ['equilibre'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'fente-marchee',
@@ -1341,7 +1346,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['fente-bulgare'],
     contraintes: ['equilibre-requis'],
     atouts: ['equilibre', 'fonctionnel', 'mise-en-charge'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'fente-bulgare',
@@ -1385,7 +1390,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['pistol-squat-assiste', 'shrimp-squat'],
     contraintes: ['flexion-profonde-genou', 'equilibre-requis'],
     atouts: ['equilibre', 'mise-en-charge'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'montee-sur-marche',
@@ -1429,7 +1434,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['fente-bulgare'],
     contraintes: ['equilibre-requis'],
     atouts: ['fonctionnel', 'mise-en-charge', 'equilibre'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'pistol-squat-assiste',
@@ -1470,7 +1475,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['pistol-squat', 'shrimp-squat'],
     contraintes: ['flexion-profonde-genou', 'equilibre-requis'],
     atouts: ['equilibre', 'mise-en-charge'],
-    sources: [],
+    sources: ['18a', '51', '8'],
   },
   {
     id: 'pistol-squat',
@@ -1511,7 +1516,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['flexion-profonde-genou', 'equilibre-requis', 'chute-possible'],
     atouts: ['equilibre', 'mise-en-charge'],
-    sources: [],
+    sources: ['18a', '51', '8'],
   },
   {
     id: 'shrimp-squat',
@@ -1552,7 +1557,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['flexion-profonde-genou', 'equilibre-requis'],
     atouts: ['equilibre', 'mise-en-charge'],
-    sources: [],
+    sources: ['18a', '51', '8'],
   },
   {
     id: 'sissy-squat',
@@ -1634,7 +1639,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['squat-poids-du-corps'],
     contraintes: ['apnee-probable'],
     atouts: ['isometrique-genou', 'isometrique', 'faible-impact'],
-    sources: [],
+    sources: ['51'],
   },
   // Jambes : arrière de cuisse, fessiers
   {
@@ -1758,7 +1763,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['pont-fessier-unilateral', 'hip-thrust-unilateral'],
     contraintes: ['sur-le-dos'],
     atouts: ['renfo-fessiers', 'faible-impact'],
-    sources: [],
+    sources: ['13', '18a'],
   },
   {
     id: 'pont-fessier-unilateral',
@@ -1799,7 +1804,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['hip-thrust-unilateral', 'glissade-ischio'],
     contraintes: ['sur-le-dos'],
     atouts: ['renfo-fessiers', 'faible-impact'],
-    sources: [],
+    sources: ['13', '18a'],
   },
   {
     id: 'hip-thrust-unilateral',
@@ -2003,7 +2008,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: [],
     contraintes: [],
     atouts: ['faible-impact'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'copenhague',
@@ -2085,7 +2090,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['copenhague'],
     contraintes: [],
     atouts: ['renfo-fessiers', 'faible-impact'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   // Gainage, abdominaux, corps entier
   {
@@ -2130,7 +2135,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['hollow-body', 'mountain-climber'],
     contraintes: [],
     atouts: ['anti-extension', 'isometrique'],
-    sources: [],
+    sources: ['33b', '51'],
   },
   {
     id: 'planche-genoux',
@@ -2170,7 +2175,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['planche'],
     contraintes: [],
     atouts: ['anti-extension', 'isometrique'],
-    sources: [],
+    sources: ['33b', '51'],
   },
   {
     id: 'gainage-lateral',
@@ -2211,7 +2216,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['copenhague'],
     contraintes: [],
     atouts: ['anti-flexion-laterale', 'isometrique'],
-    sources: [],
+    sources: ['33b', '51'],
   },
   {
     id: 'gainage-lateral-genoux',
@@ -2251,7 +2256,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['gainage-lateral'],
     contraintes: [],
     atouts: ['anti-flexion-laterale', 'isometrique'],
-    sources: [],
+    sources: ['33b', '51'],
   },
   {
     id: 'bird-dog',
@@ -2292,7 +2297,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['planche'],
     contraintes: ['appui-poignets'],
     atouts: ['anti-rotation', 'extension-dos', 'faible-impact'],
-    sources: [],
+    sources: ['33b', '51'],
   },
   {
     id: 'dead-bug',
@@ -2333,7 +2338,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['hollow-body'],
     contraintes: ['sur-le-dos'],
     atouts: ['anti-extension', 'faible-impact'],
-    sources: [],
+    sources: ['33b', '51'],
   },
   {
     id: 'hollow-body',
@@ -2374,7 +2379,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['l-sit', 'dragon-flag'],
     contraintes: ['sur-le-dos', 'pression-abdominale'],
     atouts: ['anti-extension', 'isometrique'],
-    sources: [],
+    sources: ['51'],
   },
   {
     id: 'superman',
@@ -2497,7 +2502,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['releve-genoux-suspendu'],
     contraintes: ['flexion-lombaire-chargee', 'sur-le-dos'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'releve-genoux-suspendu',
@@ -2538,7 +2543,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['releve-jambes-suspendu'],
     contraintes: ['suspension', 'prise-pronation'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'releve-jambes-suspendu',
@@ -2579,7 +2584,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['dragon-flag', 'l-sit'],
     contraintes: ['suspension', 'prise-pronation', 'pression-abdominale'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'l-sit',
@@ -2620,7 +2625,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['appui-poignets', 'pression-abdominale', 'apnee-probable'],
     atouts: ['isometrique'],
-    sources: [],
+    sources: ['51'],
   },
   {
     id: 'dragon-flag',
@@ -2661,7 +2666,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['sur-le-dos', 'pression-abdominale', 'epaule-au-dessus-tete', 'excentrique-intense'],
     atouts: ['anti-extension'],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'mountain-climber',
@@ -2702,7 +2707,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['burpee'],
     contraintes: ['appui-poignets'],
     atouts: ['anti-extension'],
-    sources: [],
+    sources: ['51'],
   },
   {
     id: 'burpee',
@@ -2746,7 +2751,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: [],
     contraintes: ['impact', 'appui-poignets'],
     atouts: [],
-    sources: [],
+    sources: ['18a', '51'],
   },
   {
     id: 'planche-ours',
@@ -2787,6 +2792,6 @@ export const POIDS_DU_CORPS: Exercice[] = [
     plusDifficile: ['planche', 'mountain-climber'],
     contraintes: ['appui-poignets'],
     atouts: ['anti-extension', 'isometrique'],
-    sources: [],
+    sources: ['51'],
   },
 ];

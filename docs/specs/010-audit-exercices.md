@@ -154,6 +154,13 @@ Le dessin (react-native-body-highlighter, MIT) n’a pas de zone propre pour plu
 - Bilan : 205 photos publiées sur 229 exercices.
 - Suite possible : retoucher ces 24 mannequins (barre de traction avec montants, banc de hip thrust perpendiculaire, mains en diamant de face) ou garder ces fiches sans photo.
 
+## Données et carte corrigées (8 décembre 2026)
+- **Sources** : les 106 exercices sans source citent désormais une entrée de docs/RECHERCHE.md, rattachée au réglage qu’elle fonde : force [18a] (fourchette de répétitions) et [51] (prescription, matériel indifférent), avec [24a] [24c] pour les pompes, [8] pour les squats, [13] pour les ponts fessiers, [25] pour les élastiques ; gainage [51], et [33b] pour planche, gainage latéral, bird dog et dead bug ; mobilité [27] (échauffement) et [29] (amplitude), [43b] pour rentrer le menton, [33b] pour cat-camel et extension allongée. Ce sont des sources **générales** : aucune étude ne porte sur l’exercice lui-même. Rouleau et respiration diaphragmatique n’ont qu’une source d’échauffement, faute de mieux.
+- **Respiration** : les 19 exercices de force ou de gainage en ont une.
+- **Variantes** : tirage bras tendus → pullover, Pallof → marche valise. Les autres restent sans palier, à dessein : exercices chargés (ils progressent par la charge), mobilité et étirements (exercices d’entrée) ; seul le relevé tibial, au poids du corps, n’a aucune variante possible (seul exercice du tibial).
+- **Carte du corps** : sous la carte, « Zone approchée » nomme les muscles sans zone propre (coiffe sur les deltoïdes, moyen fessier sur les fessiers, psoas en haut de la cuisse, grand dorsal et haut du dos ensemble) ; les 5 échauffements cardio gardent leurs muscles secondaires sur la carte et disent « aucun muscle principal ». Dessiner des zones propres reste possible plus tard.
+- Tests : chaque exercice a une source ; chaque exercice de force ou de gainage a une respiration ; seul le relevé tibial, au poids du corps, est sans variante ; chaque muscle allume une zone existante, et toute zone partagée (hors deltoïdes) est dite approchée.
+
 ## Hors périmètre
 - Vidéos, autres modèles que l’homme de référence, texturage 3D.
 

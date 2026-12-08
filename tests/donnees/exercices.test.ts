@@ -82,6 +82,24 @@ describe('bibliothèque d’exercices', () => {
     expect(doublons(EXERCICES.map((e) => e.nom.toLowerCase()))).toEqual([]);
   });
 
+  // Audit du 6 décembre 2026 (docs/specs/010-audit-exercices.md).
+  it('chaque exercice cite au moins une source', () => {
+    expect(EXERCICES.filter((e) => e.sources.length === 0).map((e) => e.id)).toEqual([]);
+  });
+
+  it('chaque exercice de force ou de gainage a une consigne de respiration', () => {
+    const sans = EXERCICES.filter((e) => (e.type === 'force' || e.type === 'gainage') && !e.respiration?.trim());
+    expect(sans.map((e) => e.id)).toEqual([]);
+  });
+
+  it('un exercice au poids du corps a une variante plus facile ou plus difficile', () => {
+    // Le relevé tibial est le seul exercice de son muscle ; les exercices chargés progressent par la charge.
+    const sans = EXERCICES.filter(
+      (e) => (e.type === 'force' || e.type === 'gainage') && e.charge === 'corps' && e.plusFacile.length + e.plusDifficile.length === 0,
+    );
+    expect(sans.map((e) => e.id)).toEqual(['releve-tibial']);
+  });
+
   it('au moins 200 exercices', () => {
     expect(EXERCICES.length).toBeGreaterThanOrEqual(200);
   });

@@ -7,7 +7,8 @@ import { SOURCES } from '../../src/donnees/sources';
 import { dureeSeance } from '../../src/domaine/generateur';
 import { REGLAGES_DEFAUT } from '../../src/domaine/modele';
 import { DEUX_CHARGES, PART_CORPS, UNE_CHARGE_MALGRE_LE_NOM } from '../../src/donnees/tonnage';
-import { ATOUTS, CONTRAINTES, MUSCLES, type Exercice } from '../../src/domaine/types';
+import { ATOUTS, CONTRAINTES, MUSCLES, type Exercice, type Muscle } from '../../src/domaine/types';
+import { ZONES_APPROCHEES, ZONES_MUSCLE } from '../../src/donnees/carte-zones';
 import { notation } from '../../src/domaine/notation';
 import { groupeMusculaire, sansMuscleCommun } from '../../src/domaine/supersets';
 import carte from '../../src/donnees/carte-musculaire.json';
@@ -70,6 +71,23 @@ describe('carte des muscles', () => {
     for (const m of MUSCLES) expect(m).toBeTypeOf('string');
     for (const s of ['chest', 'deltoids', 'biceps', 'triceps', 'abs', 'quadriceps', 'hamstring', 'gluteal', 'calves', 'upper-back', 'lower-back'])
       expect(slugs.has(s), s).toBe(true);
+  });
+
+  it('chaque muscle allume une zone qui existe dans sa vue ; une zone partagée est dite approchée', () => {
+    const vues = carte.vues as Record<string, { parties: { slug: string }[] }>;
+    const utilisees = new Map<string, Muscle[]>();
+    for (const m of MUSCLES) {
+      expect(ZONES_MUSCLE[m].length, m).toBeGreaterThan(0);
+      for (const [vue, slug] of ZONES_MUSCLE[m]) {
+        expect((vues[vue]?.parties ?? []).some((p) => p.slug === slug), `${m} : ${vue}/${slug}`).toBe(true);
+        utilisees.set(`${vue}/${slug}`, [...(utilisees.get(`${vue}/${slug}`) ?? []), m]);
+      }
+    }
+    // Les trois chefs du deltoïde n’ont qu’une zone par vue ; les autres zones partagées sont dites approchées sous la carte.
+    const tolerees = new Set(['face/deltoids', 'dos/deltoids', 'face/quadriceps', 'dos/gluteal', 'dos/upper-back']);
+    for (const [zone, muscles] of utilisees) if (muscles.length > 1) expect(tolerees.has(zone), zone).toBe(true);
+    for (const m of ['coiffe', 'moyen-fessier', 'flechisseurs-hanche', 'grand-dorsal', 'haut-du-dos'] as Muscle[])
+      expect(ZONES_APPROCHEES[m]?.trim(), m).toBeTruthy();
   });
 });
 
