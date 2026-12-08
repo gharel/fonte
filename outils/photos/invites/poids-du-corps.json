@@ -205,9 +205,9 @@
     "mannequin": true
   },
   "glissade-ischio": {
-    "pose": "performing a sliding hamstring curl in the extended position: lying on his back on a black exercise mat, hips lifted in a bridge, shoulders on the mat, legs nearly straight, both heels resting ON TOP of two small folded white towels lying on the floor beyond the end of the mat, arms flat on the mat",
+    "pose": "doing a sliding hamstring curl on the same mat: hips lifted in a bridge, shoulders on the mat, legs now almost straight and stretched far away, each heel resting on a small folded white towel lying flat on the floor under the heel, arms flat on the mat",
     "vue": "profil",
-    "mannequin": true
+    "reference": "pont-fessier-11"
   },
   "mollets-marche": {
     "pose": "performing a calf raise: standing tall on the edge of a low black platform, both feet together side by side, up on the tiptoes with both heels raised high, both knees straight, one hand touching a white wall for balance, no knee lifted",

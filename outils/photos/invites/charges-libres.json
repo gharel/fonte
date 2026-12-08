@@ -97,9 +97,9 @@
     "mannequin": true
   },
   "oiseau-banc-incline": {
-    "pose": "performing a chest-supported reverse fly at the top position: lying face down on a long black adjustable weight bench whose backrest is inclined at 45 degrees, his chest and stomach pressed against the backrest, his feet on the floor behind the bench, both arms opened out wide to the sides at shoulder height like a T, a hex dumbbell in each hand",
-    "vue": "trois-quarts",
-    "mannequin": true
+    "pose": "doing a chest-supported reverse fly on the same inclined bench, chest on the backrest, feet on the floor behind: both arms spread straight out sideways, perpendicular to his body, at shoulder height, seen from the front they form a T, a hex dumbbell in each hand, arms NOT pointing back toward the hips",
+    "vue": "profil",
+    "reference": "rowing-poitrine-appuyee-halteres-11"
   },
   "y-raise-banc-incline": {
     "pose": "performing a prone Y raise at the top position: lying face down with the chest pressed against an adjustable black weight bench inclined at 45 degrees, feet on the floor, both arms raised overhead forming a Y shape, light hex dumbbells in the hands with thumbs pointing up, arms nearly straight at ear level",
@@ -163,9 +163,9 @@
     "mannequin": true
   },
   "curl-poignet-haltere": {
-    "pose": "performing a seated dumbbell wrist curl: sitting on a black flat bench, leaning forward, right forearm resting flat along the top of the right thigh with the palm facing up toward the ceiling, the hand just past the knee, the wrist bent up curling a small hex dumbbell held horizontally in the open palm, left hand on the left knee",
-    "vue": "profil",
-    "mannequin": true
+    "pose": "doing a seated wrist curl on the same bench: leaning forward, his right forearm lying flat along the top of his right thigh, palm and inner forearm facing up toward the ceiling, the right hand gripping one small hex dumbbell just beyond the knee and curling it up toward him, left hand resting on the left knee, exactly two hands",
+    "vue": "face",
+    "reference": "curl-concentre-83"
   },
   "extension-poignet-excentrique": {
     "pose": "performing a dumbbell wrist extension: kneeling on the floor beside a black flat bench, leaning over it, the right forearm lying flat across the bench, palm facing down toward the floor, knuckles on top, the hand past the far edge of the bench holding a small hex dumbbell, the back of the hand bent up toward the ceiling",
@@ -241,9 +241,9 @@
     "mannequin": true
   },
   "mollets-assis-halteres": {
-    "pose": "performing a seated calf raise with dumbbells at the top: sitting upright on a black flat bench, the balls of both feet on a low black step in front of the bench, heels raised high, two hex dumbbells lying horizontally across the tops of his thighs just above the knees, both hands resting on the dumbbells to hold them down",
-    "vue": "profil",
-    "mannequin": true
+    "pose": "doing a seated calf raise on the same bench: sitting upright, the balls of both feet on a low black step, both heels raised high, two hex dumbbells standing upright on end and resting on top of his knees, his hands pressing them down onto the knees, the dumbbells touching the knees",
+    "vue": "face",
+    "reference": "curl-concentre-83"
   },
   "swing-kettlebell": {
     "pose": "performing a kettlebell swing at the top position: standing tall with hips and knees fully straight, glutes squeezed, torso vertical, both arms straight in front at chest height holding a black kettlebell by the handle, feet shoulder width apart",

@@ -1,4 +1,4 @@
-# 010 : audit des exercices, photos et schémas (à faire)
+# 010 : audit des exercices, photos et schémas (fait)
 
 ## Constat (audit du 6 décembre 2026)
 Relecture une à une des 218 photos publiées, chacune comparée aux consignes, aux erreurs fréquentes et au matériel de sa fiche ; contrôle automatique des données des 229 exercices ; revue de la carte du corps (schéma des muscles). Deux verdicts ont été vérifiés à la main (logo visible, barre dans l’axe du corps) et confirmés.
@@ -170,6 +170,13 @@ Le dessin (react-native-body-highlighter, MIT) n’a pas de zone propre pour plu
 - **21 photos publiées** : `extension-triceps-nuque-haltere`, `face-pull-elastique`, `goblet-squat`, `hip-thrust-barre`, `kickback-haltere`, `livre-ouvert`, `muscle-up`, `nordic-curl`, `oiseau-halteres`, `pompe-diamant`, `pompe-large`, `releve-jambes-suspendu`, `rentrer-menton`, `rotation-lombaire-allonge`, `rowing-menton-halteres`, `traction-australienne`, `traction-negative`, `traction-scapulaire`, `traction-supination` (19 des 24 sans photo, plus les 2 douteuses refaites).
 - **7 toujours sans photo** : `cercles-epaules` et `hanches-90-90` (mouvement ou position que l’IA ne rend pas, homme simplement debout ou jambe tendue) ; `curl-poignet-haltere` (paume vers le haut, avant-bras sur la cuisse jamais rendus) ; `glissade-ischio` (serviettes à côté des talons, jamais dessous) ; `mollets-assis-halteres` (haltères tenus en l’air, jamais posés sur les genoux) ; `oiseau-banc-incline` (debout contre un pupitre au lieu d’allongé sur le banc) ; `tirage-vertical-poulie` (poignée simple au lieu de la barre large).
 - Bilan : 222 photos publiées sur 229 exercices.
+
+## Lot 6 : retouche de photos voisines (8 décembre 2026)
+- Pour les 7 exercices restés sans photo, la photo n’est plus tirée du mannequin mais d’une photo déjà publiée d’une pose voisine, retouchée (« reference » dans `invites/`) : haussement d’épaules → cercles d’épaules, rowing poitrine appuyée → oiseau sur banc incliné, curl concentré → curl du poignet et mollets assis, pont fessier → glissade ischio, étirement figure 4 → hanches 90/90, rowing assis à la poulie → tirage vertical.
+- Deux passes (graines 61 et 72, puis 83 et 94 avec des invites précisées), relues une à une sur planches, cas douteux agrandis.
+- **2 photos publiées** : `glissade-ischio` (bassin en pont, talons sur les serviettes) et `tirage-vertical-poulie` (barre large en pronation, cuisses sous le coussin, barre devant la tête).
+- **5 exercices restent sans photo, à dessein** : `cercles-epaules` (mains posées sur les épaules, ou homme simplement debout sans haussement visible), `oiseau-banc-incline` (bras tirés vers les hanches au lieu de s’ouvrir en T), `curl-poignet-haltere` (main en trop, paume jamais vers le haut), `mollets-assis-halteres` (haltères tenus en l’air, talons à plat sur le step), `hanches-90-90` (jambes croisées, jamais deux angles droits). Leur fiche garde le mannequin de pose, juste, à la place de la photo.
+- Bilan : **224 photos publiées sur 229 exercices** ; chaque exercice a son mannequin (spec 012).
 
 ## Hors périmètre
 - Vidéos, autres modèles que l’homme de référence, texturage 3D.

@@ -89,9 +89,9 @@
     "vue": "face"
   },
   "cercles-epaules": {
-    "pose": "doing shoulder rolls: standing upright facing the camera, arms hanging straight and relaxed by his sides, both shoulders lifted high up toward the ears in a strong shrug, neck long, looking straight ahead",
+    "pose": "doing shoulder rolls with empty hands: both arms hanging straight down relaxed along his sides, hands open by his thighs, NOT touching his shoulders, no dumbbells, both shoulders shrugged high up toward his ears, neck long, looking straight ahead",
     "vue": "face",
-    "mannequin": true
+    "reference": "shrug-halteres-22"
   },
   "cercles-poignets": {
     "pose": "doing wrist circles: standing tall with the right arm straight out in front at chest height, fingers open and relaxed, the right hand bent sideways at the wrist in the middle of a circle, the left arm relaxed at his side",
@@ -107,9 +107,9 @@
     "vue": "trois-quarts"
   },
   "hanches-90-90": {
-    "pose": "performing the 90/90 hip position on a black exercise mat: sitting on the floor, right thigh pointing forward with the knee bent 90 degrees and the right shin across in front of the hips, left thigh out to the left side with the knee bent 90 degrees and the left shin pointing backward, torso upright, both hands lightly on the floor beside the hips",
+    "pose": "sitting upright on the same mat in the 90/90 hip position, seen from the front: his right leg in front of him, right knee bent at a right angle, the right shin lying flat on the mat across his body; his left leg out to his left side, left knee bent at a right angle, the left shin and foot pointing backward flat on the mat; torso tall, fingertips on the mat beside the hips; legs not crossed",
     "vue": "trois-quarts",
-    "mannequin": true
+    "reference": "etirement-fessiers-figure-4-84"
   },
   "squat-profond-tenu": {
     "pose": "holding a deep squat: feet wider than the shoulders with toes turned out, hips down between the heels, heels flat, elbows pressing inside the knees, palms together in front of the chest, knees pushed out over the toes, trunk upright and long",

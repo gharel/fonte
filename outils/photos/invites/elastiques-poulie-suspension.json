@@ -130,9 +130,9 @@
     "mannequin": true
   },
   "tirage-vertical-poulie": {
-    "pose": "performing a lat pulldown at the bottom position: seated on the seat of a lat pulldown cable machine, thighs locked under its padded knee roller, both hands gripping a long straight lat pulldown bar, much wider than his shoulders, overhand grip, the bar pulled down in front of his upper chest, the cable running up from the middle of the bar to the high pulley, elbows pointing down, chest up",
-    "vue": "profil",
-    "mannequin": true
+    "pose": "doing a lat pulldown: now sitting on the padded seat of a lat pulldown station built onto the same cable tower, thighs under a padded knee roller, the cable coming down from the top pulley to a long straight bar much wider than his shoulders, both hands gripping the bar overhand at its ends, the bar pulled down in front of his upper chest, elbows pointing down",
+    "vue": "face",
+    "reference": "rowing-assis-poulie-82"
   },
   "rowing-assis-poulie": {
     "pose": "performing a seated cable row at the finish: sitting on a black mat on the floor facing a grey cable machine, feet against the machine footplate with the knees slightly bent, torso upright, both hands pulling a V handle attached to the low pulley cable to the belly, elbows pulled back past the torso",
