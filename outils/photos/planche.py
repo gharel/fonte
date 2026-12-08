@@ -1,12 +1,13 @@
 # Planches de relecture : 12 candidates par planche, légendées, dans planches/.
 # python outils/photos/planche.py <nom> <id-graine> [<id-graine> ...]  (ou « tout » : toutes les candidates de brut/)
+import os
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ICI = Path(__file__).parent
 W, H, M, T, COLS = 480, 360, 10, 26, 3
-police = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 17)
+police = ImageFont.truetype(str(Path(os.environ.get('WINDIR', r'C:\Windows')) / 'Fonts' / 'segoeui.ttf'), 17)
 
 
 def planche(nom: str, cles: list[str]) -> list[Path]:

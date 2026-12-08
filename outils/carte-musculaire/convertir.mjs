@@ -34,8 +34,9 @@ const vues = {};
 for (const [cle, nom] of Object.entries(fichiers)) vues[cle] = { parties: lire(nom) };
 
 // Mesure des cadres dans Chromium
-const { chromium } = await import('file:///C:/Users/gharel/www/cooking/node_modules/playwright/index.mjs');
-const navigateur = await chromium.launch();
+// Playwright du projet (devDependencies), navigateur sans son.
+const { chromium } = await import('@playwright/test');
+const navigateur = await chromium.launch({ args: ['--mute-audio'] });
 const page = await navigateur.newPage();
 for (const vue of Object.values(vues)) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" id="s"><g id="g">${vue.parties

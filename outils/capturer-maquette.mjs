@@ -3,10 +3,11 @@
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const { chromium } = await import('file:///C:/Users/gharel/www/cooking/node_modules/playwright/index.mjs');
+// Playwright du projet (devDependencies), navigateur sans son.
+const { chromium } = await import('@playwright/test');
 const sortie = resolve(process.argv[2] ?? '.');
 const adresse = pathToFileURL(resolve('maquette/index.html')).href;
-const navigateur = await chromium.launch();
+const navigateur = await chromium.launch({ args: ['--mute-audio'] });
 for (const theme of ['light', 'dark']) {
   const page = await navigateur.newPage({ viewport: { width: 2200, height: 2100 }, deviceScaleFactor: 1 });
   const erreurs = [];
