@@ -65,7 +65,6 @@ export function CarteMuscles({ principaux, secondaires }: { principaux: readonly
           Secondaires
         </li>
       </ul>
-      {principaux.length === 0 && <p class="ui-note">Échauffement général : aucun muscle principal, les muscles mis en mouvement sont en secondaires.</p>}
       {approchees.length > 0 && (
         <p class="ui-note">
           Zone approchée, le dessin n’ayant pas de zone propre : {approchees.map((m) => `${LIBELLES_MUSCLE[m]} ${ZONES_APPROCHEES[m]}`).join(' ; ')}.

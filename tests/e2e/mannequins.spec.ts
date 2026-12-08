@@ -133,14 +133,15 @@ test('retoucher un mannequin : pivot, tête, calques, vue, équipements, export'
   await expect(page.getByText('Retouché', { exact: true })).toBeVisible();
 });
 
-test('créer un mannequin : butée visible, alerte cliquable, ramener dans l’amplitude', async ({ page }) => {
+test('mannequin remis debout : butée visible, alerte cliquable, ramener dans l’amplitude', async ({ page }) => {
   await ouvrir(page, '#profil');
   await chargerDonnees(page);
   await ouvrir(page, '#exercices/curl-marteau');
-  await page.getByRole('button', { name: 'Créer un mannequin' }).click();
+  // Chaque exercice a son mannequin (spec 012) : on le remet debout, de profil.
+  await page.getByRole('button', { name: 'Retoucher le mannequin' }).click();
   const dessin = page.getByRole('application');
   await expect(dessin).toBeVisible();
-  // Rien n’est encore gardé : on peut enregistrer tout de suite.
+  await page.getByRole('button', { name: 'Défaut', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Enregistrer', exact: true })).toBeEnabled();
 
   // Debout, regard à droite : la cheville tirée devant le genou plie celui-ci à l’envers ; le geste s’arrête et le dit.

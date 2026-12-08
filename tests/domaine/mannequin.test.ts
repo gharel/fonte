@@ -66,8 +66,8 @@ describe('mannequins de poses.py dans l’appli', () => {
     }
   });
 
-  it('122 mannequins, tous valides, tous pour un exercice de la bibliothèque', () => {
-    expect(Object.keys(TOUS)).toHaveLength(122);
+  it('un mannequin par exercice de la bibliothèque, tous valides', () => {
+    expect(Object.keys(TOUS).sort()).toEqual([...PAR_ID.keys()].sort());
     for (const [id, m] of Object.entries(TOUS)) {
       expect(mannequinValide(m), id).toBe(true);
       expect(PAR_ID.has(id), id).toBe(true);

@@ -30,7 +30,7 @@ function problemes(e: Exercice): string[] {
   dans(MOUVEMENTS, e.mouvement, 'mouvement');
   if (!Array.isArray(e.materiel) || e.materiel.length === 0) p.push('materiel vide (poids du corps : [[]])');
   e.materiel.flat().forEach((m) => dans(MATERIELS, m, 'matériel'));
-  if (e.muscles.principaux.length === 0 && e.type !== 'echauffement') p.push('aucun muscle principal');
+  if (e.muscles.principaux.length === 0) p.push('aucun muscle principal');
   [...e.muscles.principaux, ...e.muscles.secondaires].forEach((m) => dans(MUSCLES, m, 'muscle'));
   e.zones.forEach((z) => dans(ZONES, z, 'zone'));
   e.contraintes.forEach((c) => dans(CONTRAINTES, c, 'contrainte'));

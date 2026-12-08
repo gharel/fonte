@@ -190,10 +190,10 @@ test('fiche exercice : lien pour proposer une correction sur GitHub', async ({ p
   await expect(lien).toHaveAttribute('href', /goblet-squat/);
 });
 
-test('fiche : carte du corps, zone approchée nommée et échauffement sans muscle principal', async ({ page }) => {
+test('fiche : carte du corps, zone approchée nommée et échauffement avec muscles principaux', async ({ page }) => {
   await ouvrir(page, '#exercices/rotation-externe-elastique');
   await expect(page.getByText(/Zone approchée, le dessin n’ayant pas de zone propre\s:\sCoiffe des rotateurs sur les deltoïdes/)).toBeVisible();
   await ouvrir(page, '#exercices/jumping-jack');
-  await expect(page.getByText(/Échauffement général\s:\saucun muscle principal/)).toBeVisible();
-  await expect(page.locator('.corps path.secondaire').first()).toBeVisible();
+  await expect(page.locator('.corps path.principal').first()).toBeVisible();
+  await expect(page.getByText('Aucun en particulier')).toHaveCount(0);
 });
