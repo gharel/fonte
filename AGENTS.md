@@ -17,7 +17,7 @@ Application web installable (PWA), en français, hors ligne, sans compte : séan
 ```
 index.html                Page unique (thème avant affichage, darkreader-lock)
 src/main.tsx              Démarrage : styles, thème, service worker, application
-src/app/                  Coque, navigation par ancre, état global (signals), composants communs, icônes
+src/app/                  Coque, navigation par ancre, état global (signals), composants communs, icônes ; editeur-schema.ts = copie du maître perso/socle/editeur-schema.ts (code commun des éditeurs d’Acro, Braise et Fonte), ne pas la modifier ici
 src/ecrans/               Un module par écran (Aujourd’hui, Exercices, Fiche, Programmes, Séance, Progrès, Profil, Santé)
 src/domaine/              Logique pure et testée : notation, santé, progression, volume, tonnage, générateur de programme, supersets, séance courte, séries par muscle, échauffement, 1RM, remplacements, minuteur, import
 src/donnees/              Bibliothèque (exercices/), programmes fournis, part du poids du corps par exercice (tonnage.ts), problèmes de santé, carte des muscles, base Dexie
@@ -43,6 +43,7 @@ docs/                     PLAN.md, RECHERCHE.md, BENCHMARK.md, adr/, specs/
 | `npm run test:e2e` | Construction puis Playwright (Chromium et iPhone WebKit) |
 | `npm run icones` | Icônes installables depuis `public/favicon.svg` |
 | `python outils/photos/exporter_mannequins.py` | Réécrit `src/donnees/mannequins.json` depuis `poses.py` (après une pose modifiée) |
+| `python outils/photos/reporter_retouches.py fonte-mannequins-*.json [id …]` | Reporte des mannequins retouchés dans l’appli (`retouches.json`), puis relancer l’export ; `--retirer id` les enlève |
 | `python outils/photos/mannequin.py --retouches fonte-mannequins-*.json` | Dessine les mannequins retouchés exportés de l’appli |
 | `python outils/photos/generer.py --retouches fonte-mannequins-*.json` | Photos candidates depuis les mannequins retouchés (`brut/<id>-retouche-<graine>.png`) |
 | `CAPTURES=1 LARGEUR=390 npx playwright test captures` | Captures de relecture dans `captures/` (hors Git), après `npm run build` |

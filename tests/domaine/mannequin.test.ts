@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import MANNEQUINS from '../../src/donnees/mannequins.json';
 import { PAR_ID } from '../../src/donnees/exercices';
 import {
@@ -56,6 +57,15 @@ const longueurs = (m: Mannequin) =>
   }));
 
 describe('mannequins de poses.py dans l’appli', () => {
+  it('retouches reportées (outils/photos/retouches.json) : valides et déjà exportées dans l’appli', () => {
+    const reportees = JSON.parse(readFileSync('outils/photos/retouches.json', 'utf8')) as Record<string, Mannequin>;
+    for (const [id, m] of Object.entries(reportees)) {
+      expect(PAR_ID.has(id), id).toBe(true);
+      expect(mannequinValide(m), id).toBe(true);
+      expect(TOUS[id], `${id} : lancer exporter_mannequins.py`).toEqual(m);
+    }
+  });
+
   it('122 mannequins, tous valides, tous pour un exercice de la bibliothèque', () => {
     expect(Object.keys(TOUS)).toHaveLength(122);
     for (const [id, m] of Object.entries(TOUS)) {

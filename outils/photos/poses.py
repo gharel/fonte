@@ -1,7 +1,9 @@
 # Articulations des mannequins de pose (voir mannequin.py). Profil : regard vers la droite, sol des pieds y = 712.
 # Échelle : environ 290 px pour 1 m (buste 150, bras 95, avant-bras 80, cuisse 130, jambe 130, pied 62).
 # Angles de corps() : 0 = vers le bas, 90 = vers la droite, 180 = vers le haut, -90 = vers la gauche.
+import json
 from math import cos, radians, sin
+from pathlib import Path
 
 
 def d(p, a, l):
@@ -307,3 +309,8 @@ for _lot in ('poses_lot1', 'poses_lot2', 'poses_lot3', 'poses_lot4', 'poses_lot5
         POSES |= __import__(_lot).POSES_LOT
     except ModuleNotFoundError:
         pass
+
+# Mannequins retouchés dans l'appli et reportés par reporter_retouches.py (format de l'appli : objets et ordre des calques).
+_RETOUCHES = Path(__file__).parent / 'retouches.json'
+if _RETOUCHES.exists():
+    POSES |= json.loads(_RETOUCHES.read_text(encoding='utf-8'))

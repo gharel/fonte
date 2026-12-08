@@ -42,6 +42,9 @@ def _avant(j: dict) -> int:
 def exporter() -> dict:
     sortie = {}
     for id_, p in sorted(POSES.items()):
+        if 'objets' in p:  # retouche reportée (reporter_retouches.py) : déjà au format de l'appli
+            sortie[id_] = p
+            continue
         j = {k: [round(x), round(y)] for k, (x, y) in p['articulations'].items()}
         objets = [[a[0], *[list(map(list, x)) if isinstance(x, (list, tuple)) and x and isinstance(x[0], (list, tuple)) else x for x in a[1:]]]
                   for a in p.get('derriere', []) + p.get('devant', [])]

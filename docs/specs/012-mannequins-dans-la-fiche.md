@@ -19,7 +19,7 @@ Voir dans l’appli le mannequin qui guide la photo d’un exercice, le corriger
 - **Dans le dépôt** : `python outils/photos/mannequin.py --retouches <fichier>` dessine les mannequins retouchés ; `python outils/photos/generer.py --retouches <fichier>` régénère leurs photos en prenant le mannequin retouché comme référence.
 
 ## Interface commune (8 décembre 2026)
-Application de l’analyse UX des trois éditeurs de schémas (`perso/docs/editeurs-schemas-ux.md`, points 1 à 11 ; le module partagé entre dépôts, point 12, reste à faire).
+Application de l’analyse UX des trois éditeurs de schémas (`perso/docs/editeurs-schemas-ux.md`, points 1 à 12). Point 12, le 8 décembre 2026 : historique des gestes, passage de l’écran au dessin, toucher de 22 px, point le plus proche, décalage du doigt et butées annoncées une fois par geste viennent de `src/app/editeur-schema.ts`, copie identique du maître `perso/socle/editeur-schema.ts`, partagé avec Acro et Braise (test : `tests/domaine/editeur-schema.test.ts`).
 - **Barre du haut** : « Défaire » et « Refaire » (icônes seules sous 360 px), la vue Profil, Face ou Dessus en onglets, « Défaut », « Recadrer ». « Annuler » ne sert plus qu’à quitter.
 - **Téléphone et tablette (sous 1100 px)** : dessin fixé en haut (42 % de la hauteur au plus, proportions gardées), ligne d’état dessous (« Genou proche · hanche 112° »), onglets Personne, Calques, Équipements, Options, un seul ouvert ; barre Enregistrer, Annuler, « Revenir au mannequin d’origine » collée en bas, au-dessus des onglets de l’appli. Ordinateur : deux colonnes, barre d’actions collée en bas de la colonne de droite.
 - **Toucher** : tolérance de 22 px d’écran (via `getScreenCTM`), points d’au moins 4 px de rayon (6 px au doigt), poignées d’au moins 12 px (16 px au doigt) ; l’écart entre le doigt et le point est gardé pendant le glissement.
@@ -34,7 +34,7 @@ Application de l’analyse UX des trois éditeurs de schémas (`perso/docs/edite
 
 ## Hors périmètre
 - Pas d’IA dans l’appli, rien n’est envoyé. Pas de 3D : la vue de face ou de dessus ne se déduit pas de la vue de profil.
-- Le report dans `poses.py` reste manuel.
+- Report automatique (8 décembre 2026) : `python outils/photos/reporter_retouches.py fonte-mannequins-*.json [id …]` range les mannequins exportés de l’appli dans `outils/photos/retouches.json`, lu en dernier par `poses.py` ; `exporter_mannequins.py` les reprend tels quels (format de l’appli), ils deviennent les mannequins d’origine et les références des photos. `--retirer id` rend la pose de `poses.py`. Test : chaque retouche reportée est valide et déjà exportée.
 
 ## Tests
 - Vitest : les 122 mannequins se lisent ; chaque geste garde les longueurs et l’articulation du dessus ; amplitudes ; calques ; vues ; accessoires ; fichier exporté relu par l’import, fichier abîmé refusé.

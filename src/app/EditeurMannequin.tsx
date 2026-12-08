@@ -52,6 +52,21 @@ import {
   type TypeAccessoire,
   type Vue,
 } from '../domaine/mannequin';
+import {
+  decalage,
+  defaireGeste,
+  historique,
+  plusProche,
+  poserEtat,
+  refaireGeste,
+  suiviButees,
+  texteButee,
+  toleranceDessin,
+  validerGeste,
+  versDessin,
+  vise,
+  type Historique,
+} from './editeur-schema';
 import { Icone } from './icones';
 import { Scene } from './Mannequin';
 
@@ -69,15 +84,6 @@ const rang = (a: string) => {
   const i = ORDRE.indexOf(a);
   return i < 0 ? ORDRE.length : i;
 };
-/** Rayon du toucher, en pixels d’écran, quelle que soit la taille du dessin. */
-const TOUCHER_PX = 22;
-const ecart = (p: Pt, q: Pt) => Math.hypot(p[0] - q[0], p[1] - q[1]);
-
-interface Historique {
-  passe: Mannequin[];
-  present: Mannequin;
-  futur: Mannequin[];
-}
 interface Glisse {
   avant: Mannequin;
   /** Écart entre le doigt et le point au moment de l’appui : le point ne saute pas sous le doigt. */
@@ -98,7 +104,7 @@ export interface ProprietesEditeur {
 }
 
 export default function EditeurMannequin({ depart, reference, nom, retouche, onEnregistrer, onAnnuler, onOrigine }: ProprietesEditeur) {
-  const [h, setH] = useState<Historique>({ passe: [], present: depart, futur: [] });
+  const [h, setH] = useState<Historique<Mannequin>>(() => historique(depart));
   const [art, setArt] = useState('genou_p');
   const [objet, setObjet] = useState<number | null>(null);
   const [annonce, setAnnonce] = useState('');
@@ -111,7 +117,7 @@ export default function EditeurMannequin({ depart, reference, nom, retouche, onE
   const racine = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const glisse = useRef<Glisse | null>(null);
-  const derniereButee = useRef<Jointure | null>(null);
+  const butees = useRef(suiviButees());
   const m = h.present;
   const present = useRef(m);
   present.current = m;
@@ -149,15 +155,15 @@ export default function EditeurMannequin({ depart, reference, nom, retouche, onE
 
   const valider = (avant: Mannequin, apres: Mannequin) => {
     present.current = apres;
-    setH((x) => ({ passe: [...x.passe.slice(-49), avant], present: apres, futur: [] }));
+    setH((x) => validerGeste(x, avant, apres));
   };
   const changer = (f: (x: Mannequin) => Mannequin) => valider(present.current, f(present.current));
   const poser = (x: Mannequin) => {
     present.current = x;
-    setH((y) => ({ ...y, present: x }));
+    setH((y) => poserEtat(y, x));
   };
-  const defaire = () => setH((x) => (x.passe.length ? { passe: x.passe.slice(0, -1), present: x.passe[x.passe.length - 1] ?? x.present, futur: [x.present, ...x.futur] } : x));
-  const refaire = () => setH((x) => (x.futur.length ? { passe: [...x.passe, x.present], present: x.futur[0] ?? x.present, futur: x.futur.slice(1) } : x));
+  const defaire = () => setH(defaireGeste);
+  const refaire = () => setH(refaireGeste);
   const tourner = (d: number) => changer((x) => tournerPersonne(x, d));
   const choisirArt = (a: string) => {
     setArt(a);
@@ -168,8 +174,7 @@ export default function EditeurMannequin({ depart, reference, nom, retouche, onE
   const signalerButee = (j: Jointure, x: Mannequin) => {
     const angle = Math.round(angleDe(x, j) ?? 0);
     setButee({ j, angle, n: performance.now() });
-    if (derniereButee.current !== j) setAnnonce(`Amplitude atteinte : ${nomJointure(j)} (${angle}°)`);
-    derniereButee.current = j;
+    if (butees.current.signaler(j)) setAnnonce(texteButee(nomJointure(j), angle));
   };
   /** Un geste sur une articulation : les jointures qu’il change restent dans leurs bornes. */
   const bouger = (x: Mannequin, a: string, vers: Pt) => {
@@ -178,22 +183,16 @@ export default function EditeurMannequin({ depart, reference, nom, retouche, onE
     return r.m;
   };
 
-  const versPoint = (ev: PointerEvent): Pt | null => {
-    const c = svg.current?.getScreenCTM();
-    if (!c) return null;
-    const q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(c.inverse());
-    return [q.x, q.y];
-  };
+  const versPoint = (ev: PointerEvent): Pt | null => versDessin(svg.current, ev.clientX, ev.clientY);
 
   const surAppui = (ev: PointerEvent) => {
     const el = svg.current;
-    const c = el?.getScreenCTM();
     const ici = versPoint(ev);
-    if (!el || !c || !ici) return;
+    if (!el || !ici) return;
     el.focus({ preventScroll: true });
-    derniereButee.current = null;
+    butees.current.oublier();
     // Tolérance de 22 px d’écran, convertie en unités du dessin.
-    const tol = TOUCHER_PX / (Math.hypot(c.a, c.b) || 1);
+    const tol = toleranceDessin(el);
     const x = present.current;
     const saisir = (g: Glisse) => {
       glisse.current = g;
@@ -203,34 +202,16 @@ export default function EditeurMannequin({ depart, reference, nom, retouche, onE
     // L’équipement choisi d’abord : une de ses poignées, sinon l’équipement lui-même.
     const sel = objet !== null ? x.objets[objet] : undefined;
     if (sel && objet !== null) {
-      let n = -1;
-      let d = tol;
-      poignees(sel).forEach((p, k) => {
-        const e = ecart(p, ici);
-        if (e <= d) {
-          d = e;
-          n = k;
-        }
-      });
-      const p = poignees(sel)[n];
-      if (p) return saisir({ avant: x, decalage: [p[0] - ici[0], p[1] - ici[1]], art, objet: { i: objet, depart: ici, poignee: n } });
+      const p = plusProche(poignees(sel).map((q, k) => [k, q] as const), ici, tol);
+      if (p) return saisir({ avant: x, decalage: decalage(p.point, ici), art, objet: { i: objet, depart: ici, poignee: p.cle } });
       if (contient(sel, ici, 0)) return saisir({ avant: x, decalage: [0, 0], art, objet: { i: objet, depart: ici, poignee: null } });
     }
     // L’articulation la plus proche, dans les 22 px.
-    let mieux: string | null = null;
-    let d = tol;
     // À égalité, la première de la liste (le côté proche avant l’éloigné).
-    for (const a of articulations) {
-      const e = ecart(pt(x.articulations, a), ici);
-      if (e < d) {
-        d = e;
-        mieux = a;
-      }
-    }
+    const mieux = plusProche(articulations.map((a) => [a, pt(x.articulations, a)] as const), ici, tol);
     if (mieux) {
-      const p = pt(x.articulations, mieux);
-      choisirArt(mieux);
-      return saisir({ avant: x, decalage: [p[0] - ici[0], p[1] - ici[1]], art: mieux });
+      choisirArt(mieux.cle);
+      return saisir({ avant: x, decalage: decalage(mieux.point, ici), art: mieux.cle });
     }
     // Sinon l’équipement du dessus sous le doigt.
     let i = -1;
@@ -245,7 +226,7 @@ export default function EditeurMannequin({ depart, reference, nom, retouche, onE
     const g = glisse.current;
     const ici = versPoint(ev);
     if (!g || !ici) return;
-    const vers: Pt = [ici[0] + g.decalage[0], ici[1] + g.decalage[1]];
+    const vers = vise(ici, g.decalage);
     if (g.objet) {
       const { i, depart: d0, poignee } = g.objet;
       const o0 = g.avant.objets[i];
@@ -259,7 +240,7 @@ export default function EditeurMannequin({ depart, reference, nom, retouche, onE
   const surLache = () => {
     const g = glisse.current;
     glisse.current = null;
-    derniereButee.current = null;
+    butees.current.oublier();
     if (g && g.avant !== present.current) valider(g.avant, present.current);
   };
 
@@ -348,12 +329,14 @@ export default function EditeurMannequin({ depart, reference, nom, retouche, onE
       changer((y) => remplacerAccessoire(y, objet, deplacerAccessoire(o0, v[0], v[1])));
       return;
     }
-    derniereButee.current = null;
+    butees.current.oublier();
     const p = pt(x.articulations, art);
-    const apres = bouger(x, art, [p[0] + v[0], p[1] + v[1]]);
+    const r = bornerAvecButee(x, pivoter(x, art, [p[0] + v[0], p[1] + v[1]]));
+    const apres = r.m;
     valider(x, apres);
-    // Sans butée, l’annonce dit l’articulation et son angle.
-    if (derniereButee.current === null) {
+    // Une butée s’annonce ; sinon l’annonce dit l’articulation et son angle.
+    if (r.butee) signalerButee(r.butee, apres);
+    else {
       const g = angleDuGeste(apres, art);
       setAnnonce(`${nomArticulation(art, apres.vue)}${g ? ` · ${g.nom} ${g.angle}°` : ''}`);
     }
