@@ -4,7 +4,8 @@ import './styles/fonte.css';
 import { render } from 'preact';
 import { registerSW } from 'virtual:pwa-register';
 import { Coque, prechargerEcrans } from './app/Coque';
-import { demarrerEtat, route } from './app/etat';
+import { effect } from '@preact/signals';
+import { demarrerEtat, pret, route } from './app/etat';
 import { demarrerInstallation } from './app/installation';
 import { lireAncre } from './app/routage';
 import { demarrerHorloge } from './app/seance-etat';
@@ -20,11 +21,35 @@ addEventListener('hashchange', () => {
 });
 
 render(<Coque />, montage);
+
+// Écran de lancement (index.html) : retiré en fondu dès que les données sont chargées, au plus tard après 10 s.
+const lancement = document.getElementById('lancement');
+function retirerLancement() {
+  if (!lancement?.isConnected || lancement.dataset['fin']) return;
+  lancement.dataset['fin'] = '1';
+  lancement.setAttribute('aria-hidden', 'true');
+  lancement.classList.add('fini');
+  setTimeout(() => lancement.remove(), 300);
+}
+effect(() => {
+  if (pret.value) retirerLancement();
+});
+setTimeout(retirerLancement, 10_000);
 demarrerTypographie(montage);
 void demarrerEtat().then(() => {
   demarrerHorloge();
   setTimeout(prechargerEcrans, 0);
 });
 
-// Hors ligne : tout le site est mis en cache ; une nouvelle version s’installe d’elle-même.
+// Hors ligne : tout le site est mis en cache ; une nouvelle version s’installe d’elle-même et recharge la page,
+// sans réafficher l’écran de lancement (seulement pour une mise à jour, pas pour la première installation).
+if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    try {
+      sessionStorage.setItem('fonte:maj', '1');
+    } catch {
+      // Stockage bloqué : l’écran de lancement s’affichera, sans gravité.
+    }
+  });
+}
 registerSW({ immediate: true });

@@ -205,3 +205,11 @@ test('fiche : carte du corps, zone approchée nommée et échauffement avec musc
   await expect(page.locator('.corps path.principal').first()).toBeVisible();
   await expect(page.getByText('Aucun en particulier')).toHaveCount(0);
 });
+
+test('écran de lancement : icône et nom, puis retiré une fois les données chargées', async ({ page }) => {
+  await page.goto('./');
+  const lancement = page.locator('#lancement');
+  await expect(lancement.getByText('Fonte')).toBeAttached();
+  await expect(lancement).toHaveCount(0, { timeout: 10_000 });
+  await expect(page.locator('main h1')).toBeVisible();
+});
