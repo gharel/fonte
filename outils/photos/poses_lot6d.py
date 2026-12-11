@@ -85,8 +85,8 @@ _H = (520, 470)
 _j = tronc(_H, 33, 62)
 jambe(_j, 'p', (370, 680), pli(_H, (370, 680)), pied=65)
 jambe(_j, 'l', (376, 681), pli(_H, (376, 681)), pied=65)
-bras(_j, 'p', (722, 694), (560, 660), main=90)
-bras(_j, 'l', (714, 692), (552, 658), main=90)
+bras(_j, 'p', (566, 694), (500, 640), main=90)  # tête devant les mains, coudes vers les genoux (spec 013)
+bras(_j, 'l', (560, 692), (494, 638), main=90)
 POSES_LOT['pike-push-up'] = {'derriere': [('tapis', 150, 900, 700)], 'articulations': _j}
 
 # --- Pompe en pic pieds surélevés : orteils sur l'assise d'une chaise, buste presque vertical -----------------------------
@@ -94,8 +94,8 @@ _H = (561, 455)
 _j = tronc(_H, 15, 40)
 jambe(_j, 'p', (312, 532), pli(_H, (312, 532)), pied=42)
 jambe(_j, 'l', (318, 533), pli(_H, (318, 533)), pied=42)
-bras(_j, 'p', (700, 694), (545, 650), main=90)
-bras(_j, 'l', (692, 692), (537, 648), main=90)
+bras(_j, 'p', (572, 694), (506, 646), main=90)  # tête devant les mains, coudes vers l'arrière (spec 013)
+bras(_j, 'l', (566, 692), (500, 644), main=90)
 POSES_LOT['pike-push-up-sureleve'] = {'derriere': [('tapis', 150, 900, 700), ('chaise', 200, 400, 582, 'g')], 'articulations': _j}
 
 # --- Suspension à la barre : portique à deux montants, bras tendus, genoux pliés, jambes croisées derrière ---------------
@@ -200,7 +200,7 @@ POSES_LOT['chaise-murale'] = {'derriere': [('mur', 300, 'g')], 'articulations': 
 _S = (622, 670)
 _u = ((362 - 622) / hypot(260, 102), (568 - 670) / hypot(260, 102))
 _H = (round(_S[0] + 150 * _u[0]), round(_S[1] + 150 * _u[1]))
-_j = tronc(_H, ang(_H, _S), 75)
+_j = tronc(_H, ang(_H, _S), 98)  # tête posée sur le tapis (spec 013)
 _j |= {'genou_p': (362, 568), 'cheville_p': (362, 698), 'pied_p': d((362, 698), -84, 62),
        'genou_l': (363, 568), 'cheville_l': (363, 698), 'pied_l': d((363, 698), -84, 62)}
 bras(_j, 'p', (452, 690), (530, 694), main=-90)

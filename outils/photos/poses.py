@@ -330,3 +330,14 @@ _p |= {'genou_p': (400, 646), 'cheville_p': (282, 690), 'pied_p': (236, 712), 'g
 # Releveurs du pied : genou arrière poussé vers l'avant, dessus des orteils au sol derrière soi.
 _p = POSES['etirement-releveurs-pied']['articulations']
 _p |= {'genou_p': (612, 590), 'cheville_p': (500, 655), 'pied_p': (476, 712)}
+
+# Corrections de la relecture du 11 décembre 2026 (spec 013).
+# Développé militaire assis, de face : genoux devant les hanches, tibias verticaux, pieds à plat au sol.
+POSES['developpe-militaire-assis-halteres']['articulations'] |= {
+    'genou_p': (420, 600), 'cheville_p': (414, 700), 'pied_p': (398, 712), 'genou_l': (580, 600), 'cheville_l': (586, 700), 'pied_l': (602, 712)}
+# Traction en pronation : barre portée par un portique à deux montants au sol, comme les autres tractions.
+POSES['traction-pronation']['derriere'] = [('barres-dips', 150, 850, 172)]
+# Traction australienne : barre basse sur portique (de profil, comme pieds surélevés), plus un poteau seul.
+POSES['traction-australienne']['derriere'] = [('barres-dips', 520, 760, 458)]
+# 90/90 des hanches : pied avant posé sur le tapis, plus sous le sol.
+POSES['hanches-90-90']['articulations']['pied_p'] = (582, 706)

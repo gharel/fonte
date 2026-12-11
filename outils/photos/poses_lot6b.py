@@ -107,7 +107,8 @@ _co2 = d(_e, -72, 95)
 _po2 = d(_co2, 10, 80)
 _j |= {'coude_l': _co2, 'poignet_l': _po2, 'main_l': d(_po2, 10, 40)}
 POSES_LOT['rowing-poitrine-appuyee-halteres'] = {
-    'derriere': [dos_pad(_h, 135, 10, 125, 62, 56), ('marche', 480, 520, 650), ('haltere', _j['main_l'][0] + 4, _j['main_l'][1] - 6, 0)],
+    # Dossier du pubis aux épaules, contre le ventre et la poitrine ; pied du banc sous son bas (spec 013).
+    'derriere': [dos_pad(_h, 135, -10, 165, 58, 56), ('marche', 440, 500, 640), ('haltere', _j['main_l'][0] + 4, _j['main_l'][1] - 6, 0)],
     'devant': [('haltere', _j['main_p'][0] + 2, _j['main_p'][1] - 6, 0)],
     'articulations': _j}
 
