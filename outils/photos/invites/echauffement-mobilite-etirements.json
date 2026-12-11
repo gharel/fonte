@@ -91,7 +91,8 @@
   "cercles-epaules": {
     "pose": "doing shoulder rolls with empty hands: both arms hanging straight down relaxed along his sides, hands open by his thighs, NOT touching his shoulders, no dumbbells, both shoulders shrugged high up toward his ears, neck long, looking straight ahead",
     "vue": "face",
-    "reference": "shrug-halteres-22"
+    "reference": "shrug-halteres-22",
+    "mannequin": true
   },
   "cercles-poignets": {
     "pose": "doing wrist circles: standing tall with the right arm straight out in front at chest height, fingers open and relaxed, the right hand bent sideways at the wrist in the middle of a circle, the left arm relaxed at his side",
@@ -109,7 +110,8 @@
   "hanches-90-90": {
     "pose": "sitting upright on the same mat in the 90/90 hip position, seen from the front: his right leg in front of him, right knee bent at a right angle, the right shin lying flat on the mat across his body; his left leg out to his left side, left knee bent at a right angle, the left shin and foot pointing backward flat on the mat; torso tall, fingertips on the mat beside the hips; legs not crossed",
     "vue": "trois-quarts",
-    "reference": "etirement-fessiers-figure-4-84"
+    "reference": "etirement-fessiers-figure-4-84",
+    "mannequin": true
   },
   "squat-profond-tenu": {
     "pose": "holding a deep squat: feet wider than the shoulders with toes turned out, hips down between the heels, heels flat, elbows pressing inside the knees, palms together in front of the chest, knees pushed out over the toes, trunk upright and long",
