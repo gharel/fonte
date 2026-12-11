@@ -166,7 +166,12 @@ def _buste(d, pose, j):
     _nez(d, pose, j)
     x, y = j['tete']
     d.ellipse([x - 34, y - 40, x + 34, y + 40], fill=PEAU)
-    d.chord([x - 36, y - 44, x + 36, y + 30], 180, 360, fill=CHEVEUX)
+    # Cheveux sur le crâne, dans l'axe du cou vers la tête (comme l'appli) : couché sur le dos, le visage regarde le plafond.
+    from math import atan2, cos, radians, sin
+    cx, cy = j['cou']
+    r = atan2(y - cy, x - cx) + radians(90)
+    demi = [(36 * cos(radians(a)), -7 + 37 * sin(radians(a))) for a in range(180, 361, 6)]
+    d.polygon([(x + u * cos(r) - v * sin(r), y + u * sin(r) + v * cos(r)) for u, v in demi], fill=CHEVEUX)
 
 
 def dessiner(pose: dict, sortie: Path) -> Path:

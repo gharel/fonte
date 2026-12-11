@@ -44,7 +44,6 @@ describe('notation', () => {
     expect(notation(ex('fente-bulgare'))?.tier).toBe('A');
     expect(notation(ex('extension-triceps-nuque-haltere'))?.tier).toBe('S');
     expect(notation(ex('dips-barres'))?.tier).toBe('S');
-    expect(notation(ex('pompe-deficit'))?.tier).toBe('S');
     expect(notation(ex('kickback-haltere'))?.tier).toBe('C');
   });
 

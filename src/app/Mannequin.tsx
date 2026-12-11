@@ -1,7 +1,7 @@
 // Dessin d’un mannequin de pose (spec 012), au même rendu que outils/photos/mannequin.py : ce que l’on voit dans la
 // fiche est la référence donnée à l’IA locale pour la photo.
 import type { JSX } from 'preact';
-import { cadre, HAUTEUR, LARGEUR, nez, pt, SOL, type Accessoire, type Calque, type Mannequin, type Pt } from '../domaine/mannequin';
+import { cadre, cap, HAUTEUR, LARGEUR, nez, pt, SOL, type Accessoire, type Calque, type Mannequin, type Pt } from '../domaine/mannequin';
 
 const rgb = (c: number[]) => `rgb(${c.join(' ')})`;
 const PEAU = rgb([198, 150, 120]);
@@ -69,11 +69,13 @@ function buste(m: Mannequin) {
       {membre(pt(j, 'cou'), pt(j, 'tete'), 26, PEAU)}
       {n && <path d={`M${x + (n[0] - x) * 0.5 - (n[1] - y) * 0.22} ${y + (n[1] - y) * 0.5 + (n[0] - x) * 0.22}L${n[0]} ${n[1]}L${x + (n[0] - x) * 0.5 + (n[1] - y) * 0.22} ${y + (n[1] - y) * 0.5 - (n[0] - x) * 0.22}Z`} fill={PEAU} stroke={PEAU} stroke-width="8" stroke-linejoin="round" />}
       <ellipse cx={x} cy={y} rx="34" ry="40" fill={PEAU} />
-      <path d={`M${x - 36} ${y - 7}A36 37 0 0 1 ${x + 36} ${y - 7}Z`} fill={CHEVEUX} />
+      {/* Cheveux sur le crâne, dans l’axe du cou vers la tête : couché sur le dos, le visage regarde le plafond. */}
+      <path d={`M${x - 36} ${y - 7}A36 37 0 0 1 ${x + 36} ${y - 7}Z`} fill={CHEVEUX} transform={`rotate(${r1(cap(pt(j, 'cou'), pt(j, 'tete')) + 90)} ${x} ${y})`} />
     </g>
   );
 }
 
+const r1 = (v: number) => Math.round(v * 10) / 10;
 const n = (v: unknown) => (typeof v === 'number' ? v : 0);
 
 export function accessoire(o: Accessoire): JSX.Element {

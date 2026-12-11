@@ -71,7 +71,7 @@ export async function demarrerDuProgramme(programme: Programme, modele: SeanceMo
 
 /** Séances guidées des raccourcis d’Aujourd’hui. */
 export async function demarrerGuidee(type: 'echauffement' | 'etirements' | 'libre'): Promise<Seance> {
-  const corpsEntier = ['goblet-squat', 'pompe', 'rowing-unilateral-haltere', 'souleve-terre-roumain-halteres', 'fente-arriere', 'developpe-militaire-assis-halteres']
+  const corpsEntier = ['goblet-squat', 'pompe', 'rowing-unilateral-haltere', 'souleve-terre-roumain-halteres', 'fente-arriere', 'developpe-militaire-debout-halteres']
     .map(exo)
     .filter((e): e is Exercice => e !== undefined);
   if (type === 'echauffement')

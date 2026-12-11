@@ -25,10 +25,11 @@ export class BaseFonte extends Dexie {
     // Spec 012 : mannequins de pose retouchés dans la fiche.
     this.version(2).stores({ mannequins: 'exerciceId' });
     // Spec 013 : bibliothèque resserrée, les exercices retirés sont remplacés par l’exercice gardé qui les reprend.
-    // Version 3 : bibliothèque resserrée (spec 013). Version 4 : rowing poitrine appuyée remplacé par le
-    // rowing buste penché, debout ; la même migration repasse, sans effet sur ce qui est déjà migré.
+    // Version 3 : bibliothèque resserrée (spec 013). Version 4 : sans banc. Version 5 : un geste, un exercice (les
+    // variantes deviennent des déclinaisons). La même migration repasse, sans effet sur ce qui est déjà migré.
     this.version(3).stores({}).upgrade(migrerRetires);
     this.version(4).stores({}).upgrade(migrerRetires);
+    this.version(5).stores({}).upgrade(migrerRetires);
   }
 
   /** Remplace tout par le contenu d’une sauvegarde déjà vérifiée, en une seule transaction. */

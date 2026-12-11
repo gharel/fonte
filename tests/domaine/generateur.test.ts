@@ -87,10 +87,16 @@ describe('type de programme', () => {
     expect(change).toBe(true);
   });
 
-  it('le split peut être conseillé à un avancé', () => {
+  it('le split reste ouvert à un avancé, à 10 points de couverture du meilleur type', () => {
+    // Bibliothèque resserrée (spec 013) : un exercice par geste, donc moins de variété pour les séances d’un seul groupe ;
+    // le split n’est plus conseillé de lui-même, mais reste proposé et proche des autres types.
     const materiel: Materiel[] = ['halteres', 'banc', 'barre-traction', 'elastique', 'ancrage-porte'];
-    const conseils = grille.filter(([d, m]) => d.niveau === 3 && m.length > 0).map(([d]) => conseiller(d, materiel).conseille);
-    expect(conseils).toContain('split');
+    for (const [d] of grille.filter(([d, m]) => d.niveau === 3 && d.seances >= 5 && d.minutes >= 60 && m.length > 0)) {
+      const c = conseiller(d, materiel);
+      const split = c.types.find((t) => t.type === 'split');
+      expect(split).toBeDefined();
+      expect(split?.couverture ?? 0).toBeGreaterThanOrEqual(Math.max(...c.types.map((t) => t.couverture)) - 0.1);
+    }
   });
 
   it('à séries et temps proches : le plus simple pour un débutant, le plus spécialisé pour un avancé [50]', () => {

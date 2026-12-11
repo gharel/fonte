@@ -4,44 +4,14 @@
     "vue": "profil",
     "mannequin": true
   },
-  "pompe-diamant": {
-    "pose": "performing a diamond push-up at the low position on a black exercise mat: both hands together directly under the chest, the tips of the thumbs and index fingers touching to form a clear diamond shape between the hands, elbows bent at 90 degrees and tucked close to the ribs, body in one straight line from head to heels, chest a hand-width above the hands",
-    "vue": "profil",
-    "mannequin": true
-  },
-  "pompe-deficit": {
-    "pose": "performing a deficit push-up at the bottom position: hands gripping the top bars of two low black parallettes at shoulder width, chest lowered below the level of the hands, elbows bent about 45 degrees from the body, body in one straight line from head to heels, toes on the mat",
-    "vue": "profil",
-    "mannequin": true
-  },
-  "pompe-pseudo-planche": {
-    "pose": "performing a pseudo planche push-up: plank on the toes, hands flat on the floor far back next to the hips with the fingers pointing out to the side, the whole body shifted far forward so the shoulders are well past the fingertips, arms straight and slanted back, body straight",
-    "vue": "profil",
-    "mannequin": true
-  },
   "pike-push-up": {
     "pose": "performing a pike push-up at the bottom position: hands flat on a black exercise mat at shoulder width, feet slightly apart, hips high so the body forms an inverted V, legs almost straight, elbows bent backward at about 45 degrees, top of the head close to the mat just in front of the hands, head and hands forming a triangle, forearms nearly vertical",
-    "vue": "profil",
-    "mannequin": true
-  },
-  "pike-push-up-sureleve": {
-    "pose": "performing a feet-elevated pike push-up at the bottom position: toes resting on the seat of a sturdy wooden chair, hands flat on a black exercise mat at shoulder width, hips high, legs nearly straight, torso almost vertical, elbows bent backward, top of the head close to the mat just in front of the hands, head and hands forming a triangle, forearms nearly vertical",
-    "vue": "profil",
-    "mannequin": true
-  },
-  "dips-banc": {
-    "pose": "performing a bench dip at the bottom: hands on the edge of a black flat bench behind him with fingers forward, buttocks just in front of the bench and lowered below its edge, elbows bent at 90 degrees pointing back, knees bent with the feet flat on the floor in front",
     "vue": "profil",
     "mannequin": true
   },
   "dips-barres": {
     "pose": "performing a parallel bar dip at the bottom position: hands gripping black parallel dip bars at hip height, elbows bent about 90 degrees close to the body, shoulders low, torso leaning slightly forward, knees bent with the lower legs crossed behind him, feet off the floor",
     "vue": "profil",
-    "mannequin": true
-  },
-  "traction-scapulaire": {
-    "pose": "performing a scapular pull-up: hanging at full arm length from the top crossbar of a black steel pull-up station, overhand grip a little wider than the shoulders, arms completely straight, shoulders pulled down away from the ears so the neck looks long, chest slightly lifted, legs straight together, feet just off the floor. The bar is held by the two vertical floor posts of the station; nothing floats in the air",
-    "vue": "face",
     "mannequin": true
   },
   "suspension-barre": {
@@ -53,18 +23,8 @@
     "vue": "face",
     "mannequin": true
   },
-  "traction-supination": {
-    "pose": "performing a chin-up at the top position, seen from the front: underhand grip with palms facing his face, hands at shoulder width on the top crossbar of a black steel pull-up station, chin clearly above the bar, elbows bent and pulled down against the ribs, legs hanging straight, feet off the floor. The bar is held by the two vertical floor posts of the station; nothing floats in the air",
-    "vue": "face",
-    "mannequin": true
-  },
   "traction-australienne": {
-    "pose": "performing an inverted row at the top position: lying face up under a black barbell set at waist height resting in the J-hooks of a black steel squat rack, seen exactly from the side so the bar points toward the camera and only one upright post is visible, overhand grip at shoulder width, chest pulled up to touch the bar, body in one straight rigid line from head to heels, only the heels on the floor, toes pointing up",
-    "vue": "profil",
-    "mannequin": true
-  },
-  "traction-australienne-pieds-sureleves": {
-    "pose": "performing a feet-elevated inverted row: hanging under a low black horizontal bar resting in the J-hooks of a black steel squat rack at hip height, seen exactly from the side so the bar points toward the camera and only one upright post is visible with both hands, both heels resting on the seat of a wooden chair so the feet are higher than the hips, body straight and rigid from heels to head, chest pulled up close to the bar",
+    "pose": "performing an inverted row at the top position, seen exactly from the side: lying face up under a black barbell in the J-hooks of a black squat rack at waist height, the bar pointing toward the camera, one upright post visible, overhand grip, chest touching the bar, body straight from head to heels, heels on the floor, head in line with the body, face and eyes looking straight up at the ceiling",
     "vue": "profil",
     "mannequin": true
   },
@@ -95,28 +55,13 @@
     "vue": "profil",
     "mannequin": true
   },
-  "pont-fessier": {
-    "pose": "performing a glute bridge at the top position: lying on a black exercise mat with the upper back on the mat, feet flat hip-width apart with heels near the buttocks, hips lifted so shoulders, hips and knees form one straight line, arms flat on the mat, lower back not arched",
-    "vue": "profil",
-    "mannequin": true
-  },
   "hip-thrust-unilateral": {
     "pose": "performing a single-leg hip thrust at the top: upper back resting across the edge of a black flat bench, right foot flat on the floor with the right knee at 90 degrees, left leg straight in the air in line with the torso, hips lifted so the torso is horizontal, arms crossed on the chest",
     "vue": "profil",
     "mannequin": true
   },
-  "glissade-ischio": {
-    "pose": "doing a sliding hamstring curl on the same mat: hips lifted in a bridge, shoulders on the mat, legs now almost straight and stretched far away, each heel resting on a small folded white towel lying flat on the floor under the heel, arms flat on the mat",
-    "vue": "profil",
-    "reference": "pont-fessier-11"
-  },
   "mollets-marche": {
     "pose": "performing a calf raise: standing tall on the edge of a low black platform, both feet together side by side, up on the tiptoes with both heels raised high, both knees straight, one hand touching a white wall for balance, no knee lifted",
-    "vue": "profil",
-    "mannequin": true
-  },
-  "mollets-marche-unilateral": {
-    "pose": "performing a single-leg calf raise: standing tall on the edge of a low black platform, up on the tiptoe of the right foot with the right heel raised high, right knee straight, the left foot lifted just behind the right ankle, right hand touching a white wall",
     "vue": "profil",
     "mannequin": true
   },

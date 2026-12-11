@@ -304,7 +304,7 @@ POSES: dict[str, dict] = {
 }
 
 # Lots de poses ajoutés pour la spec 010 (un fichier par lot, fusionnés ici).
-for _lot in ('poses_lot1', 'poses_lot2', 'poses_lot3', 'poses_lot4', 'poses_lot5', 'poses_lot6a', 'poses_lot6b', 'poses_lot6c', 'poses_lot6d'):
+for _lot in ('poses_lot1', 'poses_lot2', 'poses_lot3', 'poses_lot4', 'poses_lot5', 'poses_lot6a', 'poses_lot6b', 'poses_lot6c', 'poses_lot6d', 'poses_lot7'):
     try:
         POSES |= __import__(_lot).POSES_LOT
     except ModuleNotFoundError:
@@ -342,3 +342,6 @@ POSES['traction-pronation']['derriere'] = [('barres-dips', 150, 850, 172)]
 POSES['traction-australienne-pieds-sureleves']['derriere'] = [('chaise', 140, 262, 582, 'g'), ('barre-bout', 604, 434)]
 # 90/90 des hanches : pied avant posé sur le tapis, plus sous le sol.
 POSES['hanches-90-90']['articulations']['pied_p'] = (582, 706)
+# Tractions australiennes : couché sur le dos sous la barre, le visage regarde le plafond (nez vers le haut).
+POSES['traction-australienne']['avant'] = -1
+POSES['traction-australienne-pieds-sureleves']['avant'] = -1

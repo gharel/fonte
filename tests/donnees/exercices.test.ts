@@ -94,11 +94,11 @@ describe('bibliothèque d’exercices', () => {
   });
 
   it('un exercice au poids du corps a une variante plus facile ou plus difficile', () => {
-    // Spec 013 : les progressions plus faciles ou plus dures ont été retirées ; ces quatre-là n’en ont plus.
+    // Spec 013 : une progression plus facile ou plus dure est un autre exercice ou une déclinaison  ; ces trois-là n’en ont pas.
     const sans = EXERCICES.filter(
-      (e) => (e.type === 'force' || e.type === 'gainage') && e.charge === 'corps' && e.plusFacile.length + e.plusDifficile.length === 0,
+      (e) => (e.type === 'force' || e.type === 'gainage') && e.charge === 'corps' && e.plusFacile.length + e.plusDifficile.length + (e.declinaisons?.length ?? 0) === 0,
     );
-    expect(sans.map((e) => e.id).sort()).toEqual(['dead-bug', 'nordic-inverse', 'pistol-squat', 'releve-tibial']);
+    expect(sans.map((e) => e.id).sort()).toEqual(['dead-bug', 'pistol-squat', 'releve-tibial']);
   });
 
   it('bibliothèque resserrée (spec 013) : 5 exercices de force ou de gainage au plus par premier muscle principal', () => {
@@ -108,7 +108,7 @@ describe('bibliothèque d’exercices', () => {
       parMuscle.set(m, [...(parMuscle.get(m) ?? []), e.id]);
     }
     for (const [m, ids] of parMuscle) expect(ids.length, `${m} : ${ids.join(', ')}`).toBeLessThanOrEqual(5);
-    expect(EXERCICES.length).toBe(123);
+    expect(EXERCICES.length).toBe(94);
   });
 
   it('les exercices imposés sont gardés', () => {

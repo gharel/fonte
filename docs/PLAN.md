@@ -52,7 +52,7 @@ Premier lancement : trois écrans facultatifs (matériel, santé, objectif et ni
 
 ### 5.1 Contenu
 
-**123 exercices** écrits en français pour Fonte (pas de reprise de texte d’une autre base), depuis la spec 013 du 11 décembre 2026 (229 auparavant) : 72 de force ou de gainage, 5 au plus par muscle (premier muscle principal), au poids du corps ou aux haltères de préférence, et 51 d’échauffement, de mobilité et d’étirement. Les versions poulie, élastique et mini-bande sont des **déclinaisons** de l’exercice gardé (nom, matériel, consignes, sans mannequin ni photo). Les exercices retirés et leur remplaçant sont listés dans `src/donnees/exercices/retires.ts`.
+**94 exercices** écrits en français pour Fonte (pas de reprise de texte d’une autre base), depuis la spec 013 du 11 décembre 2026 (229 auparavant) : 43 de force ou de gainage, un par geste (les variantes plus faciles ou plus dures sont des déclinaisons), debout ou au sol plutôt que sur un banc, 5 au plus par muscle (premier muscle principal), au poids du corps ou aux haltères de préférence, et 51 d’échauffement, de mobilité et d’étirement. Les versions poulie, élastique et mini-bande sont des **déclinaisons** de l’exercice gardé (nom, matériel, consignes, sans mannequin ni photo). Les exercices retirés et leur remplaçant sont listés dans `src/donnees/exercices/retires.ts`.
 
 | Famille | Exemples |
 |---|---|

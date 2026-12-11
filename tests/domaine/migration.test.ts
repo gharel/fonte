@@ -70,7 +70,7 @@ describe('migration des exercices retirés', () => {
     expect(d.mannequins).toEqual([]);
   });
 
-  it('la base passe en version 4 et migre les données d’une base version 2', async () => {
+  it('la base passe en version 5 et migre les données d’une base version 2', async () => {
     const nom = 'fonte-migration-test';
     const v2 = new Dexie(nom);
     v2.version(1).stores({ profil: 'id', programmes: 'id, origine', seances: 'id, debut, etat, programmeId', series: 'id, seanceId, exerciceId, horodatage, [exerciceId+horodatage]', notesPerso: 'exerciceId' });
@@ -87,7 +87,7 @@ describe('migration des exercices retirés', () => {
 
     const b = new BaseFonte(nom);
     await b.open();
-    expect(b.verno).toBe(4);
+    expect(b.verno).toBe(5);
     expect((await b.programmes.get('p1'))?.seances[0]?.exercices[0]?.exerciceId).toBe('curl-halteres');
     expect((await b.seances.get('se1'))?.lignes[0]?.exerciceId).toBe('dead-bug');
     expect(await b.series.get('x1')).toMatchObject({ exerciceId: 'traction-pronation', exerciceOrigine: 'traction-negative' });

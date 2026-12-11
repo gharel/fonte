@@ -208,7 +208,7 @@ describe('fichier des mannequins retouchés', () => {
 
 describe('défaut et cadre', () => {
   it('« Défaut » remet debout, de profil, en gardant accessoires et calques', () => {
-    const m = TOUS['oiseau-banc-incline'] ?? debout();
+    const m = TOUS['oiseau-halteres'] ?? debout();
     const d = deboutDepuis(changerVue(m, 'face'));
     expect(d.vue).toBe('profil');
     expect(d.objets).toEqual(changerVue(m, 'face').objets);
