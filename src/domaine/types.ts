@@ -158,6 +158,14 @@ export interface NoteExercice {
   commentaire: string;
 }
 
+export interface Declinaison {
+  /** Identifiant de l’ancien exercice, gardé dans RETIRES pour l’historique. */
+  id: string;
+  nom: string;
+  materiel: Materiel[][];
+  consignes: string[];
+}
+
 export interface Exercice {
   id: string;
   nom: string;
@@ -181,6 +189,8 @@ export interface Exercice {
   erreurs: string[];
   respiration?: string;
   note?: NoteExercice;
+  /** Versions poulie, élastique ou mini-bande d’un ancien exercice, montrées dans la fiche (spec 013). */
+  declinaisons?: Declinaison[];
   plusFacile: string[];
   plusDifficile: string[];
   contraintes: Contrainte[];

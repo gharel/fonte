@@ -86,16 +86,16 @@ test('santé : un problème déclaré change la fiche et les filtres', async ({ 
   await chargerDonnees(page);
   await ouvrir(page, '#profil/sante');
   await page.getByRole('checkbox', { name: 'Épaule douloureuse' }).check();
-  await ouvrir(page, '#exercices/rowing-menton-halteres');
+  await ouvrir(page, '#exercices/extension-triceps-nuque-haltere');
   await expect(page.getByText('À éviter').first()).toBeVisible();
   await ouvrir(page, '#exercices');
   // Par défaut, la santé déclarée filtre la bibliothèque (spec 007).
-  await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('rowing menton');
+  await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('extension triceps tete');
   await expect(page.locator('main').getByRole('status')).toHaveText(/Aucun exercice ne correspond/);
   await page.getByRole('button', { name: /^Santé\s:\sla mienne$/ }).click();
   await page.getByRole('group', { name: 'Santé' }).getByRole('button', { name: 'Toute' }).click();
   await expect(page.getByRole('button', { name: /^Santé\s:\stoute$/ })).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.getByRole('link', { name: /Rowing menton/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Extension des triceps au-dessus de la tête/ })).toBeVisible();
   await ouvrir(page, '#sante/epaule');
   await expect(page.getByText('Fonte ne remplace pas l’avis d’un professionnel de santé.').first()).toBeVisible();
   await expect(page.getByText('Consultez sans attendre si')).toBeVisible();
@@ -104,14 +104,14 @@ test('santé : un problème déclaré change la fiche et les filtres', async ({ 
 test('exercices : choisir un matériel absent du profil', async ({ page }) => {
   await chargerDonnees(page);
   await ouvrir(page, '#exercices');
-  await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('poulie haute');
-  await expect(page.locator('main').getByRole('status')).toHaveText(/Aucun exercice ne correspond/);
+  await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('pushdown');
   await page.getByRole('button', { name: /^Matériel\s:\sle mien$/ }).click();
   await page.getByRole('group', { name: 'Matériel' }).getByRole('button', { name: 'Choisir' }).click();
   await page.getByRole('button', { name: 'Poulie', exact: true }).click();
   await page.getByRole('button', { name: /^Voir (les \d+\sexercices|l’exercice)$/ }).click();
   await expect(page.getByRole('group', { name: 'Matériel' })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: /Extension des triceps à la poulie haute/ }).first()).toBeVisible();
+  // La poulie n’est plus qu’une déclinaison : la recherche mène à l’exercice aux haltères (spec 013).
+  await expect(page.getByRole('link', { name: /Kickback des triceps à l’haltère/ }).first()).toBeVisible();
   await expect(page.getByRole('button', { name: /^Matériel\s:\s\d+\schoisis?$/ })).toBeVisible();
   await page.getByRole('button', { name: 'Tout effacer' }).click();
   await expect(page.getByRole('button', { name: /^Matériel\s:\sle mien$/ })).toBeVisible();
@@ -124,21 +124,29 @@ test('exercices : choisir un matériel absent du profil', async ({ page }) => {
   await expect(page.getByRole('group', { name: 'Muscle' })).toHaveCount(0);
 });
 
+test('fiche : les déclinaisons poulie et élastique (spec 013)', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#exercices/oiseau-halteres');
+  await expect(page.getByRole('heading', { name: 'Déclinaisons' })).toBeVisible();
+  await page.getByText('Face pull à la poulie', { exact: true }).click();
+  await expect(page.locator('details.declinaison[open] ol li').first()).toBeVisible();
+});
+
 test('exercices : recherche, tier list et note personnelle', async ({ page }) => {
   await chargerDonnees(page);
   await ouvrir(page, '#exercices');
   await page.getByRole('button', { name: /^Matériel\s:\sle mien$/ }).click();
   await page.getByRole('group', { name: 'Matériel' }).getByRole('button', { name: 'Tout' }).click();
   await page.getByRole('searchbox', { name: 'Rechercher un exercice' }).fill('fente bulgare');
-  await expect(page.getByRole('link', { name: /Fente bulgare aux haltères/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Fente bulgare au poids du corps/ })).toBeVisible();
   await page.getByRole('button', { name: 'Tier list' }).click();
-  await expect(page.getByLabel('Tier S')).toBeVisible();
-  await page.getByRole('link', { name: 'Fente bulgare aux haltères' }).click();
-  await expect(page.locator('main h1')).toHaveText('Fente bulgare aux haltères');
+  await expect(page.getByLabel('Tier A')).toBeVisible();
+  await page.getByRole('link', { name: 'Fente bulgare au poids du corps' }).click();
+  await expect(page.locator('main h1')).toHaveText('Fente bulgare au poids du corps');
   await page.getByText('Ma note', { exact: true }).click();
   await page.getByLabel('Ma note sur 10').fill('6');
   await page.getByRole('button', { name: 'Enregistrer' }).click();
-  await expect(page.getByText(/votre note \(Fonte\s:\s9,2\)/)).toBeVisible();
+  await expect(page.getByText(/votre note \(Fonte\s:\s8,4\)/)).toBeVisible();
 });
 
 test('programme personnel : création, ajout d’un exercice, volume', async ({ page }) => {
@@ -191,7 +199,7 @@ test('fiche exercice : lien pour proposer une correction sur GitHub', async ({ p
 });
 
 test('fiche : carte du corps, zone approchée nommée et échauffement avec muscles principaux', async ({ page }) => {
-  await ouvrir(page, '#exercices/rotation-externe-elastique');
+  await ouvrir(page, '#exercices/rotation-externe-allonge-haltere');
   await expect(page.getByText(/Zone approchée, le dessin n’ayant pas de zone propre\s:\sCoiffe des rotateurs sur les deltoïdes/)).toBeVisible();
   await ouvrir(page, '#exercices/jumping-jack');
   await expect(page.locator('.corps path.principal').first()).toBeVisible();

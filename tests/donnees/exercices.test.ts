@@ -4,6 +4,7 @@ import { CHARGES_LIBRES } from '../../src/donnees/exercices/charges-libres';
 import { ECHAUFFEMENT_MOBILITE_ETIREMENTS } from '../../src/donnees/exercices/echauffement-mobilite-etirements';
 import { ELASTIQUES_POULIE_SUSPENSION } from '../../src/donnees/exercices/elastiques-poulie-suspension';
 import { POIDS_DU_CORPS } from '../../src/donnees/exercices/poids-du-corps';
+import { RETIRES } from '../../src/donnees/exercices/retires';
 import { SOURCES } from '../../src/donnees/sources';
 import { ATOUTS, CONTRAINTES, MATERIELS, MOUVEMENTS, MUSCLES, TYPES, ZONES, type Exercice } from '../../src/domaine/types';
 
@@ -16,7 +17,7 @@ const FICHIERS: [string, Exercice[]][] = [
 const IDS = new Set(EXERCICES.map((e) => e.id));
 
 function textes(e: Exercice): string[] {
-  return [e.nom, ...e.alias, ...e.consignes, ...e.erreurs, e.respiration ?? '', e.note?.commentaire ?? ''];
+  return [e.nom, ...e.alias, ...e.consignes, ...e.erreurs, e.respiration ?? '', e.note?.commentaire ?? '', ...(e.declinaisons ?? []).flatMap((d) => [d.nom, ...d.consignes])];
 }
 
 /** Liste des problèmes d’un exercice ; vide si tout va bien. */
@@ -93,14 +94,40 @@ describe('bibliothèque d’exercices', () => {
   });
 
   it('un exercice au poids du corps a une variante plus facile ou plus difficile', () => {
-    // Le relevé tibial est le seul exercice de son muscle ; les exercices chargés progressent par la charge.
+    // Spec 013 : les progressions plus faciles ou plus dures ont été retirées ; ces quatre-là n’en ont plus.
     const sans = EXERCICES.filter(
       (e) => (e.type === 'force' || e.type === 'gainage') && e.charge === 'corps' && e.plusFacile.length + e.plusDifficile.length === 0,
     );
-    expect(sans.map((e) => e.id)).toEqual(['releve-tibial']);
+    expect(sans.map((e) => e.id).sort()).toEqual(['dead-bug', 'nordic-inverse', 'pistol-squat', 'releve-tibial']);
   });
 
-  it('au moins 200 exercices', () => {
-    expect(EXERCICES.length).toBeGreaterThanOrEqual(200);
+  it('bibliothèque resserrée (spec 013) : 5 exercices de force ou de gainage au plus par premier muscle principal', () => {
+    const parMuscle = new Map<string, string[]>();
+    for (const e of EXERCICES.filter((x) => x.type === 'force' || x.type === 'gainage')) {
+      const m = e.muscles.principaux[0] ?? '';
+      parMuscle.set(m, [...(parMuscle.get(m) ?? []), e.id]);
+    }
+    for (const [m, ids] of parMuscle) expect(ids.length, `${m} : ${ids.join(', ')}`).toBeLessThanOrEqual(5);
+    expect(EXERCICES.length).toBe(123);
+  });
+
+  it('les exercices imposés sont gardés', () => {
+    const imposes = ['pompe', 'dips-barres', 'traction-pronation', 'traction-australienne', 'hip-thrust-unilateral', 'fente-bulgare', 'pistol-squat', 'curl-halteres', 'curl-marteau', 'dragon-flag', 'mountain-climber'];
+    for (const id of imposes) expect(IDS.has(id), id).toBe(true);
+  });
+
+  it('exercices retirés : aucun dans la bibliothèque, remplaçant existant, déclinaisons rangées sous lui', () => {
+    for (const [id, r] of Object.entries(RETIRES)) {
+      expect(IDS.has(id), id).toBe(false);
+      expect(IDS.has(r.vers), `${id} → ${r.vers}`).toBe(true);
+      const sous = EXERCICES.find((e) => e.id === r.vers)?.declinaisons?.some((d) => d.id === id) ?? false;
+      expect(sous, `${id} en déclinaison de ${r.vers}`).toBe(r.declinaison);
+    }
+    for (const e of EXERCICES)
+      for (const d of e.declinaisons ?? []) {
+        expect(RETIRES[d.id]?.vers, d.id).toBe(e.id);
+        expect(d.consignes.length, d.id).toBeGreaterThan(0);
+        for (const combo of d.materiel) for (const m of combo) expect(MATERIELS, d.id).toContain(m);
+      }
   });
 });

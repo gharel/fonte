@@ -49,13 +49,13 @@ const indexTexte = new WeakMap<Exercice, string>();
 function texteDe(ex: Exercice): string {
   let t = indexTexte.get(ex);
   if (t === undefined) {
-    t = normaliser([ex.nom, ...ex.alias].join(' | '));
+    t = normaliser([ex.nom, ...ex.alias, ...(ex.declinaisons ?? []).map((d) => d.nom)].join(' | '));
     indexTexte.set(ex, t);
   }
   return t;
 }
 
-/** Tous les mots de la requête doivent se trouver dans le nom ou un alias (« hip trust » trouve « hip thrust » par l’alias). */
+/** Tous les mots de la requête doivent se trouver dans le nom, un alias ou une déclinaison (« hip trust » trouve « hip thrust » par l’alias). */
 export function correspond(ex: Exercice, requete: string): boolean {
   const mots = normaliser(requete).split(' ').filter(Boolean);
   if (mots.length === 0) return true;
@@ -84,7 +84,8 @@ export function filtrer(exercices: readonly Exercice[], f: Filtres, ctx: Context
     if (f.niveau && ex.niveau !== f.niveau) return false;
     if (f.muscle && !ex.muscles.principaux.includes(f.muscle) && !ex.muscles.secondaires.includes(f.muscle)) return false;
     const materiel = materielRetenu(f, ctx);
-    if (materiel && !faisable(ex, materiel)) return false;
+    // Une déclinaison faisable suffit à montrer l’exercice dans la bibliothèque (spec 013).
+    if (materiel && !faisable(ex, materiel) && !(ex.declinaisons ?? []).some((d) => faisable(d, materiel))) return false;
     if (f.tier && notation(ex, ctx.notesPerso.get(ex.id))?.tier !== f.tier) return false;
     const sante = santeRetenue(f, ctx);
     if (sante.length && avisSante(ex, sante).niveau === 'eviter') return false;

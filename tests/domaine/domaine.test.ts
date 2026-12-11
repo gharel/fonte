@@ -41,17 +41,16 @@ describe('notation', () => {
     expect(tierDe(8.5)).toBe('S');
     expect(tierDe(8.49)).toBe('A');
     expect(tierDe(4.4)).toBe('D');
-    expect(notation(ex('fente-bulgare-halteres'))?.tier).toBe('S');
+    expect(notation(ex('fente-bulgare'))?.tier).toBe('A');
     expect(notation(ex('extension-triceps-nuque-haltere'))?.tier).toBe('S');
     expect(notation(ex('dips-barres'))?.tier).toBe('S');
     expect(notation(ex('pompe-deficit'))?.tier).toBe('S');
-    expect(notation(ex('rowing-menton-halteres'))?.tier).toBe('D');
-    expect(notation(ex('kickback-elastique'))?.tier).toBe('D');
+    expect(notation(ex('kickback-haltere'))?.tier).toBe('C');
   });
 
   it('la note personnelle prime, bornée de 0 à 10', () => {
-    expect(notation(ex('crunch'), 9.04)).toEqual({ score: 9, tier: 'S', perso: true });
-    expect(notation(ex('crunch'), 14)?.score).toBe(10);
+    expect(notation(ex('dead-bug'), 9.04)).toEqual({ score: 9, tier: 'S', perso: true });
+    expect(notation(ex('dead-bug'), 14)?.score).toBe(10);
   });
 
   it('ne note pas les étirements', () => {
@@ -60,23 +59,23 @@ describe('notation', () => {
 });
 
 describe('santé', () => {
-  it('épaule douloureuse : rowing menton à éviter et remplacé par une alternative compatible', () => {
-    const avis = avisSante(ex('rowing-menton-halteres'), [epaule]);
+  it('épaule douloureuse : extension nuque à éviter et remplacé par une alternative compatible', () => {
+    const avis = avisSante(ex('extension-triceps-nuque-haltere'), [epaule]);
     expect(avis.niveau).toBe('eviter');
-    expect(aRemplacer(ex('rowing-menton-halteres'), [epaule])).toBe(true);
-    const alt = alternatives(ex('rowing-menton-halteres'), EXERCICES, ctx(['halteres'], [epaule]));
+    expect(aRemplacer(ex('extension-triceps-nuque-haltere'), [epaule])).toBe(true);
+    const alt = alternatives(ex('extension-triceps-nuque-haltere'), EXERCICES, ctx(['halteres'], [epaule]));
     expect(alt.length).toBeGreaterThan(0);
     expect(alt.every((a) => avisSante(a.exercice, [epaule]).niveau !== 'eviter')).toBe(true);
   });
 
   it('un problème ancien adoucit « à éviter » en « à adapter »', () => {
-    expect(avisSante(ex('rowing-menton-halteres'), [{ ...epaule, etat: 'ancien' }]).niveau).toBe('adapter');
+    expect(avisSante(ex('extension-triceps-nuque-haltere'), [{ ...epaule, etat: 'ancien' }]).niveau).toBe('adapter');
   });
 
   it('sciatique en cours : les sauts deviennent à éviter', () => {
     const sciatique: ProblemeDeclare = { id: 'sciatique', etat: 'en-cours', comportement: 'avertir' };
-    expect(avisSante(ex('squat-saute'), [sciatique]).niveau).toBe('eviter');
-    expect(avisSante(ex('squat-saute'), [{ ...sciatique, etat: 'ancien' }]).niveau).toBe('adapter');
+    expect(avisSante(ex('jumping-jack'), [sciatique]).niveau).toBe('eviter');
+    expect(avisSante(ex('jumping-jack'), [{ ...sciatique, etat: 'ancien' }]).niveau).toBe('adapter');
   });
 
   it('les atouts sont « à privilégier »', () => {
@@ -86,19 +85,19 @@ describe('santé', () => {
 
   it('« remplacer » écarte aussi les exercices à adapter', () => {
     const genou: ProblemeDeclare = { id: 'genou-avant', etat: 'en-cours', comportement: 'remplacer' };
-    expect(aRemplacer(ex('squat-saute'), [genou])).toBe(true);
-    expect(aRemplacer(ex('squat-saute'), [{ ...genou, comportement: 'avertir' }])).toBe(false);
+    expect(aRemplacer(ex('goblet-squat'), [genou])).toBe(true);
+    expect(aRemplacer(ex('goblet-squat'), [{ ...genou, comportement: 'avertir' }])).toBe(false);
   });
 
   it('sans problème déclaré, aucun avis', () => {
-    expect(avisSante(ex('rowing-menton-halteres'), [])).toEqual({ niveau: null, avis: [] });
+    expect(avisSante(ex('extension-triceps-nuque-haltere'), [])).toEqual({ niveau: null, avis: [] });
   });
 });
 
 describe('matériel et recherche', () => {
   it('poids du corps toujours faisable ; chaise, mur et tapis ne sont jamais demandés', () => {
     expect(faisable(ex('pompe'), new Set())).toBe(true);
-    expect(faisable(ex('pompe-murale'), new Set())).toBe(true);
+    expect(faisable(ex('chaise-murale'), new Set())).toBe(true);
     expect(faisable(ex('traction-pronation'), new Set())).toBe(false);
     expect(faisable(ex('traction-pronation'), new Set(['barre-traction']))).toBe(true);
     expect(texteMateriel(['halteres', 'banc'])).toBe('Haltères et banc plat');

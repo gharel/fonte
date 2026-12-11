@@ -240,6 +240,25 @@ export function FicheExercice({ ex }: { ex: Exercice }) {
               </p>
             )}
           </section>
+          {ex.declinaisons && ex.declinaisons.length > 0 && (
+            <section class="carte" aria-labelledby="titre-declinaisons">
+              <h2 id="titre-declinaisons">Déclinaisons</h2>
+              <p class="ui-note">Le même travail avec un autre matériel.</p>
+              {ex.declinaisons.map((d) => (
+                <details key={d.id} class="declinaison">
+                  <summary>
+                    <span class="declinaison__nom">{d.nom}</span>
+                    <span class="ui-note">{d.materiel.map(texteMateriel).join(' ou ')}</span>
+                  </summary>
+                  <ol class="consignes">
+                    {d.consignes.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ol>
+                </details>
+              ))}
+            </section>
+          )}
           <SectionMannequin ex={ex} />
           <section class="carte" aria-labelledby="titre-variantes">
             <h2 id="titre-variantes">Progression</h2>

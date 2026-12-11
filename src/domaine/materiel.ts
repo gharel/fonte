@@ -38,7 +38,7 @@ export const GROUPES_MATERIEL: { titre: string; materiel: Materiel[] }[] = [
 ];
 
 /** Un exercice est faisable si l’une de ses combinaisons de matériel est complète. */
-export function faisable(ex: Exercice, possede: ReadonlySet<Materiel>): boolean {
+export function faisable(ex: Pick<Exercice, 'materiel'>, possede: ReadonlySet<Materiel>): boolean {
   return ex.materiel.some((combo) => combo.every((m) => TOUJOURS_LA.includes(m) || possede.has(m)));
 }
 

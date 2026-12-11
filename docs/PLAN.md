@@ -52,18 +52,13 @@ Premier lancement : trois écrans facultatifs (matériel, santé, objectif et ni
 
 ### 5.1 Contenu
 
-**229 exercices** écrits en français pour Fonte (pas de reprise de texte d’une autre base), répartis :
+**123 exercices** écrits en français pour Fonte (pas de reprise de texte d’une autre base), depuis la spec 013 du 11 décembre 2026 (229 auparavant) : 72 de force ou de gainage, 5 au plus par muscle (premier muscle principal), au poids du corps ou aux haltères de préférence, et 51 d’échauffement, de mobilité et d’étirement. Les versions poulie, élastique et mini-bande sont des **déclinaisons** de l’exercice gardé (nom, matériel, consignes, sans mannequin ni photo). Les exercices retirés et leur remplaçant sont listés dans `src/donnees/exercices/retires.ts`.
 
 | Famille | Exemples |
 |---|---|
-| Poids du corps et calisthénie | pompes (inclinées, classiques, déclinées, en déficit, diamant, archer, pseudo-planche), dips (banc, barres, anneaux), tractions (pronation, supination, neutre, négatives, australiennes), squat, fente bulgare, pistol, sissy squat, Nordic, pont fessier unipodal, mollets sur marche, L-sit, planche, gainage latéral, dragon flag, handstand contre le mur, pike push-up |
-| Haltères | développé couché, incliné, écarté, pullover, rowing unilatéral, développé militaire, élévations latérales et oiseau, curls (incliné, pupitre, marteau), extension nuque, skull crusher, soulevé de terre roumain, goblet squat, fente, step-up, hip thrust, mollets |
-| Banc | variantes inclinées, déclinées, appuis pour fente bulgare, dips sur banc, Copenhague |
-| Élastiques | tirage, face pull, rotations externes, développé, curl, extension, pallof press, abduction, leg curl, pull-aparts |
-| Poulie | tirage vertical et horizontal, extension au-dessus de la tête, élévation latérale derrière le corps, écarté, curl allongé, crunch à genoux, pull-through |
-| Barre de traction, anneaux, sangles | suspensions, relevés de genoux et de jambes, rowing aux anneaux, dips aux anneaux, curls et extensions aux sangles |
-| Kettlebell | swing, goblet squat, Turkish get-up, rowing, développé, carry |
-| Barre et disques | squat, soulevé de terre, développé couché, rowing, hip thrust |
+| Poids du corps et calisthénie | pompes (classique, en déficit, diamant, pseudo-planche), dips (barres, banc), tractions (pronation, supination, australiennes, scapulaires), fente bulgare, pistol, Nordic et Nordic inversé, hip thrust à une jambe, mollets sur marche, planche, gainage latéral, dragon flag, mountain climber, pike push-up |
+| Haltères | développé couché, écarté, pullover, rowing unilatéral et poitrine appuyée, développé militaire, élévations latérales et oiseau, curls (classique, marteau, incliné, pupitre, concentré), extension nuque et allongée, kickback, soulevé de terre roumain et sumo, goblet squat, hip thrust, mollets, shrug, marche du fermier |
+| Déclinaisons | poulie (tirage vertical et horizontal, face pull, extension au-dessus de la tête, pushdown, élévation latérale, écarté, curl allongé, pull-through, kickback fessier), élastique (développé, curl, rotations, pallof press, bûcheron, leg curl, squat), mini-bande (clamshell, marche latérale, pont) |
 | Échauffement | marche rapide sur place, jumping jacks, corde fictive, rotations articulaires, squats à vide, cat-camel, world’s greatest stretch, dislocations d’épaule à l’élastique, montées de genoux |
 | Mobilité | chevilles au mur, 90/90 hanches, ouverture thoracique, cossack squat, rotations de poignets, CARs d’épaule et de hanche |
 | Étirements | un ou deux par grand muscle : pectoraux à la porte, grand dorsal, ischio-jambiers, fléchisseurs de hanche (fente), quadriceps, mollets, fessiers (figure 4), adducteurs, triceps, avant-bras, nuque |

@@ -2484,3 +2484,22 @@ body {
 .deux-colonnes:has(.editeur-mannequin) {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* Déclinaisons d’un exercice (spec 013) : une ligne repliable par matériel. */
+.declinaison {
+  border-top: 1px solid var(--border);
+}
+.declinaison > summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.declinaison__nom {
+  font-weight: 500;
+}
+.declinaison > .consignes {
+  margin-bottom: 12px;
+}

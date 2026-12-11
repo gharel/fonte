@@ -140,6 +140,8 @@ export interface Serie {
   seanceId: string;
   cle: string;
   exerciceId: string;
+  /** Exercice retiré de la bibliothèque sur lequel la série a été faite (spec 013). */
+  exerciceOrigine?: string;
   ordre: number;
   type: TypeSerie;
   charge?: number;

@@ -10,6 +10,8 @@ sys.path.insert(0, str(ICI))
 from poses import POSES  # noqa: E402
 
 SORTIE = ICI.parent.parent / 'src' / 'donnees' / 'mannequins.json'
+# Exercices retirés de la bibliothèque (spec 013) : leurs poses restent ici, mais ne vont plus dans l'appli.
+RETIRES = set(json.loads((ICI / 'retires' / 'ids.json').read_text(encoding='utf-8')))
 
 # Côté du ventre, quand les membres tendus ne le disent pas (vu une à une sur la planche du 8 décembre 2026) :
 # +1 = à droite du sens bassin vers épaules (debout, regard vers la droite de l'image), -1 = de l'autre côté.
@@ -42,6 +44,8 @@ def _avant(j: dict) -> int:
 def exporter() -> dict:
     sortie = {}
     for id_, p in sorted(POSES.items()):
+        if id_ in RETIRES:
+            continue
         if 'objets' in p:  # retouche reportée (reporter_retouches.py) : déjà au format de l'appli
             sortie[id_] = p
             continue

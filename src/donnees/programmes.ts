@@ -136,7 +136,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
         ['elevation-laterale-penchee-haltere', 3, ...G, { superset: 'B' }],
       ]),
       seance('ppl', 'ppl-legs', 'Legs', [
-        ['fente-bulgare-halteres', 3, ...L, { superset: 'A' }],
+        ['fente-bulgare', 3, ...L, { superset: 'A' }],
         ['mollets-debout-haltere', 3, ...G, { superset: 'A' }],
         ['souleve-terre-roumain-halteres', 3, ...L, { superset: 'B' }],
         ['copenhague', 3, 20, 30, { superset: 'B' }],
@@ -166,7 +166,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
       ]),
       seance('calisthenie', 'cal-b', 'Calisthénie B', [
         ['traction-supination', 3, ...L, { superset: 'A', repos: 90 }],
-        ['pistol-squat-assiste', 3, ...L, { superset: 'A', repos: 90 }],
+        ['pistol-squat', 3, ...L, { superset: 'A', repos: 90 }],
         ['pompe-deficit', 3, ...L, { superset: 'B', repos: 90 }],
         ['nordic-inverse', 3, ...L, { superset: 'B', repos: 90 }],
         ['traction-australienne-pieds-sureleves', 3, ...L, { superset: 'C', repos: 90 }],

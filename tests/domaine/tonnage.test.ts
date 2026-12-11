@@ -33,19 +33,19 @@ describe('tonnage d’une série', () => {
     expect(tonnageSerie(serie('goblet-squat', { charge: 20, repetitions: 10 }), ex('goblet-squat'), 70)).toBeCloseTo(816);
   });
   it('unilatéral : répétitions par côté, deux côtés', () => {
-    // (2 × 12 + 0,88 × 70) × 8 × 2
-    expect(tonnageSerie(serie('fente-bulgare-halteres', { charge: 12, repetitions: 8 }), ex('fente-bulgare-halteres'), 70)).toBeCloseTo(1369.6);
+    // (12 + 0,88 × 70) × 8 × 2
+    expect(tonnageSerie(serie('fente-bulgare', { charge: 12, repetitions: 8 }), ex('fente-bulgare'), 70)).toBeCloseTo(985.6);
   });
   it('sans poids du corps : seules les charges comptent', () => {
     expect(tonnageSerie(serie('pompe', { repetitions: 10 }), ex('pompe'), undefined)).toBeNull();
     expect(tonnageSerie(serie('goblet-squat', { charge: 20, repetitions: 10 }), ex('goblet-squat'), undefined)).toBe(200);
   });
   it('ne comptent pas : élastique, durée, échauffement, série non faite, abdominaux', () => {
-    expect(tonnageSerie(serie('developpe-elastique', { repetitions: 15 }), ex('developpe-elastique'), 70)).toBeNull();
+    expect(tonnageSerie(serie('dislocations-epaule-elastique', { repetitions: 15 }), ex('dislocations-epaule-elastique'), 70)).toBeNull();
     expect(tonnageSerie(serie('planche', { duree: 40 }), ex('planche'), 70)).toBeNull();
     expect(tonnageSerie(serie('pompe', { repetitions: 10, type: 'echauffement' }), ex('pompe'), 70)).toBeNull();
     expect(tonnageSerie(serie('pompe', { repetitions: 10, faite: false }), ex('pompe'), 70)).toBeNull();
-    expect(tonnageSerie(serie('crunch', { repetitions: 15 }), ex('crunch'), 70)).toBeNull();
+    expect(tonnageSerie(serie('dead-bug', { repetitions: 15 }), ex('dead-bug'), 70)).toBeNull();
   });
 });
 

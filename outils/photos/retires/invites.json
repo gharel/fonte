@@ -1,0 +1,482 @@
+{
+  "assis-debout-chaise": {
+    "pose": "performing a sit-to-stand from a wooden chair, mid-rise: the buttocks just lifted off the seat of a plain wooden chair, torso leaning forward about 45 degrees, both arms stretched forward for balance, feet flat on the floor slightly behind the knees, knees bent about 90 degrees",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "barre-au-front": {
+    "pose": "performing a lying barbell triceps extension (skull crusher) at the bottom position: lying on a flat black weight bench, feet flat on the floor, upper arms vertical with elbows pointing to the ceiling, a barbell with black bumper plates held with an overhand grip shoulder-width apart, bar just above the forehead. The barbell is horizontal and runs across his body from his left hand to his right hand, perpendicular to his torso.",
+    "vue": "trois-quarts"
+  },
+  "bucheron-elastique": {
+    "pose": "performing a band wood chop at the end of the chop: a long light blue resistance band anchored at the top of a closed door on his left side, both hands clasped together pulled diagonally down to his right hip with nearly straight arms, torso rotated to the right, back foot pivoted, knees slightly bent, band visibly stretched",
+    "vue": "trois-quarts"
+  },
+  "burpee": {
+    "pose": "performing a burpee at the squat position: deep crouch on the balls of the feet on a black exercise mat, knees bent and close to the chest, hips just above knee height, both palms flat on the mat in front of the feet with the arms straight, back flat and inclined forward, head up looking ahead",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "clamshell-mini-bande": {
+    "pose": "performing a clamshell with a mini resistance band: lying on his side on a black exercise mat, head on the lower arm, hips and knees bent at about 45 degrees, feet together, a light blue mini loop band just above the knees, the top knee lifted open toward the ceiling like a shell while the feet stay touching",
+    "vue": "face",
+    "mannequin": true
+  },
+  "crunch": {
+    "pose": "performing a crunch at the top position on a black exercise mat: lying on his back with the knees bent and the feet flat, hands beside the temples, head and shoulders curled up 10 to 15 centimeters with the ribs drawn toward the pelvis, lower back on the mat, neck relaxed",
+    "vue": "profil"
+  },
+  "crunch-inverse": {
+    "pose": "doing a reverse crunch: lying on his back on a black mat, arms flat beside the body, knees bent and pulled toward the chest, hips and lower back curled up off the mat, feet in the air",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "crunch-poulie": {
+    "pose": "performing a kneeling cable crunch at the bottom position: kneeling on a black exercise mat facing a cable pulley machine with a rope attachment at the high pulley, rope held beside the head with both hands, torso curled forward with elbows toward the thighs, hips fixed above the knees, cable taut",
+    "vue": "profil"
+  },
+  "curl-anneaux": {
+    "pose": "performing a ring biceps curl at the top position: gripping wooden gymnastic rings hanging from straps at chest height with palms facing him, body leaning back in one straight line with heels on the floor, elbows bent and held at shoulder height, hands beside the forehead",
+    "vue": "profil"
+  },
+  "curl-araignee": {
+    "pose": "performing a spider curl at the top position: lying face down on an adjustable black bench inclined at 45 degrees, chest against the backrest, both arms hanging straight down in front of the bench and curling two hex dumbbells up toward the shoulders, upper arms vertical",
+    "vue": "profil"
+  },
+  "curl-barre": {
+    "pose": "performing a standing barbell curl at the top position: standing upright with feet hip-width apart, a barbell with black bumper plates held with an underhand grip shoulder-width apart, elbows pinned against the ribs, bar curled up to chest level, wrists straight, torso still",
+    "vue": "profil"
+  },
+  "curl-elastique": {
+    "pose": "performing a standing band biceps curl at the top position: the middle of a long light blue resistance band under both feet, hands gripping the band ends with palms facing up, elbows bent and pinned against the sides of the torso, hands at shoulder height, torso upright, band visibly stretched. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
+    "vue": "profil"
+  },
+  "curl-poulie-derriere": {
+    "pose": "performing a cable curl with the arm behind the body: standing upright with his back to a grey cable machine, right foot slightly forward, the cable running from the low pulley behind him to a single handle in his right hand, right elbow held slightly behind the torso and partly bent, palm facing forward, hand near the hip, left arm relaxed at the side",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "developpe-arnold": {
+    "pose": "performing an Arnold press at the starting position: sitting upright on a flat black weight bench with a straight back, a hex dumbbell in each hand held in front of the shoulders, palms facing his chest, elbows pointing down and forward under the wrists, forearms vertical",
+    "vue": "trois-quarts"
+  },
+  "developpe-couche-barre": {
+    "pose": "performing a barbell bench press at the bottom position: lying on a flat black weight bench, feet flat on the floor, the barbell with black bumper plates touching the lower chest, held with an overhand grip a bit wider than the shoulders, elbows below the bench level. The barbell is horizontal and runs across his body from his left hand to his right hand, perpendicular to his torso.",
+    "vue": "trois-quarts"
+  },
+  "developpe-elastique": {
+    "pose": "performing a standing band chest press at the end of the push: a long light blue resistance band anchored at chest height in a closed door behind him, one foot forward and one back, both arms fully straight in front of the chest, hands gripping the band ends in closed fists, shoulders low, band visibly stretched back to the door",
+    "vue": "profil"
+  },
+  "developpe-incline-halteres": {
+    "pose": "performing an incline dumbbell press at the bottom position: back flat against an adjustable black weight bench inclined at 30 degrees, feet flat on the floor, a hex dumbbell in each hand at the upper chest with palms facing forward, upper arms about 45 degrees from the torso, forearms vertical. The backrest is low, only 30 degrees above the floor.",
+    "vue": "trois-quarts"
+  },
+  "developpe-militaire-barre": {
+    "pose": "performing a barbell overhead press at the bottom position: standing with feet hip-width apart, glutes and abs tight, a barbell with black bumper plates resting on the front of the shoulders at collarbone height, overhand grip slightly wider than the shoulders, elbows slightly in front of the bar",
+    "vue": "face",
+    "mannequin": true
+  },
+  "developpe-militaire-elastique": {
+    "pose": "performing a standing band shoulder press at the bottom position: the middle of a long light blue resistance band under both feet, each hand gripping one end at ear height on each side of the head, elbows out to the sides, forearms vertical, the band stretched up along each side of the body",
+    "vue": "face",
+    "mannequin": true
+  },
+  "developpe-sol-halteres": {
+    "pose": "performing a dumbbell floor press at the bottom position: lying on his back on a black exercise mat, knees bent and feet flat, the backs of the upper arms lightly touching the mat about 45 degrees from the torso, forearms vertical, a hex dumbbell in each hand with palms facing each other, wrists straight",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "dips-anneaux": {
+    "pose": "performing a ring dip at the bottom: supported between two wooden gymnastic rings hanging from black straps at hip height, hands gripping the rings beside the hips, elbows bent about 90 degrees close to the body, torso slightly leaning forward, knees bent with the lower legs crossed behind him, feet off the floor",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "dips-assistes-elastique": {
+    "pose": "performing a band-assisted dip at the bottom position: hands gripping black parallel dip bars, elbows bent at 90 degrees and pointing back close to the body, shoulders low, torso leaning slightly forward, knees bent with the feet behind him, both knees resting in a light blue resistance band loop hanging from the bars under his knees",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "ecarte-anneaux": {
+    "pose": "performing a ring fly at the lowest position: in a high plank with hands in wooden gymnastic rings hanging from straps about 30 centimeters above a black exercise mat, arms spread wide with elbows slightly bent, chest lowered between the rings, body in one straight line from head to toes",
+    "vue": "trois-quarts"
+  },
+  "ecarte-elastique-debout": {
+    "pose": "performing a standing resistance band chest fly at the open position: standing facing the camera in a light split stance, a light blue resistance band passed across the upper back and held by an end in each hand, arms spread out to the sides at shoulder height with the elbows very slightly bent",
+    "vue": "face",
+    "mannequin": true
+  },
+  "ecarte-incline-halteres": {
+    "pose": "performing an incline dumbbell fly at the top position: lying back on an adjustable black bench with the backrest low at 30 degrees, feet flat on the floor, arms extended above the upper chest with the elbows slightly bent, a hex dumbbell in each hand with palms facing each other, dumbbells almost touching",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "ecarte-poulie": {
+    "pose": "performing a cable fly at the closed position: standing between two cable pulley machines set at chest height, a single D handle in each hand, arms slightly bent and brought together in front of the chest, split stance with torso slightly leaning forward, both cables running back to the sides, taut",
+    "vue": "face"
+  },
+  "elevation-laterale-elastique": {
+    "pose": "performing a standing band lateral raise at the top position: the middle of a long light blue resistance band under both feet, hands gripping the band ends, both arms raised out to the sides to shoulder height with elbows slightly bent, shoulders low, torso upright, band visibly stretched. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
+    "vue": "face"
+  },
+  "elevation-laterale-poulie": {
+    "pose": "performing a cable lateral raise: standing side-on to a grey cable machine, near hand holding the machine frame, the cable from the low pulley running behind his legs, hidden by them, to a single handle in his far hand, that arm raised out to the side at shoulder height with the elbow slightly bent",
+    "vue": "face",
+    "mannequin": true
+  },
+  "elevations-frontales-halteres": {
+    "pose": "performing a dumbbell front raise at the top: standing upright, both arms fully extended straight forward and parallel to the floor, the hex dumbbells far in front of the body at shoulder height, palms facing down, elbows almost straight, nothing near the shoulders, torso still",
+    "vue": "profil"
+  },
+  "epaule-kettlebell": {
+    "pose": "performing a kettlebell clean at the catch position, right arm working: standing tall facing the camera with hips and knees straight, feet hip-width apart, right elbow tucked against the ribs, right fist under the chin gripping the handle of a black cast iron kettlebell, the bell resting against the outside of the right forearm, left arm relaxed at the side",
+    "vue": "face",
+    "mannequin": true
+  },
+  "extension-genou-terminale-elastique": {
+    "pose": "performing a terminal knee extension: standing facing a white wall, hands on his hips, a light blue resistance band anchored on the wall at knee height running straight back to a loop around the back of his right knee, right knee pressed straight, right foot flat, left foot slightly behind",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "extension-triceps-anneaux": {
+    "pose": "performing a ring triceps extension at the bottom position: in an inclined plank with hands gripping wooden gymnastic rings hanging from straps at waist height, palms facing each other, elbows bent fully and pointing forward, forearms vertical, head between the hands, body in one straight line, heels on the floor",
+    "vue": "profil"
+  },
+  "extension-triceps-nuque-elastique": {
+    "pose": "performing an overhead band triceps extension at the bottom stretched position: standing with one foot on the end of a long light blue resistance band behind him, both hands holding the other end behind his head, elbows pointing straight up to the ceiling close to the head, forearms folded down behind the head, torso upright, the band one continuous strip from the foot to the hands.",
+    "vue": "profil"
+  },
+  "extension-triceps-nuque-poulie": {
+    "pose": "performing an overhead cable triceps extension: standing with his back to a grey cable machine in a small split stance, torso upright, both hands holding a black rope behind his head, the cable running from the low pulley behind him up to the rope, elbows bent and pointing up next to the ears",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "face-pull-elastique": {
+    "pose": "performing a band face pull at the finish, seen from the side: standing tall facing a wall on the right of the picture, a light blue resistance band looped around a sturdy hook on that wall at face height, both hands pulled back beside his ears holding the band, elbows raised high and wide at shoulder height, the band one single continuous taut strip from the hook to his hands",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "face-pull-poulie": {
+    "pose": "performing a cable face pull at the end of the pull: standing in front of a cable pulley machine with a rope attachment at face height, rope ends pulled apart to either side of the face near the ears, elbows high at shoulder height, forearms rotated upward, shoulders low, torso upright, cable taut",
+    "vue": "trois-quarts"
+  },
+  "fente-arriere": {
+    "pose": "performing a reverse lunge at the deepest point, the right leg working: right foot planted flat in front with the right knee bent about 90 degrees above the ankle, left leg stepped far back with the left knee just above the black exercise mat and the heel lifted, torso upright, hands on the hips",
+    "vue": "profil"
+  },
+  "fente-arriere-halteres": {
+    "pose": "performing a reverse lunge at the bottom position, right leg working: left foot stepped far back on the toes, left knee just above the floor, right knee bent about 90 degrees over the right ankle, torso upright, a hex dumbbell hanging in each hand at the sides",
+    "vue": "profil"
+  },
+  "fente-avant": {
+    "pose": "performing a forward lunge at the deepest point, the right leg working: right foot a long step ahead, right knee bent about 90 degrees directly above the right ankle, left knee just above the black exercise mat with the left heel lifted, torso upright, hands on the hips",
+    "vue": "profil"
+  },
+  "fente-bulgare-halteres": {
+    "pose": "performing a Bulgarian split squat at the bottom position: the top of his rear foot rests on a low black weight bench behind him, the front foot is flat on the floor well ahead of the bench with the shin almost vertical and the front thigh nearly parallel to the floor, torso slightly leaning forward, a hex dumbbell hanging in each hand at his sides",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "fente-marchee": {
+    "pose": "performing a walking lunge at the bottom position: a long step forward, the front thigh parallel to the floor with the shin vertical and the knee above the ankle, the back knee just above the floor with the back heel raised, torso upright, hands on the hips, no equipment",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "fente-marchee-halteres": {
+    "pose": "performing a walking lunge at the bottom position, right leg forward: a long step, both knees bent at 90 degrees, the rear knee just above the floor with the rear heel raised, torso upright, a hex dumbbell hanging in each hand at his sides with straight arms",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "front-lever-groupe": {
+    "pose": "performing a tuck front lever under a black pull-up bar: arms straight holding the bar, back horizontal facing the floor, knees tucked tight to the chest, hips at the height of the shoulders, the whole body below the bar and off the floor",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "gainage-lateral-genoux": {
+    "pose": "performing a kneeling side plank on a black exercise mat: lying on his left side facing the camera, propped on the left forearm flat on the mat with the elbow directly under the left shoulder, both knees bent and stacked with the feet behind him, hips lifted so head, shoulders, hips and knees form one straight line, right hand on the right hip",
+    "vue": "face",
+    "mannequin": true
+  },
+  "hip-thrust-barre": {
+    "pose": "performing a barbell hip thrust at the top position: his upper back and shoulder blades rest across the long side of a black flat bench placed crosswise behind him, a long steel barbell loaded with a large black bumper plate on each end lies across his hip crease, both hands holding the bar beside the hips, hips lifted so the torso and thighs form one horizontal line, knees bent at 90 degrees, shins vertical, feet flat on the floor",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "hollow-body": {
+    "pose": "holding a hollow body: lying on his back, lower back pressed into the mat, head and shoulder blades lifted off the mat, both arms extended alongside the ears, both legs straight together and raised about 30 centimeters off the mat, body shaped like a shallow banana",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "kickback-elastique": {
+    "pose": "performing a right-arm band triceps kickback at the end position: torso bent forward with a flat back, left foot forward on top of one end of a long light blue resistance band, right hand holding the other end, right upper arm tight against the flank, right arm straight back in line with the back, left hand on the left thigh. The resistance band is one single continuous elastic strip from the anchor to his hands.",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "kickback-fessier-poulie": {
+    "pose": "performing a right-leg cable glute kickback at the end position: facing a cable pulley machine whose low pulley is attached to a strap around the right ankle, both hands on the machine frame at waist height, torso slightly forward with a flat back, right leg extended straight behind, left knee slightly bent, cable taut",
+    "vue": "profil"
+  },
+  "l-sit": {
+    "pose": "performing an L-sit hold: hands on two low black parallettes beside the hips, arms straight and locked, shoulders pushed down away from the ears, torso upright, legs straight together and lifted to horizontal in front of him, buttocks and feet off the floor",
+    "vue": "profil"
+  },
+  "leg-curl-anneaux": {
+    "pose": "performing a ring leg curl: lying on his back on a black mat, both heels resting in wooden gymnastic rings hanging low from black straps, hips lifted high so that shoulders, hips and knees form one straight line, knees bent at 90 degrees, arms flat on the mat",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "leg-curl-elastique": {
+    "pose": "performing a seated resistance band leg curl: sitting on a black exercise mat with the torso upright and hands on the floor behind him, a blue resistance band anchored low at the wall in front of him and looped around the right ankle, right knee bent bringing the heel toward the glutes, left leg straight on the mat",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "leg-curl-swiss-ball": {
+    "pose": "performing a swiss ball leg curl: lying on his back on a black mat, both heels on top of a grey swiss ball, hips lifted high so that shoulders, hips and knees form one straight line, knees bent and the ball rolled close to the buttocks, arms flat on the mat",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "marche-laterale-mini-bande": {
+    "pose": "performing a lateral band walk mid-step: a small light blue fabric mini band around the legs just above the knees, knees slightly bent in a quarter squat, torso upright, right foot stepped out wide to the side with the band taut, left foot still in place, toes pointing forward, hands clasped in front of the chest",
+    "vue": "face"
+  },
+  "montee-sur-banc-halteres": {
+    "pose": "performing a dumbbell step-up at the top position, right leg working: standing tall on top of a flat black weight bench on the right foot with the hip extended, left knee bent with the left foot hanging free, a hex dumbbell hanging in each hand at his sides, torso upright",
+    "vue": "profil"
+  },
+  "montee-sur-marche": {
+    "pose": "performing a step-up at the top position, the right leg working: whole right foot flat on a black aerobic step, standing tall and fully upright on the right leg, left knee lifted and bent at hip height with the left foot hanging free, torso upright, hands on the hips",
+    "vue": "profil"
+  },
+  "muscle-up": {
+    "pose": "performing a muscle-up at the top support position: his body is above the top crossbar of a black steel pull-up station, both arms locked straight pushing down on the bar, the bar touching the front of his hips, torso upright, legs hanging together below the bar with the feet far off the floor. The bar is held by the two vertical floor posts of the station; nothing floats in the air",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "pallof-press-elastique": {
+    "pose": "performing a Pallof press with a resistance band: standing facing the camera in an athletic stance, feet hip-width apart, knees slightly bent, both hands together in front of the chest holding a light blue resistance band anchored to a post on his left side at chest height, the band pulling sideways, torso square and not rotating",
+    "vue": "face",
+    "mannequin": true
+  },
+  "pistol-squat-assiste": {
+    "pose": "performing an assisted pistol squat at the bottom position: both hands holding two gymnastic rings hanging from straps in front of him, arms almost straight, squatting deep on the right leg with the right heel flat and the hips pushed back, the left leg held straight out in front with the foot off the floor",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "planche-genoux": {
+    "pose": "holding a forearm plank on his knees: both forearms flat on a black mat under the shoulders, both knees resting on the mat, lower legs raised with the ankles crossed in the air, body straight from the knees to the head",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "planche-ours": {
+    "pose": "holding a bear plank: on hands and toes on a black mat, hands under the shoulders, knees bent at 90 degrees directly under the hips and hovering 5 centimeters above the mat, back flat and horizontal like a table, shins parallel to the floor",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "pompe-anneaux": {
+    "pose": "performing a ring push-up at the bottom position: hands gripping two wooden gymnastic rings hanging from black straps, the rings about 25 centimeters above the floor, elbows bent close to the body, chest down between the rings, body in a straight plank on the toes",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "pompe-archer": {
+    "pose": "performing an archer push-up at the bottom: hands flat on the floor very wide apart, chest lowered over the right hand with only the right elbow bent, the left arm completely straight out to the side with the left hand flat on the floor, torso facing the floor, body in a straight plank on the toes",
+    "vue": "face",
+    "mannequin": true
+  },
+  "pompe-declinee": {
+    "pose": "performing a decline push-up at the bottom position: toes resting on the seat of a sturdy wooden chair behind him, hands flat on a black exercise mat slightly wider than the shoulders, elbows bent about 45 degrees, body in one straight line from head to heels sloping slightly downward, chest just above the mat",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "pompe-elastique": {
+    "pose": "performing a push-up with a band at the bottom position: hands flat on a black exercise mat slightly wider than the shoulders, a long light blue resistance band across the upper back under the armpits with each end pinned under a palm, elbows bent about 45 degrees, body straight from head to heels, chest just above the mat",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "pompe-genoux": {
+    "pose": "performing a knee push-up at the bottom position on a black exercise mat: hands flat on the mat slightly wider than the shoulders, knees on the mat with the feet lifted in the air, elbows bent about 45 degrees, chest a few centimeters above the mat, straight line from head through back and hips to knees",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "pompe-inclinee": {
+    "pose": "performing an incline push-up at the bottom position: hands flat on the long edge of a flat black weight bench slightly wider than the shoulders, feet on the floor behind him, elbows bent about 45 degrees from the body, chest just above the bench edge, body in one straight line from head to heels, hips level",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "pompe-large": {
+    "pose": "performing a wide push-up at the bottom position, seen from the front: hands flat on a black exercise mat placed much wider than the shoulders, about one and a half shoulder widths apart, elbows bent and flared out about 60 degrees, chest just above the mat between the hands, head in line with the body, legs straight behind him",
+    "vue": "face",
+    "mannequin": true
+  },
+  "pompe-murale": {
+    "pose": "performing a wall push-up at the bottom position: standing leaning toward a plain white wall about one arm length away, hands flat on the wall at shoulder height slightly wider than the shoulders, elbows bent about 45 degrees from the body, chest close to the wall, body in one straight line from head to heels, heels flat on the floor",
+    "vue": "profil"
+  },
+  "pompe-poirier-mur": {
+    "pose": "performing a handstand push-up against a wall at the bottom position: upside down facing a plain white wall, hands flat on a black exercise mat shoulder-width apart about 20 centimeters from the wall, elbows bent and pointing back, top of the head just above the mat, body tight and almost vertical, legs straight with the toes resting against the wall",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "pont-fessier-mini-bande": {
+    "pose": "performing a glute bridge with a mini band at the top position: lying on a black exercise mat, feet flat hip-width apart, a small light blue fabric mini band around the thighs just above the knees pushed outward, hips lifted so shoulders, hips and knees form a straight line, arms resting along the body",
+    "vue": "trois-quarts"
+  },
+  "pont-fessier-unilateral": {
+    "pose": "performing a single-leg glute bridge at the top position, the right leg working: lying on a black exercise mat, right foot flat on the mat, left leg straight and lifted in line with the thigh, hips lifted and level so shoulders, hips and right knee form a straight line, arms flat on the mat",
+    "vue": "profil"
+  },
+  "pull-apart-elastique": {
+    "pose": "performing a band pull-apart at the end position: standing upright, a long light blue resistance band held in both hands, arms fully straight and spread wide at shoulder height, the stretched band touching the chest, shoulders low, shoulder blades squeezed together, no elbow bend",
+    "vue": "face"
+  },
+  "pull-through-poulie": {
+    "pose": "performing a cable pull-through at the bottom position: standing with his back to a cable pulley machine with a rope attachment on the low pulley, both hands holding the rope between the legs with straight arms, hips pushed back, knees slightly bent, flat back, torso leaning forward about 45 degrees, cable taut between the legs",
+    "vue": "profil"
+  },
+  "pushdown-elastique": {
+    "pose": "performing a resistance band triceps pushdown at the bottom position: standing facing a door, torso nearly upright, elbows pinned to the sides, arms fully straight pointing down with the hands beside the thighs, light blue resistance bands running up from both hands to an anchor at the top of the door",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "pushdown-poulie": {
+    "pose": "performing a cable triceps pushdown at the bottom position: standing upright facing the grey cable machine and looking toward it, elbows tight against the ribs, both arms fully straight down holding a short straight bar in front of his thighs, between him and the machine, the cable running up to the high pulley",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "releve-genoux-suspendu": {
+    "pose": "performing a hanging knee raise at the top position: hanging from a black pull-up bar with straight arms, shoulders low, knees pulled up toward the chest with the pelvis curled, upper body still and vertical, feet off the floor",
+    "vue": "profil"
+  },
+  "releve-jambes-banc": {
+    "pose": "performing a lying leg raise on a flat black weight bench at the top position: lying on his back with hands gripping the bench behind the head, legs raised nearly vertical with knees slightly bent, hips lifted slightly off the bench, lower back rounded and pressed down, head resting on the bench",
+    "vue": "profil"
+  },
+  "rollout-anneaux": {
+    "pose": "performing a ring rollout: kneeling on a black mat, holding two wooden gymnastic rings hanging low from black straps, arms straight and extended forward overhead, body leaning forward in a straight line from the knees to the hands",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "rotation-externe-elastique": {
+    "pose": "performing a band external rotation: standing side-on to a white door, a light blue resistance band anchored on the door at elbow height on his left side, right elbow bent at 90 degrees and pressed against his right side, right forearm rotated outward away from the belly so the band stretches across in front of his body",
+    "vue": "face",
+    "mannequin": true
+  },
+  "rotation-interne-elastique": {
+    "pose": "performing a band internal rotation: standing side-on to a white door, a light blue resistance band anchored on the door at elbow height on his right side, right elbow bent at 90 degrees and pressed against his right side, right forearm pulled across in front of his belly against the band",
+    "vue": "face"
+  },
+  "rotation-russe-haltere": {
+    "pose": "performing a weighted Russian twist: sitting on a black exercise mat leaning back about 40 degrees with a straight back, knees bent and feet flat on the floor, holding one hex dumbbell in both hands with the torso rotated so the dumbbell is beside the hip",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "rowing-anneaux": {
+    "pose": "performing a ring row at the top of the pull: gripping wooden gymnastic rings hanging from straps at chest height, palms facing each other, body leaning back in one straight line from head to heels with heels on the floor, elbows pulled back, rings against the ribs, shoulder blades squeezed",
+    "vue": "profil"
+  },
+  "rowing-assis-poulie": {
+    "pose": "performing a seated cable row at the finish: sitting on a black mat on the floor facing a grey cable machine, feet against the machine footplate with the knees slightly bent, torso upright, both hands pulling a V handle attached to the low pulley cable to the belly, elbows pulled back past the torso",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "rowing-barre": {
+    "pose": "performing a barbell bent-over row at the top of the pull, seen exactly in profile: knees slightly bent, hips pushed back, flat back leaning forward at 45 degrees, both elbows bent at 90 degrees and pointing up behind his back, the barbell with black bumper plates pressed against his stomach, plates well above the floor",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "rowing-buste-penche-halteres": {
+    "pose": "performing a bent-over dumbbell row at the top of the pull, seen exactly in profile: knees slightly bent, hips pushed back, flat back leaning forward at 45 degrees, both elbows bent at 90 degrees and pointing up behind his back, the hex dumbbells pressed against the sides of his waist, nothing hanging below the knees",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "rowing-elastique-assis": {
+    "pose": "performing a seated band row at the end of the pull: sitting on a black exercise mat with legs straight, the middle of a long light blue resistance band around the soles of both feet, hands holding the band ends, elbows pulled back along the body, hands at the lower ribs, back straight and tall, band visibly stretched",
+    "vue": "profil"
+  },
+  "rowing-menton-halteres": {
+    "pose": "performing a dumbbell upright row at the top: standing tall facing the camera, a hex dumbbell in each hand, the two dumbbells held apart at shoulder width at chest height, elbows raised out to the sides higher than the hands, just below shoulder height",
+    "vue": "face",
+    "mannequin": true
+  },
+  "rowing-renegat": {
+    "pose": "performing a renegade row on a black exercise mat: in a straight plank position with feet wide apart, left hand planted on a hex dumbbell on the mat, right hand pulling the other hex dumbbell to the right hip with the elbow back, hips level and parallel to the floor",
+    "vue": "trois-quarts"
+  },
+  "shrimp-squat": {
+    "pose": "performing a shrimp squat at the bottom position, standing on the right leg: right heel flat, torso leaning slightly forward, left knee bent with the left foot held behind him by the left hand, left knee just above the black exercise mat, right knee over the right foot",
+    "vue": "profil"
+  },
+  "sissy-squat": {
+    "pose": "performing a sissy squat at the bottom position: up on the balls of both feet, feet hip-width apart, knees pushed far forward, whole body leaning backward in one straight line from the knees to the head, hips forward and not sitting back, arms extended forward for balance",
+    "vue": "profil"
+  },
+  "souleve-terre-barre": {
+    "pose": "performing a barbell deadlift at the starting position: a barbell with black bumper plates on the floor over the middle of the feet, feet hip-width apart, hips low, flat back, chest up, arms straight gripping the bar with an overhand grip just outside the legs, shoulders over the bar",
+    "vue": "profil"
+  },
+  "souleve-terre-roumain-elastique": {
+    "pose": "performing a band Romanian deadlift at the bottom position: the middle of a long light blue resistance band under both feet at hip width, hands gripping the band ends and sliding down the thighs to knee level, hips pushed back, knees slightly bent, flat back, torso leaning forward about 45 degrees, band visibly stretched. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
+    "vue": "profil"
+  },
+  "squat-barre": {
+    "pose": "performing a barbell back squat at the bottom position: a barbell with black bumper plates resting across the upper back behind the neck, both hands holding the bar wide, thighs parallel to the floor, heels flat, knees over the toes, back straight and leaning slightly forward",
+    "vue": "profil"
+  },
+  "squat-elastique": {
+    "pose": "performing a band squat at the bottom position: the middle of a long light blue resistance band under both feet, feet shoulder-width apart, band ends held at the shoulders with both hands in front of the chest, thighs parallel to the floor, knees over the feet, heels flat, torso leaning slightly forward, back straight. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
+    "vue": "profil"
+  },
+  "squat-espagnol": {
+    "pose": "performing a Spanish squat hold: a blue resistance band tied around a vertical post in front of him at knee height and looped behind both knees, leaning back into the band, shins vertical, knees bent about 90 degrees, torso upright, arms crossed on the chest, feet flat on the floor",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "squat-poids-du-corps": {
+    "pose": "performing a bodyweight squat at the bottom position: feet shoulder-width apart with toes slightly turned out, heels flat on the floor, hips pushed back and down below the knees, knees tracking over the toes, torso leaning forward with a neutral spine, arms extended forward at shoulder height for balance",
+    "vue": "profil"
+  },
+  "squat-saute": {
+    "pose": "performing a jump squat at the top of the jump: body fully extended in the air, feet clearly off the floor with the toes pointing down, legs straight, torso upright, both arms swung up overhead and forward for momentum, a soft shadow on the floor below him",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "swing-kettlebell": {
+    "pose": "performing a kettlebell swing at the top position: standing tall with hips and knees fully straight, glutes squeezed, torso vertical, both arms straight in front at chest height holding a black kettlebell by the handle, feet shoulder width apart",
+    "vue": "profil"
+  },
+  "tirage-bras-tendus-elastique": {
+    "pose": "performing a straight-arm band pulldown at the bottom position: standing facing a closed door with torso leaning slightly forward, a long light blue resistance band anchored at the top of the door and stretched down to his hands, both arms straight and pressed down beside the thighs, elbows nearly locked, palms facing the thighs. The resistance band is one single continuous elastic strip, clearly connected all the way from its anchor or his feet to his hands.",
+    "vue": "profil"
+  },
+  "tirage-vertical-elastique": {
+    "pose": "performing a kneeling band lat pulldown at the bottom of the pull: kneeling on a black exercise mat facing a closed door, a long light blue resistance band anchored at the top of the door and visibly stretched up to his hands, hands slightly wider than the shoulders at upper chest height, elbows pulled down to the sides, torso upright. The resistance band is one single continuous elastic strip from the anchor to his hands.",
+    "vue": "profil"
+  },
+  "tirage-vertical-poulie": {
+    "pose": "doing a lat pulldown: now sitting on the padded seat of a lat pulldown station built onto the same cable tower, thighs under a padded knee roller, the cable coming down from the top pulley to a long straight bar much wider than his shoulders, both hands gripping the bar overhand at its ends, the bar pulled down in front of his upper chest, elbows pointing down",
+    "vue": "face",
+    "reference": "rowing-assis-poulie-82"
+  },
+  "traction-archer": {
+    "pose": "performing an archer pull-up at the top position: very wide overhand grip on a black pull-up bar, chin above his right hand, right elbow bent and pulled down, left arm almost straight along the bar, knees bent with the lower legs crossed behind him, feet off the floor",
+    "vue": "face",
+    "mannequin": true
+  },
+  "traction-assistee-elastique": {
+    "pose": "performing a band-assisted pull-up at the top position: hanging from a black pull-up bar with an overhand grip slightly wider than the shoulders, chin above the bar, elbows pointing down, a long light blue resistance band looped around the bar and under one bent knee, the other leg bent behind, body still. His chin is clearly higher than the bar and the bar is level with his collarbones.",
+    "vue": "profil"
+  },
+  "traction-negative": {
+    "pose": "performing a negative pull-up at the top position: hanging from the top crossbar of a black steel pull-up station with an overhand grip a little wider than the shoulders, his chin clearly above the bar, elbows fully bent and pulled down to the ribs, knees bent behind him with the feet well off the floor. The bar is held by the two vertical floor posts of the station; nothing floats in the air",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "traction-neutre": {
+    "pose": "performing a neutral grip pull-up on gymnastic rings at the top position, seen from the front: both hands in wooden rings hanging from straps at shoulder width with palms facing each other, chin level with the hands, elbows pulled down against the ribs, shoulders low, legs hanging straight, feet off the floor",
+    "vue": "face",
+    "mannequin": true
+  },
+  "turkish-get-up": {
+    "pose": "performing a Turkish get-up at the seated position, right arm working: sitting on a black exercise mat leaning on the straight left arm with the left hand flat on the mat, right knee bent with the foot flat, left leg extended, right arm straight up holding a black cast iron kettlebell, eyes on it",
+    "vue": "trois-quarts"
+  }
+}

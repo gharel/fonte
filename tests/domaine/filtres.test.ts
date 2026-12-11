@@ -23,23 +23,32 @@ describe('facette matériel', () => {
   it('« Choisir » ignore le profil ; rien de choisi = sans matériel', () => {
     const choix = ids({ materiel: 'choix', materielChoisi: ['halteres'] }, ctx(['poulie']));
     expect(choix.has('goblet-squat')).toBe(true);
-    expect(choix.has('pushdown-poulie')).toBe(false);
+    expect(choix.has('traction-pronation')).toBe(false);
     const vide = ids({ materiel: 'choix', materielChoisi: [] }, ctx(['halteres']));
     expect(vide.has('pompe')).toBe(true);
     expect(vide.has('goblet-squat')).toBe(false);
   });
 });
 
+describe('déclinaisons (spec 013)', () => {
+  it('une déclinaison faisable montre l’exercice ; la recherche trouve son nom', () => {
+    const poulie = ids({}, ctx(['poulie']));
+    expect(poulie.has('kickback-haltere')).toBe(true);
+    expect(poulie.has('curl-marteau')).toBe(false);
+    expect(ids({ materiel: 'tout', texte: 'face pull' }).has('oiseau-halteres')).toBe(true);
+  });
+});
+
 describe('facette santé', () => {
   it('par défaut, la santé déclarée masque les exercices « à éviter »', () => {
-    expect(ids({ materiel: 'tout' }, ctx([], [epaule])).has('rowing-menton-halteres')).toBe(false);
-    expect(ids({ materiel: 'tout' }).has('rowing-menton-halteres')).toBe(true);
+    expect(ids({ materiel: 'tout' }, ctx([], [epaule])).has('extension-triceps-nuque-haltere')).toBe(false);
+    expect(ids({ materiel: 'tout' }).has('extension-triceps-nuque-haltere')).toBe(true);
   });
 
   it('« Toute » ne masque rien, « Choisir » suit le choix et non le profil', () => {
-    expect(ids({ materiel: 'tout', sante: 'tout' }, ctx([], [epaule])).has('rowing-menton-halteres')).toBe(true);
-    expect(ids({ materiel: 'tout', sante: 'choix', santeChoisie: ['epaule'] }).has('rowing-menton-halteres')).toBe(false);
-    expect(ids({ materiel: 'tout', sante: 'choix', santeChoisie: [] }, ctx([], [epaule])).has('rowing-menton-halteres')).toBe(true);
+    expect(ids({ materiel: 'tout', sante: 'tout' }, ctx([], [epaule])).has('extension-triceps-nuque-haltere')).toBe(true);
+    expect(ids({ materiel: 'tout', sante: 'choix', santeChoisie: ['epaule'] }).has('extension-triceps-nuque-haltere')).toBe(false);
+    expect(ids({ materiel: 'tout', sante: 'choix', santeChoisie: [] }, ctx([], [epaule])).has('extension-triceps-nuque-haltere')).toBe(true);
   });
 
   it('le sélecteur de séance garde son raccourci « tout le matériel »', () => {

@@ -1,7 +1,9 @@
 // Base locale IndexedDB (Dexie), nom « fonte » (ADR 0002). Seules les données de l’utilisateur y sont.
 import Dexie, { type EntityTable } from 'dexie';
 import type { MannequinRetouche, NotePerso, Profil, Programme, Seance, Serie } from '../domaine/modele';
+import { migrerDonnees, migrerProgramme, migrerSeance, migrerSerie } from '../domaine/migration-exercices';
 import type { Sauvegarde } from '../domaine/sauvegarde';
+import { RETIRES } from './exercices/retires';
 
 export class BaseFonte extends Dexie {
   profil!: EntityTable<Profil, 'id'>;
@@ -22,10 +24,29 @@ export class BaseFonte extends Dexie {
     });
     // Spec 012 : mannequins de pose retouchés dans la fiche.
     this.version(2).stores({ mannequins: 'exerciceId' });
+    // Spec 013 : bibliothèque resserrée, les exercices retirés sont remplacés par l’exercice gardé qui les reprend.
+    this.version(3)
+      .stores({})
+      .upgrade(async (tx) => {
+        await tx.table<Programme, string>('programmes').toCollection().modify((p, ref) => {
+          ref.value = migrerProgramme(p, RETIRES);
+        });
+        await tx.table<Seance, string>('seances').toCollection().modify((s, ref) => {
+          ref.value = migrerSeance(s, RETIRES);
+        });
+        await tx.table<Serie, string>('series').toCollection().modify((s, ref) => {
+          ref.value = migrerSerie(s, RETIRES);
+        });
+        const retires = Object.keys(RETIRES);
+        await tx.table('notesPerso').bulkDelete(retires);
+        await tx.table('mannequins').bulkDelete(retires);
+      });
   }
 
   /** Remplace tout par le contenu d’une sauvegarde déjà vérifiée, en une seule transaction. */
-  async restaurer(d: Sauvegarde): Promise<void> {
+  async restaurer(sauvegarde: Sauvegarde): Promise<void> {
+    // Une sauvegarde d’avant la spec 013 peut citer des exercices retirés.
+    const d = migrerDonnees(sauvegarde, RETIRES);
     await this.transaction('rw', [this.profil, this.programmes, this.seances, this.series, this.notesPerso, this.mannequins], async () => {
       await Promise.all([this.profil.clear(), this.programmes.clear(), this.seances.clear(), this.series.clear(), this.notesPerso.clear(), this.mannequins.clear()]);
       await this.profil.put(d.profil);

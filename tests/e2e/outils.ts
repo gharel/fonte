@@ -22,7 +22,7 @@ export { expect };
 export const ECRANS = [
   { ancre: '#aujourdhui', titre: 'Aujourd’hui' },
   { ancre: '#exercices', titre: 'Exercices' },
-  { ancre: '#exercices/fente-bulgare-halteres', titre: 'Fente bulgare aux haltères' },
+  { ancre: '#exercices/oiseau-halteres', titre: 'Oiseau aux haltères buste penché' },
   { ancre: '#programmes', titre: 'Programmes' },
   { ancre: '#programmes/half-body', titre: /Half body/ },
   { ancre: '#programmes/half-body/modifier', titre: /Modifier|Half body/ },
