@@ -383,11 +383,6 @@
     "vue": "profil",
     "mannequin": true
   },
-  "rowing-buste-penche-halteres": {
-    "pose": "performing a bent-over dumbbell row at the top of the pull, seen exactly in profile: knees slightly bent, hips pushed back, flat back leaning forward at 45 degrees, both elbows bent at 90 degrees and pointing up behind his back, the hex dumbbells pressed against the sides of his waist, nothing hanging below the knees",
-    "vue": "profil",
-    "mannequin": true
-  },
   "rowing-elastique-assis": {
     "pose": "performing a seated band row at the end of the pull: sitting on a black exercise mat with legs straight, the middle of a long light blue resistance band around the soles of both feet, hands holding the band ends, elbows pulled back along the body, hands at the lower ribs, back straight and tall, band visibly stretched",
     "vue": "profil"
@@ -478,5 +473,10 @@
   "turkish-get-up": {
     "pose": "performing a Turkish get-up at the seated position, right arm working: sitting on a black exercise mat leaning on the straight left arm with the left hand flat on the mat, right knee bent with the foot flat, left leg extended, right arm straight up holding a black cast iron kettlebell, eyes on it",
     "vue": "trois-quarts"
+  },
+  "rowing-poitrine-appuyee-halteres": {
+    "pose": "performing a chest-supported dumbbell row at the top position: lying face down with the chest pressed against an adjustable black weight bench inclined at about 45 degrees, feet on the floor, a hex dumbbell in each hand with palms facing each other, elbows pulled back past the torso, shoulder blades squeezed together",
+    "vue": "profil",
+    "mannequin": true
   }
 }

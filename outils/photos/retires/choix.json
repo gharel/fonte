@@ -83,7 +83,6 @@
   "rowing-anneaux": 11,
   "rowing-assis-poulie": 82,
   "rowing-barre": 65,
-  "rowing-buste-penche-halteres": 65,
   "rowing-elastique-assis": 11,
   "rowing-menton-halteres": 57,
   "rowing-renegat": 83,
@@ -104,5 +103,6 @@
   "traction-assistee-elastique": 82,
   "traction-negative": 57,
   "traction-neutre": 91,
-  "turkish-get-up": 11
+  "turkish-get-up": 11,
+  "rowing-poitrine-appuyee-halteres": 11
 }

@@ -20,12 +20,14 @@
     "mannequin": true
   },
   "pike-push-up": {
-    "pose": "performing a pike push-up at the bottom position: hands flat on a black exercise mat at shoulder width, feet slightly apart, hips high so the body forms an inverted V, legs almost straight, elbows bent backward at about 45 degrees, top of the head close to the mat between the hands",
-    "vue": "profil"
+    "pose": "performing a pike push-up at the bottom position: hands flat on a black exercise mat at shoulder width, feet slightly apart, hips high so the body forms an inverted V, legs almost straight, elbows bent backward at about 45 degrees, top of the head close to the mat just in front of the hands, head and hands forming a triangle, forearms nearly vertical",
+    "vue": "profil",
+    "mannequin": true
   },
   "pike-push-up-sureleve": {
-    "pose": "performing a feet-elevated pike push-up at the bottom position: toes resting on the seat of a sturdy wooden chair, hands flat on a black exercise mat at shoulder width, hips high, legs nearly straight, torso almost vertical, elbows bent backward, top of the head close to the mat between the hands",
-    "vue": "profil"
+    "pose": "performing a feet-elevated pike push-up at the bottom position: toes resting on the seat of a sturdy wooden chair, hands flat on a black exercise mat at shoulder width, hips high, legs nearly straight, torso almost vertical, elbows bent backward, top of the head close to the mat just in front of the hands, head and hands forming a triangle, forearms nearly vertical",
+    "vue": "profil",
+    "mannequin": true
   },
   "dips-banc": {
     "pose": "performing a bench dip at the bottom: hands on the edge of a black flat bench behind him with fingers forward, buttocks just in front of the bench and lowered below its edge, elbows bent at 90 degrees pointing back, knees bent with the feet flat on the floor in front",
@@ -57,12 +59,12 @@
     "mannequin": true
   },
   "traction-australienne": {
-    "pose": "performing an inverted row at the top position: lying face up under a black barbell set at waist height across the two front posts of a black steel squat rack, overhand grip at shoulder width, chest pulled up to touch the bar, body in one straight rigid line from head to heels, only the heels on the floor, toes pointing up",
+    "pose": "performing an inverted row at the top position: lying face up under a black barbell set at waist height resting in the J-hooks of a black steel squat rack, seen exactly from the side so the bar points toward the camera and only one upright post is visible, overhand grip at shoulder width, chest pulled up to touch the bar, body in one straight rigid line from head to heels, only the heels on the floor, toes pointing up",
     "vue": "profil",
     "mannequin": true
   },
   "traction-australienne-pieds-sureleves": {
-    "pose": "performing an inverted row with the feet elevated: hanging under a low black horizontal bar set at hip height on two black posts, both hands gripping the bar, both heels resting on the seat of a wooden chair so the feet are higher than the hips, body straight and rigid from heels to head, chest pulled up close to the bar",
+    "pose": "performing a feet-elevated inverted row: hanging under a low black horizontal bar resting in the J-hooks of a black steel squat rack at hip height, seen exactly from the side so the bar points toward the camera and only one upright post is visible with both hands, both heels resting on the seat of a wooden chair so the feet are higher than the hips, body straight and rigid from heels to head, chest pulled up close to the bar",
     "vue": "profil",
     "mannequin": true
   },
@@ -95,7 +97,8 @@
   },
   "pont-fessier": {
     "pose": "performing a glute bridge at the top position: lying on a black exercise mat with the upper back on the mat, feet flat hip-width apart with heels near the buttocks, hips lifted so shoulders, hips and knees form one straight line, arms flat on the mat, lower back not arched",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "hip-thrust-unilateral": {
     "pose": "performing a single-leg hip thrust at the top: upper back resting across the edge of a black flat bench, right foot flat on the floor with the right knee at 90 degrees, left leg straight in the air in line with the torso, hips lifted so the torso is horizontal, arms crossed on the chest",

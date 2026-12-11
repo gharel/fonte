@@ -68,7 +68,7 @@ export const PART_CORPS: Readonly<Record<string, PartCorps | null>> = {
 export const DEUX_CHARGES: ReadonlySet<string> = new Set([
   'developpe-couche-halteres',
   'ecarte-halteres',
-  'rowing-poitrine-appuyee-halteres',
+  'rowing-buste-penche-halteres',
   'shrug-halteres',
   'developpe-militaire-assis-halteres',
   'developpe-militaire-debout-halteres',

@@ -337,7 +337,8 @@ POSES['developpe-militaire-assis-halteres']['articulations'] |= {
     'genou_p': (420, 600), 'cheville_p': (414, 700), 'pied_p': (398, 712), 'genou_l': (580, 600), 'cheville_l': (586, 700), 'pied_l': (602, 712)}
 # Traction en pronation : barre portée par un portique à deux montants au sol, comme les autres tractions.
 POSES['traction-pronation']['derriere'] = [('barres-dips', 150, 850, 172)]
-# Traction australienne : barre basse sur portique (de profil, comme pieds surélevés), plus un poteau seul.
-POSES['traction-australienne']['derriere'] = [('barres-dips', 520, 760, 458)]
+# Tractions australiennes, de profil : la barre se voit en bout, portée par un montant du rack (pas un portique
+# vu de face, faux de profil).
+POSES['traction-australienne-pieds-sureleves']['derriere'] = [('chaise', 140, 262, 582, 'g'), ('barre-bout', 604, 434)]
 # 90/90 des hanches : pied avant posé sur le tapis, plus sous le sol.
 POSES['hanches-90-90']['articulations']['pied_p'] = (582, 706)

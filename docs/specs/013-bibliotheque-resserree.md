@@ -33,3 +33,8 @@ Une bibliothèque plus courte et plus sûre : 5 exercices de force ou de gainage
 
 ## Sources
 - [15] [16] [18a] (volume, fourchettes), et ADR 0003 (notation) pour le choix des exercices gardés.
+
+## Retouche après relecture des photos (11 décembre 2026)
+
+- Le rowing poitrine appuyée (banc incliné) est retiré au profit du **rowing buste penché aux haltères**, debout et sans banc ; ses déclinaisons le suivent, l’élastique passe debout, buste penché. Migration : Dexie version 4 (même migration que la version 3).
+- Tractions australiennes, de profil : la barre se voit en bout sur un montant du rack, plus de portique vu de face.

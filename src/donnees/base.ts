@@ -1,5 +1,5 @@
 // Base locale IndexedDB (Dexie), nom « fonte » (ADR 0002). Seules les données de l’utilisateur y sont.
-import Dexie, { type EntityTable } from 'dexie';
+import Dexie, { type EntityTable, type Transaction } from 'dexie';
 import type { MannequinRetouche, NotePerso, Profil, Programme, Seance, Serie } from '../domaine/modele';
 import { migrerDonnees, migrerProgramme, migrerSeance, migrerSerie } from '../domaine/migration-exercices';
 import type { Sauvegarde } from '../domaine/sauvegarde';
@@ -25,22 +25,10 @@ export class BaseFonte extends Dexie {
     // Spec 012 : mannequins de pose retouchés dans la fiche.
     this.version(2).stores({ mannequins: 'exerciceId' });
     // Spec 013 : bibliothèque resserrée, les exercices retirés sont remplacés par l’exercice gardé qui les reprend.
-    this.version(3)
-      .stores({})
-      .upgrade(async (tx) => {
-        await tx.table<Programme, string>('programmes').toCollection().modify((p, ref) => {
-          ref.value = migrerProgramme(p, RETIRES);
-        });
-        await tx.table<Seance, string>('seances').toCollection().modify((s, ref) => {
-          ref.value = migrerSeance(s, RETIRES);
-        });
-        await tx.table<Serie, string>('series').toCollection().modify((s, ref) => {
-          ref.value = migrerSerie(s, RETIRES);
-        });
-        const retires = Object.keys(RETIRES);
-        await tx.table('notesPerso').bulkDelete(retires);
-        await tx.table('mannequins').bulkDelete(retires);
-      });
+    // Version 3 : bibliothèque resserrée (spec 013). Version 4 : rowing poitrine appuyée remplacé par le
+    // rowing buste penché, debout ; la même migration repasse, sans effet sur ce qui est déjà migré.
+    this.version(3).stores({}).upgrade(migrerRetires);
+    this.version(4).stores({}).upgrade(migrerRetires);
   }
 
   /** Remplace tout par le contenu d’une sauvegarde déjà vérifiée, en une seule transaction. */
@@ -66,3 +54,19 @@ export class BaseFonte extends Dexie {
 }
 
 export const base = new BaseFonte();
+
+/** Remplace partout les exercices retirés par leur remplaçant (`retires.ts`) et oublie leurs notes et mannequins. */
+async function migrerRetires(tx: Transaction): Promise<void> {
+  await tx.table<Programme, string>('programmes').toCollection().modify((p, ref) => {
+    ref.value = migrerProgramme(p, RETIRES);
+  });
+  await tx.table<Seance, string>('seances').toCollection().modify((s, ref) => {
+    ref.value = migrerSeance(s, RETIRES);
+  });
+  await tx.table<Serie, string>('series').toCollection().modify((s, ref) => {
+    ref.value = migrerSerie(s, RETIRES);
+  });
+  const retires = Object.keys(RETIRES);
+  await tx.table('notesPerso').bulkDelete(retires);
+  await tx.table('mannequins').bulkDelete(retires);
+}

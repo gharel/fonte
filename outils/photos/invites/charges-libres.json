@@ -18,10 +18,6 @@
     "pose": "performing a one-arm dumbbell row at the top position: left hand and left knee on a flat black weight bench, right foot on the floor, back flat and parallel to the floor, right hand holding a hex dumbbell at the lower ribs, right elbow pulled back past the torso close to the hip",
     "vue": "profil"
   },
-  "rowing-poitrine-appuyee-halteres": {
-    "pose": "performing a chest-supported dumbbell row at the top position: lying face down with the chest pressed against an adjustable black weight bench inclined at 30 degrees, feet on the floor, a hex dumbbell in each hand with palms facing each other, elbows pulled back past the torso, shoulder blades squeezed together",
-    "vue": "profil"
-  },
   "shrug-halteres": {
     "pose": "performing a dumbbell shrug at the top position: standing upright facing the camera, a hex dumbbell in each hand hanging at his sides with straight arms, shoulders lifted straight up toward the ears, neck long, head facing forward",
     "vue": "face",
@@ -78,7 +74,7 @@
     "vue": "trois-quarts"
   },
   "curl-pupitre-haltere": {
-    "pose": "performing a one-arm dumbbell preacher curl: kneeling behind an adjustable black weight bench inclined at 30 degrees, chest against the top of the backrest, the back of the right upper arm lying flat on the inclined pad like a preacher desk, right forearm vertical, right hand holding a hex dumbbell curled halfway up, palm facing him",
+    "pose": "performing a one-arm dumbbell preacher curl: kneeling behind an adjustable black weight bench inclined at about 45 degrees, chest against the top of the backrest, the back of the right upper arm lying flat on the inclined pad like a preacher desk, right forearm vertical, right hand holding a hex dumbbell curled halfway up, palm facing him",
     "vue": "profil"
   },
   "curl-concentre": {
@@ -159,5 +155,10 @@
   "marche-valise": {
     "pose": "performing a suitcase carry mid-stride: walking forward with a single heavy hex dumbbell hanging in the right hand at his side like a suitcase, shoulders and hips level, torso perfectly upright and not leaning toward the weight, left arm relaxed at the side",
     "vue": "face"
+  },
+  "rowing-buste-penche-halteres": {
+    "pose": "performing a bent-over dumbbell row at the top of the pull, seen exactly in profile: knees slightly bent, hips pushed back, flat back leaning forward at 45 degrees, both elbows bent at 90 degrees and pointing up behind his back, the hex dumbbells pressed against the sides of his waist, nothing hanging below the knees",
+    "vue": "profil",
+    "mannequin": true
   }
 }
