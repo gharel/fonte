@@ -142,6 +142,8 @@ export interface Serie {
   exerciceId: string;
   /** Exercice retiré de la bibliothèque sur lequel la série a été faite (spec 013). */
   exerciceOrigine?: string;
+  /** Déclinaison faite à la place de l’exercice (variante), pour sa charge et son historique. */
+  variante?: string;
   ordre: number;
   type: TypeSerie;
   charge?: number;

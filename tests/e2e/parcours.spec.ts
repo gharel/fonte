@@ -1,4 +1,4 @@
-import { chargerDonnees, expect, ouvrir, test } from './outils';
+import { chargerDonnees, expect, ouvrir, test, violationsAxe } from './outils';
 
 test('premier lancement : accueil en quatre étapes puis programme proposé', async ({ page }) => {
   await ouvrir(page);
@@ -212,4 +212,24 @@ test('écran de lancement : icône et nom, puis retiré une fois les données ch
   await expect(lancement.getByText('Fonte')).toBeAttached();
   await expect(lancement).toHaveCount(0, { timeout: 10_000 });
   await expect(page.locator('main h1')).toBeVisible();
+});
+
+test('séance : faire une variante avec charge et saisir la charge (spec 013)', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#aujourdhui');
+  await page.getByRole('button', { name: 'Démarrer' }).click();
+  await page.waitForURL(/#seance/);
+  await page.getByRole('button', { name: 'Passer l’échauffement' }).click();
+  const choix = page.getByLabel('Je fais').first();
+  const avecCharge = await choix.locator('option', { hasText: '(avec charge)' }).first().getAttribute('value');
+  expect(avecCharge).toBeTruthy();
+  await choix.selectOption(avecCharge ?? '');
+  const bloc = page.locator('section.carte--exercice').first();
+  const kg = bloc.getByRole('textbox', { name: /série 1 : charge en kg/ });
+  await kg.fill('16');
+  await bloc.getByRole('button', { name: /série 1 : valider$/ }).click();
+  await expect(kg).toBeDisabled();
+  await expect(kg).toHaveValue('16');
+  await expect(choix).toHaveValue(avecCharge ?? '');
+  expect(await violationsAxe(page)).toEqual([]);
 });

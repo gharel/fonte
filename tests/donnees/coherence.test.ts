@@ -1,3 +1,4 @@
+import { VARIANTES_CHARGEES } from '../../src/donnees/tonnage';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { EXERCICES, PAR_ID } from '../../src/donnees/exercices';
@@ -141,5 +142,12 @@ describe('programmes fournis : 3 séries, durée annoncée réaliste', () => {
   it('durée annoncée à 10 minutes près de l’estimation de chaque séance', () => {
     for (const p of PROGRAMMES_FOURNIS)
       for (const s of p.seances) expect(Math.abs(dureeSeance(s, PAR_ID, REGLAGES_DEFAUT) - p.duree), `${p.id} ${s.nom}`).toBeLessThanOrEqual(10);
+  });
+});
+
+describe('variantes avec charge', () => {
+  it('chaque règle vise une déclinaison existante', () => {
+    const ids = new Set(EXERCICES.flatMap((e) => (e.declinaisons ?? []).map((d) => d.id)));
+    for (const id of Object.keys(VARIANTES_CHARGEES)) expect(ids.has(id), id).toBe(true);
   });
 });

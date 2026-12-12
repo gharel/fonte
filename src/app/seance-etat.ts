@@ -156,6 +156,7 @@ export async function remplacer(cle: string, exerciceId: string): Promise<void> 
 
 export interface Saisie {
   type: TypeSerie;
+  variante?: string;
   charge?: number;
   repetitions?: number;
   duree?: number;

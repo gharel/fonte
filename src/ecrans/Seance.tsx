@@ -37,7 +37,7 @@ import { dernieresSeries, suggerer, type Suggestion } from '../domaine/progressi
 import { reposConseille, restant } from '../domaine/repos';
 import { avisSante } from '../domaine/sante';
 import { chrono, duree, dureeLongue, fourchette, nombre, pluriel } from '../domaine/texte';
-import { nombreCharges } from '../domaine/tonnage';
+import { nombreCharges, regleVariante, varianteDeSerie } from '../domaine/tonnage';
 import type { Exercice } from '../domaine/types';
 import { classer, volumeRealise } from '../domaine/volume';
 
@@ -175,6 +175,8 @@ interface PropsSerie {
   defaut: { charge?: number; quantite: number; rir?: number };
   avecCharge: boolean;
   avecRir: boolean;
+  /** Déclinaison faite à la place de l’exercice. */
+  variante?: string;
 }
 
 /** Série de la dernière fois, en court : « 12×8 », « 10 », « 45 s ». */
@@ -188,7 +190,7 @@ export function colonnesSerie(ex: Exercice, avecCharge: boolean, avecRir: boolea
   return { '--champs': String((avecCharge ? 1 : 0) + 1 + (avecRir ? 1 : 0)), '--boutons': String(ex.mesure === 'duree' ? 2 : 1) };
 }
 
-function LigneSerie({ ligne, ex, numero, ordre, type, faite, precedente, defaut, avecCharge, avecRir }: PropsSerie) {
+function LigneSerie({ ligne, ex, numero, ordre, type, faite, precedente, defaut, avecCharge, avecRir, variante }: PropsSerie) {
   const [charge, setCharge] = useState(defaut.charge !== undefined ? String(defaut.charge).replace('.', ',') : '');
   const [quantite, setQuantite] = useState(String(defaut.quantite));
   const [rir, setRir] = useState(defaut.rir !== undefined ? String(defaut.rir) : '');
@@ -210,6 +212,7 @@ function LigneSerie({ ligne, ex, numero, ordre, type, faite, precedente, defaut,
     const r = lireNombre(rir);
     await validerSerie(ligne, ordre, {
       type,
+      ...(variante ? { variante } : {}),
       ...(c !== undefined ? { charge: c } : {}),
       ...(enDuree ? { duree: Math.round(q) } : { repetitions: Math.round(q) }),
       ...(r !== undefined && type === 'travail' ? { rir: rpe ? Math.max(0, 10 - r) : r } : {}),
@@ -280,23 +283,34 @@ function BlocExercice({ s, ligne, premierDuMuscle }: { s: TSeance; ligne: LigneS
   const ex = PAR_ID.get(ligne.exerciceId);
   const [remplacement, setRemplacement] = useState(false);
   const [confirmerRetrait, setConfirmerRetrait] = useState(false);
+  const [choixVariante, setChoixVariante] = useState<string | null>(null);
   if (!ex) return null;
   const toutes = series.value;
   const faites = toutes.filter((x) => x.seanceId === s.id && x.cle === ligne.cle);
   const travail = faites.filter((x) => x.type === 'travail').sort((a, b) => a.ordre - b.ordre);
   const approche = faites.filter((x) => x.type === 'echauffement');
-  const avant = dernieresSeries(toutes.filter((x) => x.seanceId !== s.id), ex.id);
+  // Variante faite : celle choisie, sinon celle des séries déjà faites, sinon celle qu’impose le matériel, sinon la dernière faite.
+  const declinaisons = ex.declinaisons ?? [];
+  const aFaire = varianteAFaire(ex, contexte.value.materiel);
+  const derniere = toutes.filter((x) => x.exerciceId === ex.id && x.type === 'travail' && x.seanceId !== s.id).sort((a, b) => b.horodatage - a.horodatage)[0];
+  const faitEn =
+    choixVariante ?? (travail.length > 0 ? (varianteDeSerie(travail.at(-1) as Serie, ex) ?? '') : (aFaire?.id ?? (derniere ? (varianteDeSerie(derniere, ex) ?? '') : '')));
+  const regle = regleVariante(faitEn || undefined);
+  const avant = dernieresSeries(
+    toutes.filter((x) => x.seanceId !== s.id && (varianteDeSerie(x, ex) ?? '') === faitEn),
+    ex.id,
+  );
   const sugg: Suggestion = suggerer(ligne, ex, avant, profil.value.pasCharge);
   const n = notation(ex, contexte.value.notesPerso.get(ex.id));
   const sante = avisSante(ex, profil.value.sante);
-  const avecCharge = ex.charge === 'externe';
+  const avecCharge = ex.charge === 'externe' || regle !== undefined;
+  const deuxCharges = regle ? regle.deux === true : nombreCharges(ex) === 2;
   const avecRir = ex.type === 'force' || ex.type === 'gainage';
   const approches = premierDuMuscle && avecCharge && sugg.charge ? seriesApproche(sugg.charge, profil.value.pasCharge) : [];
   const variante = sugg.variante ? PAR_ID.get(sugg.variante) : undefined;
   const nbLignes = Math.max(ligne.series, travail.length);
   const repos = reposConseille(ex, ligne, profil.value.reglages);
   const remplace = ligne.remplaceDe ? PAR_ID.get(ligne.remplaceDe) : undefined;
-  const aFaire = varianteAFaire(ex, contexte.value.materiel);
   return (
     <section class="carte carte--exercice" aria-labelledby={`titre-${ligne.cle}`}>
       {photoExercice(ex.id) && (
@@ -333,11 +347,26 @@ function BlocExercice({ s, ligne, premierDuMuscle }: { s: TSeance; ligne: LigneS
           <span>Remplace « {remplace.nom} ».</span>
         </p>
       )}
-      {aFaire && (
+      {aFaire && faitEn === aFaire.id && (
         <p class="encart encart--info">
           <Icone nom="echanger" />
           <span>Avec votre matériel : {aFaire.nom}. Ses consignes sont dans les variantes ci-dessous.</span>
         </p>
+      )}
+      {declinaisons.length > 0 && (
+        <div class="choix-variante">
+          <label class="ui-label" for={`variante-${ligne.cle}`}>
+            Je fais
+          </label>
+          <select id={`variante-${ligne.cle}`} class="ui-select" value={faitEn} onChange={(e) => setChoixVariante(e.currentTarget.value)}>
+            <option value="">{ex.nom}</option>
+            {declinaisons.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.nom}
+              </option>
+            ))}
+          </select>
+        </div>
       )}
       {ex.declinaisons && ex.declinaisons.length > 0 && (
         <details class="variantes-seance">
@@ -384,13 +413,14 @@ function BlocExercice({ s, ligne, premierDuMuscle }: { s: TSeance; ligne: LigneS
             defaut={{ charge: a.charge, quantite: a.repetitions }}
             avecCharge={avecCharge}
             avecRir={avecRir}
+            {...(faitEn ? { variante: faitEn } : {})}
           />
         ))}
         {Array.from({ length: nbLignes }, (_, k) => {
           const faite = travail[k];
           return (
             <LigneSerie
-              key={`t${k}-${faite?.id ?? ''}-${sugg.charge ?? ''}-${sugg.quantite}`}
+              key={`t${k}-${faite?.id ?? ''}-${faitEn}-${sugg.charge ?? ''}-${sugg.quantite}`}
               ligne={ligne}
               ex={ex}
               numero={String(k + 1)}
@@ -401,13 +431,14 @@ function BlocExercice({ s, ligne, premierDuMuscle }: { s: TSeance; ligne: LigneS
               defaut={{ ...(sugg.charge !== undefined ? { charge: sugg.charge } : {}), quantite: sugg.quantite, rir: ligne.rir }}
               avecCharge={avecCharge}
               avecRir={avecRir}
+              {...(faitEn ? { variante: faitEn } : {})}
             />
           );
         })}
       </div>
-      {(approches.length > 0 || avant.length > 0 || (avecCharge && nombreCharges(ex) === 2)) && (
+      {(approches.length > 0 || avant.length > 0 || (avecCharge && deuxCharges)) && (
         <p class="ui-note">
-          {avecCharge && nombreCharges(ex) === 2 && 'Charge : le poids d’un haltère. '}
+          {avecCharge && deuxCharges && 'Charge : le poids d’un haltère. '}
           {avant.length > 0 && 'Sous chaque numéro : votre série de la dernière fois. '}
           {approches.length > 0 && 'Séries d’approche (50, 70 et 85 % de la charge) : facultatives, non comptées dans le volume [27].'}
         </p>

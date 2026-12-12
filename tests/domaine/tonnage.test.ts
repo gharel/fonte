@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PAR_ID } from '../../src/donnees/exercices';
 import type { Serie } from '../../src/domaine/modele';
-import { bilanTonnage, tonnageParSemaine, tonnageSerie } from '../../src/domaine/tonnage';
+import { bilanTonnage, tonnageParSemaine, tonnageSerie, varianteDeSerie } from '../../src/domaine/tonnage';
 import type { Exercice } from '../../src/domaine/types';
 
 const ex = (id: string): Exercice => {
@@ -79,5 +79,25 @@ describe('bilans', () => {
     expect(s).toHaveLength(3);
     expect(s[2]?.tonnage).toBe(0);
     expect(s[1]?.series).toBe(5);
+  });
+});
+
+describe('variantes avec charge (spec 013)', () => {
+  it('développé aux haltères fait à la place des pompes : deux haltères, sans le poids du corps', () => {
+    expect(tonnageSerie(serie('pompe', { charge: 16, repetitions: 10, variante: 'developpe-couche-halteres' }), ex('pompe'), 70)).toBe(320);
+  });
+  it('goblet squat : la charge et la part du corps', () => {
+    expect(tonnageSerie(serie('squat', { charge: 20, repetitions: 10, variante: 'goblet-squat' }), ex('squat'), 70)).toBeCloseTo(816);
+  });
+  it('rowing à un bras : répétitions par côté', () => {
+    expect(tonnageSerie(serie('traction-australienne', { charge: 20, repetitions: 10, variante: 'rowing-unilateral-haltere' }), ex('traction-australienne'), 70)).toBe(400);
+  });
+  it('une ancienne série migrée garde sa variante (exerciceOrigine)', () => {
+    expect(varianteDeSerie({ exerciceOrigine: 'goblet-squat' }, ex('squat'))).toBe('goblet-squat');
+    expect(varianteDeSerie({ exerciceOrigine: 'squat-echauffement' }, ex('squat'))).toBeUndefined();
+    expect(tonnageSerie(serie('squat', { charge: 20, repetitions: 10, exerciceOrigine: 'goblet-squat' }), ex('squat'), 70)).toBeCloseTo(816);
+  });
+  it('une variante sans charge garde le calcul de l’exercice', () => {
+    expect(tonnageSerie(serie('pompe', { repetitions: 10, variante: 'pompe-diamant' }), ex('pompe'), 70)).toBeCloseTo(448);
   });
 });

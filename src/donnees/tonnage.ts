@@ -59,5 +59,35 @@ export const DEUX_CHARGES: ReadonlySet<string> = new Set([
   'marche-fermier',
 ]);
 
+/**
+ * Déclinaisons avec charge (variantes) : la charge se saisit dans la séance. part = poids du corps soulevé
+ * comme pour l’exercice d’origine ; deux = deux haltères (la charge saisie est celle d’une main) ;
+ * unilateral = répétitions par côté.
+ */
+export interface RegleVariante {
+  part?: PartCorps;
+  deux?: true;
+  unilateral?: true;
+}
+export const VARIANTES_CHARGEES: Readonly<Record<string, RegleVariante>> = {
+  'developpe-couche-halteres': { deux: true },
+  'developpe-militaire-debout-halteres': { deux: true },
+  'rowing-unilateral-haltere': { unilateral: true },
+  'rowing-buste-penche-halteres': { deux: true },
+  'goblet-squat': { part: s(0.88) },
+  'cossack-squat-goblet': { part: s(0.88), unilateral: true },
+  'fente-bulgare-halteres': { part: s(0.88), deux: true, unilateral: true },
+  'hip-thrust-haltere': { part: e(0.4) },
+  'mollets-debout-haltere': { part: s(0.97) },
+  'leg-curl-haltere': {},
+  'souleve-terre-sumo-haltere': {},
+  'souleve-terre-roumain-unilateral': { unilateral: true },
+  'curl-marteau': { deux: true },
+  'curl-concentre': { unilateral: true },
+  'extension-triceps-allonge-halteres': { deux: true },
+  'elevation-laterale-penchee-haltere': { unilateral: true },
+  'y-raise-halteres': { deux: true },
+};
+
 /** Exercices « aux haltères » qui ne soulèvent qu’un haltère à la fois. */
 export const UNE_CHARGE_MALGRE_LE_NOM: ReadonlySet<string> = new Set<string>([]);

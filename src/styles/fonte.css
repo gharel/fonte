@@ -2503,6 +2503,10 @@ body {
 .declinaison > .consignes {
   margin-bottom: 12px;
 }
+.choix-variante {
+  display: grid;
+  gap: 6px;
+}
 .variantes-seance > summary {
   display: flex;
   align-items: center;
