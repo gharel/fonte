@@ -1,3 +1,4 @@
+import { NOMS_COURTS } from '../../src/donnees/noms-courts';
 import { VARIANTES_CHARGEES } from '../../src/donnees/tonnage';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -149,5 +150,16 @@ describe('variantes avec charge', () => {
   it('chaque règle vise une déclinaison existante', () => {
     const ids = new Set(EXERCICES.flatMap((e) => (e.declinaisons ?? []).map((d) => d.id)));
     for (const id of Object.keys(VARIANTES_CHARGEES)) expect(ids.has(id), id).toBe(true);
+  });
+});
+
+describe('noms courts du menu « Je fais »', () => {
+  it('chaque exercice à variantes et chaque variante en a un, de 28 caractères au plus', () => {
+    for (const e of EXERCICES.filter((x) => (x.declinaisons ?? []).length > 0))
+      for (const id of [e.id, ...(e.declinaisons ?? []).map((d) => d.id)]) {
+        const court = NOMS_COURTS[id];
+        expect(court, id).toBeDefined();
+        expect((court ?? '').length, id).toBeLessThanOrEqual(28);
+      }
   });
 });

@@ -9,6 +9,7 @@ import { contexte, PAR_ID, profil, seanceEnCours, series } from '../app/etat';
 import { Icone } from '../app/icones';
 import { photoExercice } from '../donnees/photos';
 import { ListeDeclinaisons } from '../app/Declinaisons';
+import { nomCourt } from '../donnees/noms-courts';
 import { varianteAFaire } from '../domaine/materiel';
 import { aller, ancre } from '../app/routage';
 import {
@@ -359,10 +360,10 @@ function BlocExercice({ s, ligne, premierDuMuscle }: { s: TSeance; ligne: LigneS
             Je fais
           </label>
           <select id={`variante-${ligne.cle}`} class="ui-select" value={faitEn} onChange={(e) => setChoixVariante(e.currentTarget.value)}>
-            <option value="">{ex.nom}</option>
+            <option value="">{nomCourt(ex.id, ex.nom)}</option>
             {declinaisons.map((d) => (
               <option key={d.id} value={d.id}>
-                {d.nom}
+                {nomCourt(d.id, d.nom)}
               </option>
             ))}
           </select>

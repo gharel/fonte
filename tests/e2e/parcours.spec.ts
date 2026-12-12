@@ -221,7 +221,9 @@ test('séance : faire une variante avec charge et saisir la charge (spec 013)', 
   await page.waitForURL(/#seance/);
   await page.getByRole('button', { name: 'Passer l’échauffement' }).click();
   const choix = page.getByLabel('Je fais').first();
-  const avecCharge = await choix.locator('option', { hasText: '(avec charge)' }).first().getAttribute('value');
+  // Half body : la séance commence par la pompe (développé aux haltères) ou le squat (goblet squat).
+  const valeurs = await choix.locator('option').evaluateAll((o) => o.map((x) => (x as HTMLOptionElement).value));
+  const avecCharge = valeurs.find((v) => v === 'developpe-couche-halteres' || v === 'goblet-squat');
   expect(avecCharge).toBeTruthy();
   await choix.selectOption(avecCharge ?? '');
   const bloc = page.locator('section.carte--exercice').first();

@@ -48,13 +48,16 @@ test('critère 1 : débutant sans matériel, mal de dos ancien, séance complèt
     }
     exercices++;
     await passerRepos(page);
-    if (await page.getByRole('button', { name: 'Exercice suivant' }).isVisible()) await page.getByRole('button', { name: 'Exercice suivant' }).click();
-    else break;
+    const titre = await page.getByText(/^Exercice\s\d+/).first().innerText();
+    if (await page.getByRole('button', { name: 'Exercice suivant' }).isVisible()) {
+      await page.getByRole('button', { name: 'Exercice suivant' }).click();
+      // Attendre l’écran suivant : sinon la boucle relit l’ancien et saute une paire.
+      await expect(page.getByText(/^Exercice\s\d+/).first()).not.toHaveText(titre);
+    } else break;
   }
-  // Full body adapté sans matériel : 6 exercices de 3 séries, en trois paires. Depuis la spec 013, la paire A
-  // commence par la chaise murale (en durée, validée au minuteur) : la boucle valide les paires B et C.
-  expect(exercices).toBeGreaterThanOrEqual(3);
-  expect(validees).toBe(12);
+  // Full body adapté sans matériel : 6 exercices de 3 séries, en trois paires, tous en répétitions.
+  expect(exercices).toBe(3);
+  expect(validees).toBe(18);
   expect(minuteurs).toBeGreaterThan(0);
   await page.getByRole('button', { name: 'Étirements' }).click();
 

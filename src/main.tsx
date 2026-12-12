@@ -23,9 +23,17 @@ addEventListener('hashchange', () => {
 render(<Coque />, montage);
 
 // Écran de lancement (index.html) : retiré en fondu dès que les données sont chargées, au plus tard après 10 s.
+// Montré au moins 1,2 s depuis l’ouverture (les données de Fonte se chargent en un instant : sans ce délai, il
+// ne ferait que clignoter) ; pas d’attente pour les tests automatisés.
 const lancement = document.getElementById('lancement');
+const DUREE_MINIMUM = navigator.webdriver ? 0 : 1200;
 function retirerLancement() {
   if (!lancement?.isConnected || lancement.dataset['fin']) return;
+  const reste = DUREE_MINIMUM - performance.now();
+  if (reste > 0) {
+    setTimeout(retirerLancement, reste);
+    return;
+  }
   lancement.dataset['fin'] = '1';
   lancement.setAttribute('aria-hidden', 'true');
   lancement.classList.add('fini');
