@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { chargerDonnees, debordement, expect, ouvrir, test, theme, violationsAxe } from './outils';
 
 const ids = JSON.parse(readFileSync('src/donnees/photos.json', 'utf8')) as string[];
-const exemple = ids.includes('pompe') ? 'pompe' : ids[0];
+const exemple = ids.includes('pompe-deficit') ? 'pompe-deficit' : ids[0];
 
 test.describe('photos des exercices', () => {
   test.skip(!exemple, 'aucune photo publiée');

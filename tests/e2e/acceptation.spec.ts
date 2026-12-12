@@ -126,8 +126,8 @@ test('critère 7 : hors ligne, l’application s’ouvre et fonctionne', async (
   await page.getByRole('button', { name: 'Passer l’accueil' }).click();
   // L’appli rejoint Aujourd’hui une fois le profil enregistré : attendre avant de changer d’ancre.
   await expect(page.locator('main h1')).toHaveText('Aujourd’hui');
-  await ouvrir(page, '#exercices/pompe');
-  await expect(page.locator('main h1')).toHaveText('Pompe');
+  await ouvrir(page, '#exercices/pompe-deficit');
+  await expect(page.locator('main h1')).toHaveText('Pompe en déficit');
   await ouvrir(page, '#progres');
   await expect(page.locator('main h1')).toHaveText('Progrès');
   await context.setOffline(false);

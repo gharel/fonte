@@ -122,10 +122,8 @@
   "curl-concentre": 83,
   "extension-triceps-allonge-halteres": 82,
   "pompe-diamant": 33,
-  "pompe-deficit": 83,
   "pompe-pseudo-planche": 81,
   "dips-banc": 65,
-  "elevation-laterale-penchee-haltere": 91,
   "marche-valise": 82,
   "rowing-buste-penche-halteres": 65,
   "glissade-ischio": 61,
@@ -149,5 +147,7 @@
   "rowing-unilateral-haltere": 201,
   "rouleau-quadriceps": 11,
   "rouleau-mollets": 11,
-  "extension-thoracique-rouleau": 91
+  "extension-thoracique-rouleau": 91,
+  "pompe": 82,
+  "elevations-laterales-halteres": 23
 }

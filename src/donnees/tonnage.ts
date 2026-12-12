@@ -9,7 +9,6 @@ export interface PartCorps {
   origine: OriginePart;
 }
 
-const m = (part: number): PartCorps => ({ part, origine: 'mesure' });
 const s = (part: number): PartCorps => ({ part, origine: 'segments' });
 const e = (part: number): PartCorps => ({ part, origine: 'estimation' });
 
@@ -19,7 +18,7 @@ const e = (part: number): PartCorps => ({ part, origine: 'estimation' });
  */
 export const PART_CORPS: Readonly<Record<string, PartCorps | null>> = {
   // Pompes [48a] : mesures directes ; variantes non mesurées estimées.
-  pompe: m(0.64),
+  'pompe-deficit': e(0.64),
   // Pousser en haut.
   'pike-push-up': e(0.7),
   'dips-barres': s(0.95),
@@ -52,7 +51,6 @@ export const PART_CORPS: Readonly<Record<string, PartCorps | null>> = {
 export const DEUX_CHARGES: ReadonlySet<string> = new Set([
   'ecarte-halteres',
   'shrug-halteres',
-  'elevations-laterales-halteres',
   'oiseau-halteres',
   'curl-halteres',
   'souleve-terre-roumain-halteres',
@@ -85,7 +83,7 @@ export const VARIANTES_CHARGEES: Readonly<Record<string, RegleVariante>> = {
   'curl-marteau': { deux: true },
   'curl-concentre': { unilateral: true },
   'extension-triceps-allonge-halteres': { deux: true },
-  'elevation-laterale-penchee-haltere': { unilateral: true },
+  'elevations-laterales-halteres': { deux: true },
   'y-raise-halteres': { deux: true },
 };
 

@@ -24,7 +24,7 @@ const serie = (exerciceId: string, o: Partial<Serie> = {}): Serie => ({
 
 describe('tonnage d’une série', () => {
   it('pompe : 64 % du poids du corps [48a]', () => {
-    expect(tonnageSerie(serie('pompe', { repetitions: 10 }), ex('pompe'), 70)).toBeCloseTo(448);
+    expect(tonnageSerie(serie('pompe-deficit', { repetitions: 10 }), ex('pompe-deficit'), 70)).toBeCloseTo(448);
   });
   it('deux haltères : la charge saisie compte deux fois', () => {
     expect(tonnageSerie(serie('ecarte-halteres', { charge: 20, repetitions: 10 }), ex('ecarte-halteres'), 70)).toBe(400);
@@ -37,26 +37,26 @@ describe('tonnage d’une série', () => {
     expect(tonnageSerie(serie('fente-bulgare', { charge: 12, repetitions: 8 }), ex('fente-bulgare'), 70)).toBeCloseTo(985.6);
   });
   it('sans poids du corps : seules les charges comptent', () => {
-    expect(tonnageSerie(serie('pompe', { repetitions: 10 }), ex('pompe'), undefined)).toBeNull();
+    expect(tonnageSerie(serie('pompe-deficit', { repetitions: 10 }), ex('pompe-deficit'), undefined)).toBeNull();
     expect(tonnageSerie(serie('ecarte-halteres', { charge: 20, repetitions: 10 }), ex('ecarte-halteres'), undefined)).toBe(400);
   });
   it('ne comptent pas : élastique, durée, échauffement, série non faite, abdominaux', () => {
     expect(tonnageSerie(serie('dislocations-epaule-elastique', { repetitions: 15 }), ex('dislocations-epaule-elastique'), 70)).toBeNull();
     expect(tonnageSerie(serie('planche', { duree: 40 }), ex('planche'), 70)).toBeNull();
-    expect(tonnageSerie(serie('pompe', { repetitions: 10, type: 'echauffement' }), ex('pompe'), 70)).toBeNull();
-    expect(tonnageSerie(serie('pompe', { repetitions: 10, faite: false }), ex('pompe'), 70)).toBeNull();
+    expect(tonnageSerie(serie('pompe-deficit', { repetitions: 10, type: 'echauffement' }), ex('pompe-deficit'), 70)).toBeNull();
+    expect(tonnageSerie(serie('pompe-deficit', { repetitions: 10, faite: false }), ex('pompe-deficit'), 70)).toBeNull();
     expect(tonnageSerie(serie('dead-bug', { repetitions: 15 }), ex('dead-bug'), 70)).toBeNull();
   });
 });
 
 describe('bilans', () => {
   const series = [
-    serie('pompe', { repetitions: 10, seanceId: 'a' }),
-    serie('pompe', { repetitions: 10, seanceId: 'a' }),
+    serie('pompe-deficit', { repetitions: 10, seanceId: 'a' }),
+    serie('pompe-deficit', { repetitions: 10, seanceId: 'a' }),
     serie('ecarte-halteres', { charge: 20, repetitions: 10, seanceId: 'b' }),
     serie('traction-pronation', { repetitions: 5, seanceId: 'b' }),
     serie('planche', { duree: 40, seanceId: 'b' }),
-    serie('pompe', { repetitions: 8, type: 'echauffement', seanceId: 'b' }),
+    serie('pompe-deficit', { repetitions: 8, type: 'echauffement', seanceId: 'b' }),
   ];
   it('totaux, séries non comptées et séances', () => {
     const b = bilanTonnage(series, PAR_ID, 70, 0);
@@ -72,7 +72,7 @@ describe('bilans', () => {
   });
   it('par exercice : seulement ceux qui ont un tonnage', () => {
     const b = bilanTonnage(series, PAR_ID, 70, 0);
-    expect(b.parExercice.map(([id]) => id)).toEqual(['pompe', 'ecarte-halteres', 'traction-pronation']);
+    expect(b.parExercice.map(([id]) => id)).toEqual(['pompe-deficit', 'ecarte-halteres', 'traction-pronation']);
   });
   it('par semaine : de la plus ancienne à la plus récente', () => {
     const s = tonnageParSemaine(series, PAR_ID, 70, 3, new Date(2026, 11, 9, 12).getTime());
@@ -84,7 +84,7 @@ describe('bilans', () => {
 
 describe('variantes avec charge (spec 013)', () => {
   it('développé aux haltères fait à la place des pompes : deux haltères, sans le poids du corps', () => {
-    expect(tonnageSerie(serie('pompe', { charge: 16, repetitions: 10, variante: 'developpe-couche-halteres' }), ex('pompe'), 70)).toBe(320);
+    expect(tonnageSerie(serie('pompe-deficit', { charge: 16, repetitions: 10, variante: 'developpe-couche-halteres' }), ex('pompe-deficit'), 70)).toBe(320);
   });
   it('goblet squat : la charge et la part du corps', () => {
     expect(tonnageSerie(serie('squat', { charge: 20, repetitions: 10, variante: 'goblet-squat' }), ex('squat'), 70)).toBeCloseTo(816);
@@ -98,6 +98,6 @@ describe('variantes avec charge (spec 013)', () => {
     expect(tonnageSerie(serie('squat', { charge: 20, repetitions: 10, exerciceOrigine: 'goblet-squat' }), ex('squat'), 70)).toBeCloseTo(816);
   });
   it('une variante sans charge garde le calcul de l’exercice', () => {
-    expect(tonnageSerie(serie('pompe', { repetitions: 10, variante: 'pompe-diamant' }), ex('pompe'), 70)).toBeCloseTo(448);
+    expect(tonnageSerie(serie('pompe-deficit', { repetitions: 10, variante: 'pompe-diamant' }), ex('pompe-deficit'), 70)).toBeCloseTo(448);
   });
 });

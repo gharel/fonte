@@ -73,5 +73,5 @@ export function sauvegardeDeTest(maintenant = Date.now()): Sauvegarde {
     programmeActif: programme.id,
     prochaineSeance: n % programme.seances.length,
   };
-  return creerSauvegarde({ profil, programmes: [], seances, series, notesPerso: [{ exerciceId: 'pompe', note: 8.2 }] }, maintenant);
+  return creerSauvegarde({ profil, programmes: [], seances, series, notesPerso: [{ exerciceId: 'pompe-deficit', note: 8.2 }] }, maintenant);
 }

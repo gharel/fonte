@@ -25,7 +25,7 @@ describe('facette matériel', () => {
     expect(choix.has('ecarte-halteres')).toBe(true);
     expect(choix.has('traction-pronation')).toBe(false);
     const vide = ids({ materiel: 'choix', materielChoisi: [] }, ctx(['halteres']));
-    expect(vide.has('pompe')).toBe(true);
+    expect(vide.has('squat')).toBe(true);
     expect(vide.has('ecarte-halteres')).toBe(false);
   });
 });

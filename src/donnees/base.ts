@@ -32,6 +32,7 @@ export class BaseFonte extends Dexie {
     this.version(4).stores({}).upgrade(migrerRetires);
     this.version(5).stores({}).upgrade(migrerRetires);
     this.version(6).stores({}).upgrade(migrerRetires);
+    this.version(7).stores({}).upgrade(migrerRetires);
   }
 
   /** Remplace tout par le contenu d’une sauvegarde déjà vérifiée, en une seule transaction. */

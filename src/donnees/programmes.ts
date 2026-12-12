@@ -78,7 +78,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
       seance('full-body', 'fb', 'Full body 45 minutes', [
         ['squat', 3, ...G, { superset: 'A' }],
         ['traction-australienne', 3, ...L, { superset: 'A' }],
-        ['pompe', 3, ...L, { superset: 'B' }],
+        ['pompe-deficit', 3, ...L, { superset: 'B' }],
         ['souleve-terre-roumain-halteres', 3, ...L, { superset: 'B' }],
         ['extension-triceps-nuque-haltere', 3, ...G, { superset: 'C' }],
         ['curl-halteres', 3, ...G, { superset: 'C' }],
@@ -98,7 +98,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
     sources: ['15', '16', '18a', '23', '50'],
     seances: [
       seance('half-body', 'hb-haut', 'Half body haut', [
-        ['pompe', 3, ...L, { superset: 'A' }],
+        ['pompe-deficit', 3, ...L, { superset: 'A' }],
         ['traction-australienne', 3, ...L, { superset: 'A' }],
         ['extension-triceps-nuque-haltere', 3, ...G, { superset: 'B' }],
         ['curl-halteres', 3, ...G, { superset: 'B' }],
@@ -124,7 +124,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
     sources: ['15', '16', '18a', '23', '50'],
     seances: [
       seance('ppl', 'ppl-push', 'Push', [
-        ['pompe', 3, ...L, { superset: 'A' }],
+        ['pompe-deficit', 3, ...L, { superset: 'A' }],
         ['oiseau-halteres', 3, ...G, { superset: 'A' }],
         ['extension-triceps-nuque-haltere', 3, ...G, { superset: 'B' }],
         ['ecarte-halteres', 3, ...G, { superset: 'B' }],
@@ -133,7 +133,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
         ['traction-pronation', 3, ...L, { superset: 'A' }],
         ['dead-bug', 3, 8, 12, { superset: 'A' }],
         ['traction-australienne', 3, ...L, { superset: 'B' }],
-        ['elevations-laterales-halteres', 3, ...G, { superset: 'B' }],
+        ['elevation-laterale-penchee-haltere', 3, ...G, { superset: 'B' }],
       ]),
       seance('ppl', 'ppl-legs', 'Legs', [
         ['fente-bulgare', 3, ...L, { superset: 'A' }],
@@ -167,7 +167,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
       seance('calisthenie', 'cal-b', 'Calisthénie B', [
         ['traction-pronation', 3, ...L, { superset: 'A', repos: 90 }],
         ['squat', 3, ...L, { superset: 'A', repos: 90 }],
-        ['pompe', 3, ...L, { superset: 'B', repos: 90 }],
+        ['pompe-deficit', 3, ...L, { superset: 'B', repos: 90 }],
         ['nordic-inverse', 3, ...L, { superset: 'B', repos: 90 }],
         ['traction-australienne', 3, ...L, { superset: 'C', repos: 90 }],
         ['pike-push-up', 3, ...L, { superset: 'C', repos: 90 }],

@@ -195,7 +195,7 @@ test('téléphone : dessin fixé en haut, onglets, barre d’actions au-dessus d
   await page.setViewportSize({ width: 390, height: 844 });
   await ouvrir(page, '#profil');
   await chargerDonnees(page);
-  await ouvrir(page, '#exercices/pompe');
+  await ouvrir(page, '#exercices/pompe-deficit');
   await page.getByRole('button', { name: 'Retoucher le mannequin' }).click();
   const dessin = page.getByRole('application');
   await expect(dessin).toBeVisible();
@@ -226,7 +226,7 @@ for (const t of ['light', 'dark'] as const) {
     await chargerDonnees(page);
     for (const taille of TAILLES) {
       await page.setViewportSize(taille);
-      await ouvrir(page, '#exercices/pompe');
+      await ouvrir(page, '#exercices/pompe-deficit');
       await page.getByRole('button', { name: 'Retoucher le mannequin' }).click();
       await expect(page.getByRole('application')).toBeVisible();
       expect(await debordement(page), `${taille.width} px`).toBeLessThanOrEqual(0);

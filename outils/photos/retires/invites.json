@@ -570,11 +570,6 @@
     "vue": "profil",
     "mannequin": true
   },
-  "pompe-deficit": {
-    "pose": "performing a deficit push-up at the bottom position: hands gripping the top bars of two low black parallettes at shoulder width, chest lowered below the level of the hands, elbows bent about 45 degrees from the body, body in one straight line from head to heels, toes on the mat",
-    "vue": "profil",
-    "mannequin": true
-  },
   "pompe-pseudo-planche": {
     "pose": "performing a pseudo planche push-up: plank on the toes, hands flat on the floor far back next to the hips with the fingers pointing out to the side, the whole body shifted far forward so the shoulders are well past the fingertips, arms straight and slanted back, body straight",
     "vue": "profil",
@@ -583,11 +578,6 @@
   "dips-banc": {
     "pose": "performing a bench dip at the bottom: hands on the edge of a black flat bench behind him with fingers forward, buttocks just in front of the bench and lowered below its edge, elbows bent at 90 degrees pointing back, knees bent with the feet flat on the floor in front",
     "vue": "profil",
-    "mannequin": true
-  },
-  "elevation-laterale-penchee-haltere": {
-    "pose": "performing a leaning lateral raise, facing the camera: standing next to a white wall, one straight arm pushing on the wall, body leaning toward the wall, the free arm raised sideways to shoulder height holding a hex dumbbell, elbow slightly bent",
-    "vue": "face",
     "mannequin": true
   },
   "y-raise-halteres": {
@@ -706,5 +696,14 @@
     "pose": "performing a thoracic extension on a black foam roller on a black exercise mat: lying on his back with the roller placed across under the shoulder blades, hips resting on the mat, knees bent with the feet flat, arms crossed over the chest, upper back gently arching back over the roller, head relaxed slightly back",
     "vue": "profil",
     "mannequin": true
+  },
+  "pompe": {
+    "pose": "performing a push-up at the bottom position: hands flat on a black exercise mat slightly wider than the shoulders with fingers pointing forward, elbows bent about 45 degrees from the body, body in one straight line from head to heels, toes on the mat, chest just above the mat",
+    "vue": "profil",
+    "mannequin": true
+  },
+  "elevations-laterales-halteres": {
+    "pose": "performing a dumbbell lateral raise at the top: standing upright, both arms fully extended straight out to the sides forming a T, hands at shoulder height far from the head, elbows almost straight, a hex dumbbell in each hand with palms facing down, shoulders low, torso still",
+    "vue": "face"
   }
 }

@@ -15,7 +15,6 @@
   "dips-barres": 65,
   "dislocations-epaule-elastique": 11,
   "dragon-flag": 65,
-  "elevations-laterales-halteres": 23,
   "etirement-adducteurs-papillon": 11,
   "etirement-avant-bras": 91,
   "etirement-biceps-mur": 11,
@@ -49,7 +48,6 @@
   "oiseau-halteres": 57,
   "pike-push-up": 37,
   "planche": 11,
-  "pompe": 82,
   "pompe-scapulaire": 11,
   "releve-jambes-suspendu": 33,
   "releve-tibial": 65,
@@ -62,7 +60,7 @@
   "shrug-halteres": 22,
   "souleve-terre-roumain-halteres": 11,
   "superman": 66,
-  "suspension-barre": 37,
+  "suspension-barre": 403,
   "talons-fesses": 23,
   "traction-pronation": 58,
   "worlds-greatest-stretch": 11,
@@ -73,5 +71,7 @@
   "curl-poignet-haltere": 201,
   "extension-poignet-excentrique": 202,
   "hanches-90-90": 313,
-  "squat": 11
+  "squat": 11,
+  "pompe-deficit": 83,
+  "elevation-laterale-penchee-haltere": 403
 }

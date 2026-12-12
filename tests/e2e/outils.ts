@@ -29,7 +29,7 @@ export const ECRANS = [
   { ancre: '#progres', titre: 'Progrès' },
   { ancre: '#progres/statistiques', titre: 'Progrès' },
   { ancre: '#programmes/sur-mesure', titre: 'Programme sur mesure' },
-  { ancre: '#progres/exercice/pompe', titre: /Pompe/ },
+  { ancre: '#progres/exercice/pompe-deficit', titre: /Pompe/ },
   { ancre: '#progres/seance/seance-4', titre: /.+/ },
   { ancre: '#profil', titre: 'Profil' },
   { ancre: '#profil/sante', titre: 'Santé' },

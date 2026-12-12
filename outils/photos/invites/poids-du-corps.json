@@ -1,9 +1,4 @@
 {
-  "pompe": {
-    "pose": "performing a push-up at the bottom position: hands flat on a black exercise mat slightly wider than the shoulders with fingers pointing forward, elbows bent about 45 degrees from the body, body in one straight line from head to heels, toes on the mat, chest just above the mat",
-    "vue": "profil",
-    "mannequin": true
-  },
   "pike-push-up": {
     "pose": "performing a pike push-up at the bottom position: hands flat on a black exercise mat at shoulder width, feet slightly apart, hips high so the body forms an inverted V, legs almost straight, elbows bent backward at about 45 degrees, top of the head close to the mat just in front of the hands, head and hands forming a triangle, forearms nearly vertical",
     "vue": "profil",
@@ -15,8 +10,9 @@
     "mannequin": true
   },
   "suspension-barre": {
-    "pose": "hanging still from a black pull-up bar in a dead hang: overhand grip slightly wider than the shoulders, both arms fully straight, head well below the bar, shoulders relaxed, knees bent with the lower legs crossed behind him, feet off the floor",
-    "vue": "profil"
+    "pose": "hanging still in a dead hang from the top crossbar of a black steel pull-up station: overhand grip slightly wider than the shoulders, both arms fully straight, head well below the bar, shoulders relaxed, knees bent with the lower legs crossed behind him, feet off the floor. The bar is held by the two vertical floor posts of the station; nothing floats in the air",
+    "vue": "profil",
+    "mannequin": true
   },
   "traction-pronation": {
     "pose": "performing a pull-up at the top position: hanging from a horizontal bar with an overhand grip, palms facing away, hands a little wider than the shoulders, chin clearly above the bar, elbows pulled down toward the ribs, knees bent and feet off the floor, body still",
@@ -112,5 +108,10 @@
   "mountain-climber": {
     "pose": "performing a mountain climber in the high plank: hands flat on a black exercise mat under the shoulders with straight arms, right knee driven toward the chest, left leg straight behind on the ball of the foot, hips level with the shoulders, back flat",
     "vue": "profil"
+  },
+  "pompe-deficit": {
+    "pose": "performing a deficit push-up at the bottom position: hands gripping the top bars of two low black parallettes at shoulder width, chest lowered below the level of the hands, elbows bent about 45 degrees from the body, body in one straight line from head to heels, toes on the mat",
+    "vue": "profil",
+    "mannequin": true
   }
 }

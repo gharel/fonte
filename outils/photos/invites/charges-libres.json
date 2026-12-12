@@ -14,10 +14,6 @@
     "vue": "face",
     "mannequin": true
   },
-  "elevations-laterales-halteres": {
-    "pose": "performing a dumbbell lateral raise at the top: standing upright, both arms fully extended straight out to the sides forming a T, hands at shoulder height far from the head, elbows almost straight, a hex dumbbell in each hand with palms facing down, shoulders low, torso still",
-    "vue": "face"
-  },
   "oiseau-halteres": {
     "pose": "performing a bent-over dumbbell reverse fly at the top position: hips pushed back, knees soft, flat back leaning forward almost parallel to the floor, both arms raised out wide to the sides up to shoulder height with slightly bent elbows, a hex dumbbell in each hand, head in line with the spine",
     "vue": "trois-quarts",
@@ -58,6 +54,11 @@
   "kickback-haltere": {
     "pose": "performing a standing dumbbell triceps kickback, seen exactly from the side: staggered stance, knees bent, flat back leaning forward at 45 degrees, free hand resting on the front thigh, upper arm pinned along the torso parallel to the floor, the arm fully straight behind him holding a hex dumbbell, no bench",
     "vue": "profil",
+    "mannequin": true
+  },
+  "elevation-laterale-penchee-haltere": {
+    "pose": "performing a leaning lateral raise, facing the camera: standing next to a white wall, one straight arm pushing on the wall, body leaning toward the wall, the free arm raised sideways to shoulder height holding a hex dumbbell, elbow slightly bent",
+    "vue": "face",
     "mannequin": true
   }
 }

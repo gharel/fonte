@@ -95,7 +95,7 @@ describe('santé', () => {
 
 describe('matériel et recherche', () => {
   it('poids du corps toujours faisable ; chaise, mur et tapis ne sont jamais demandés', () => {
-    expect(faisable(ex('pompe'), new Set())).toBe(true);
+    expect(faisable(ex('squat'), new Set())).toBe(true);
     expect(faisable(ex('chaise-murale'), new Set())).toBe(true);
     expect(faisable(ex('traction-pronation'), new Set())).toBe(false);
     expect(faisable(ex('traction-pronation'), new Set(['barre-traction']))).toBe(true);
@@ -107,12 +107,12 @@ describe('matériel et recherche', () => {
     expect(normaliser('Élévations Latérales')).toBe('elevations laterales');
     expect(correspond(ex('dips-barres'), 'DIPS')).toBe(true);
     expect(correspond(ex('souleve-terre-roumain-halteres'), 'rdl')).toBe(true);
-    expect(correspond(ex('pompe'), 'traction')).toBe(false);
+    expect(correspond(ex('pompe-deficit'), 'traction')).toBe(false);
   });
 
   it('filtre mon matériel et la santé', () => {
     const sansMateriel = filtrer(EXERCICES, FILTRES_VIDES, ctx());
-    expect(sansMateriel.some((e) => e.id === 'pompe')).toBe(true);
+    expect(sansMateriel.some((e) => e.id === 'squat')).toBe(true);
     expect(sansMateriel.some((e) => e.id === 'ecarte-halteres')).toBe(false);
     const sante = filtrer(EXERCICES, { ...FILTRES_VIDES, materiel: 'tout' }, ctx([], [epaule]));
     expect(sante.some((e) => e.id === 'rowing-menton-halteres')).toBe(false);
@@ -132,7 +132,7 @@ describe('programmes et remplacements', () => {
     if (!programme) throw new Error('full-body');
     const c = ctx([], [{ id: 'lombalgie', etat: 'ancien', comportement: 'avertir' }]);
     const { programme: adapte, remplacements } = adapterProgramme(programme, PAR_ID, EXERCICES, c);
-    const restants = adapte.seances.flatMap((s) => s.exercices).filter((l) => !faisable(ex(l.exerciceId), c.materiel));
+    const restants = adapte.seances.flatMap((s) => s.exercices).filter((l) => !faisableOuVariante(ex(l.exerciceId), c.materiel));
     expect(restants.length).toBe(remplacements.filter((r) => r.apres === null).length);
     expect(restants.length).toBeLessThan(adapte.seances[0]?.exercices.length ?? 0);
   });
@@ -147,7 +147,7 @@ describe('programmes et remplacements', () => {
   });
 
   it('variante à faire : la première déclinaison faisable quand l’exercice ne l’est pas', () => {
-    expect(varianteAFaire(ex('pompe'), new Set())).toBeUndefined();
+    expect(varianteAFaire(ex('squat'), new Set())).toBeUndefined();
     expect(varianteAFaire(ex('traction-australienne'), new Set(['halteres']))?.id).toBe('rowing-unilateral-haltere');
     expect(varianteAFaire(ex('curl-halteres'), new Set(['elastique']))?.id).toBe('curl-elastique');
     expect(faisableOuVariante(ex('curl-halteres'), new Set())).toBe(false);
@@ -164,7 +164,7 @@ describe('programmes et remplacements', () => {
   });
 
   it('volume réalisé : séries de travail validées seulement', () => {
-    const s = [serie({ exerciceId: 'pompe', horodatage: 10 }), serie({ exerciceId: 'pompe', horodatage: 10, type: 'echauffement' }), serie({ exerciceId: 'pompe', horodatage: 10, faite: false })];
+    const s = [serie({ exerciceId: 'pompe-deficit', horodatage: 10 }), serie({ exerciceId: 'pompe-deficit', horodatage: 10, type: 'echauffement' }), serie({ exerciceId: 'pompe-deficit', horodatage: 10, faite: false })];
     expect(volumeRealise(s, PAR_ID, 0).get('pectoraux')).toBe(1);
   });
 });
@@ -183,9 +183,9 @@ describe('progression', () => {
   });
 
   it('variante : propose l’exercice plus difficile', () => {
-    const l: ExerciceModele = { ...ligne, exerciceId: 'pompe', repetitions: [5, 8], progression: 'variante' };
-    const p = [8, 8, 8].map((r) => serie({ exerciceId: 'pompe', repetitions: r }));
-    expect(suggerer(l, ex('pompe'), p, 2).variante).toBe(ex('pompe').plusDifficile[0]);
+    const l: ExerciceModele = { ...ligne, exerciceId: 'traction-australienne', repetitions: [5, 8], progression: 'variante' };
+    const p = [8, 8, 8].map((r) => serie({ exerciceId: 'traction-australienne', repetitions: r }));
+    expect(suggerer(l, ex('traction-australienne'), p, 2).variante).toBe(ex('traction-australienne').plusDifficile[0]);
   });
 
   it('durée : +5 s jusqu’à 60 s', () => {
@@ -222,12 +222,12 @@ describe('échauffement et retour au calme', () => {
   });
 
   it('échauffement sans saut si les sauts sont déconseillés', () => {
-    const e = composerEchauffement([ex('pompe')], EXERCICES, { materiel: new Set(), sante: [{ id: 'achille', etat: 'en-cours', comportement: 'avertir' }] });
+    const e = composerEchauffement([ex('pompe-deficit')], EXERCICES, { materiel: new Set(), sante: [{ id: 'achille', etat: 'en-cours', comportement: 'avertir' }] });
     expect(e.every((x) => !ex(x.exerciceId).contraintes.includes('impact'))).toBe(true);
   });
 
   it('retour au calme : des étirements des muscles travaillés', () => {
-    const r = composerRetourAuCalme([{ exercice: ex('squat'), series: 3 }, { exercice: ex('pompe'), series: 3 }], EXERCICES, { materiel: new Set(), sante: [] });
+    const r = composerRetourAuCalme([{ exercice: ex('squat'), series: 3 }, { exercice: ex('pompe-deficit'), series: 3 }], EXERCICES, { materiel: new Set(), sante: [] });
     expect(r.length).toBeGreaterThan(0);
     expect(r.every((x) => ex(x.exerciceId).type === 'etirement')).toBe(true);
   });

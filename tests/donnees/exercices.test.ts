@@ -112,7 +112,7 @@ describe('bibliothèque d’exercices', () => {
   });
 
   it('les exercices imposés sont gardés', () => {
-    const imposes = ['pompe', 'dips-barres', 'traction-pronation', 'traction-australienne', 'hip-thrust-unilateral', 'fente-bulgare', 'squat', 'curl-halteres', 'dragon-flag', 'mountain-climber'];
+    const imposes = ['pompe-deficit', 'dips-barres', 'traction-pronation', 'traction-australienne', 'hip-thrust-unilateral', 'fente-bulgare', 'squat', 'curl-halteres', 'dragon-flag', 'mountain-climber'];
     for (const id of imposes) expect(IDS.has(id), id).toBe(true);
   });
 
