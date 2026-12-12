@@ -135,3 +135,50 @@ _jambe4(_j, 'l', _j['hanche_l'], (540, 698), -1, pied=(566, 712))
 _hm = _j['main_l']
 POSES_LOT['elevation-laterale-penchee-haltere'] = {
     'vue': 'face', 'derriere': [('mur', 232, 'g')], 'devant': [('haltere-bout', _hm[0] + 6, _hm[1] - 2)], 'articulations': _j}
+
+# --- Suspension à la barre, de face (13 décembre 2026) : bras tendus, prise un peu plus large que les épaules,
+# barre portée par un portique à deux montants, jambes pendantes, pieds au-dessus du sol. ------------------------------
+_B = 64
+_j = face(cx=500, hy=_B + 211 + 150, bp=(190, 190, 190), bl=(170, 170, 170))
+_dy = _B - _j['main_p'][1]
+_j = {k: (v[0], v[1] + _dy) for k, v in _j.items()}
+_j |= {'genou_p': (478, _j['hanche'][1] + 130), 'genou_l': (522, _j['hanche'][1] + 130)}
+_j |= {'cheville_p': (482, _j['genou_p'][1] + 100), 'cheville_l': (518, _j['genou_l'][1] + 100)}
+_j |= {'pied_p': (476, _j['cheville_p'][1] + 20), 'pied_l': (524, _j['cheville_l'][1] + 20)}
+POSES_LOT['suspension-barre'] = {'vue': 'face', 'derriere': [('barres-dips', 150, 850, _B)], 'articulations': _j}
+
+# --- Élévation latérale penchée contre un mur, de face (13 décembre 2026) : corps gainé et droit des pieds à la tête,
+# incliné à l'opposé du mur ; bras d'appui tendu, main à plat sur le mur ; bras libre tendu, levé sur le côté. -------------
+from math import cos, radians, sin  # noqa: E402
+from poses_lot4 import tronc  # noqa: E402
+
+_MUR, _INC = 232, 164  # face du mur ; axe du corps (180 = vertical, en deçà penché vers la droite, loin du mur)
+_ux, _uy = sin(radians(_INC)), cos(radians(_INC))
+_px, _py = -_uy, _ux  # perpendiculaire vers la droite de l'image
+_AP = -112  # bras d'appui tendu, un peu montant vers le mur
+
+
+def _penche(pieds_x):
+    f = (pieds_x, 712 - 14)
+    h = d(f, _INC, 260)
+    s = d(h, _INC, 150)
+    j = tronc(h, s)
+    j |= {'epaule_p': (round(s[0] - 46 * _px), round(s[1] - 46 * _py)), 'epaule_l': (round(s[0] + 46 * _px), round(s[1] + 46 * _py)),
+          'hanche_p': (round(h[0] - 24 * _px), round(h[1] - 24 * _py)), 'hanche_l': (round(h[0] + 24 * _px), round(h[1] + 24 * _py))}
+    for c in ('p', 'l'):
+        ge = d(j[f'hanche_{c}'], _INC - 180, 130)
+        ch = d(ge, _INC - 180, 130)
+        j |= {f'genou_{c}': ge, f'cheville_{c}': ch, f'pied_{c}': (ch[0] + (-16 if c == 'p' else 16), ch[1] + 12)}
+    co = d(j['epaule_p'], _AP, 95)
+    po = d(co, _AP, 80)
+    j |= {'coude_p': co, 'poignet_p': po, 'main_p': d(po, _AP, 36)}
+    co = d(j['epaule_l'], 94, 95)
+    po = d(co, 94, 80)
+    j |= {'coude_l': co, 'poignet_l': po, 'main_l': d(po, 94, 36)}
+    return j
+
+
+_j = _penche(500)
+_j = _penche(500 + (_MUR + 4) - _j['main_p'][0])
+POSES_LOT['elevation-laterale-penchee-haltere'] = {
+    'vue': 'face', 'derriere': [('mur', _MUR, 'g')], 'devant': [('haltere-bout', _j['main_l'][0] + 6, _j['main_l'][1] - 2)], 'articulations': _j}

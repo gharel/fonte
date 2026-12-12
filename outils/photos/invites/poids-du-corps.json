@@ -10,8 +10,8 @@
     "mannequin": true
   },
   "suspension-barre": {
-    "pose": "hanging still in a dead hang from the top crossbar of a black steel pull-up station: overhand grip slightly wider than the shoulders, both arms fully straight, head well below the bar, shoulders relaxed, knees bent with the lower legs crossed behind him, feet off the floor. The bar is held by the two vertical floor posts of the station; nothing floats in the air",
-    "vue": "profil",
+    "pose": "hanging still in a dead hang, seen from the front, facing the camera: both hands on the top crossbar of a black steel pull-up station with an overhand grip slightly wider than the shoulders, both arms fully straight above the head, shoulders relaxed, legs hanging straight down together, feet off the floor. The bar is held by the two vertical floor posts of the station on each side; nothing floats in the air",
+    "vue": "face",
     "mannequin": true
   },
   "traction-pronation": {

@@ -177,10 +177,11 @@ export const CHARGES_LIBRES: Exercice[] = [
     charge: 'externe',
     repetitions: [10, 20],
     consignes: [
-      'Debout de profil à côté d’un mur ou d’un montant de porte, une main en appui, pieds près du mur : laissez le buste s’incliner vers lui pour que le bras libre pende en dehors du corps.',
-      'Un haltère léger dans la main libre, coude légèrement fléchi.',
-      'Montez le bras sur le côté jusqu’à l’horizontale, en menant avec le coude.',
-      'Redescendez lentement : le bras repart d’un point plus bas qu’en position droite, donc la tension est plus forte en bas.',
+      'Debout de profil contre un montant de porte ou l’angle d’un mur, pieds joints tout près : agrippez le bord, bras tendu un peu au-dessus de l’épaule.',
+      'Gainez-vous et laissez tout le corps s’incliner à l’opposé du montant, droit des pieds à la tête, sans casser aux hanches : le bras libre part d’en travers du corps, plus étiré.',
+      'Un haltère léger dans la main libre, bras tendu.',
+      'Montez le bras tendu sur le côté jusqu’à l’horizontale.',
+      'Redescendez lentement jusqu’à ce que le bras repasse devant la cuisse : la tension reste forte en bas.',
     ],
     erreurs: [
       'Tourner le buste pour lancer l’haltère.',
