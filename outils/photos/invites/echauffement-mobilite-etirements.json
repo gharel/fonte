@@ -1,8 +1,4 @@
 {
-  "marche-rapide-sur-place": {
-    "pose": "marching on the spot: standing upright, the left foot flat on the floor, the right knee lifted to hip height in front with the right foot off the floor, elbows bent at 90 degrees, left arm forward and right arm back, trunk upright, both feet close to the ground, walking not running",
-    "vue": "profil"
-  },
   "montees-genoux": {
     "pose": "doing high knees: standing tall and light on the ball of the left foot, right knee driven up to hip height with the thigh parallel to the floor, left arm swung forward with the elbow bent, right arm back, trunk vertical and not leaning back",
     "vue": "profil"
@@ -13,10 +9,6 @@
   },
   "jumping-jack": {
     "pose": "doing a jumping jack at the open position, in mid-air: feet wide apart, about twice shoulder width, knees slightly soft, both arms straight and raised out to the sides up to a V overhead without the hands touching, trunk upright, back straight",
-    "vue": "face"
-  },
-  "jumping-jack-sans-saut": {
-    "pose": "doing a step jack without jumping: right foot stepped wide to the side with the whole foot flat on the floor, left foot flat in place, knees soft, both straight arms raised out to the sides to shoulder height or just above, shoulders low, trunk upright",
     "vue": "face"
   },
   "corde-a-sauter": {
@@ -30,10 +22,6 @@
   "balanciers-jambes-avant": {
     "pose": "doing forward and backward leg swings: standing on the left leg with the left hand resting on a plain white wall, right leg straight and swung forward to about hip height, toes pointing up, trunk upright, hips level, standing leg slightly soft",
     "vue": "profil"
-  },
-  "balanciers-jambes-lateraux": {
-    "pose": "doing side-to-side leg swings: facing a plain white wall with both hands pressed on it at chest height, standing on the left leg, right leg straight and swung out to the right side to about hip height, shoulders square to the wall, trunk upright",
-    "vue": "face"
   },
   "chenille": {
     "pose": "doing an inchworm at the plank end of the walk-out: both straight arms supporting the body with the hands flat on the floor under the shoulders, legs straight with the toes on the floor, body forming one straight line from head to heels, abs tight, back flat",
@@ -53,7 +41,7 @@
     "vue": "face",
     "mannequin": true
   },
-  "squat-echauffement": {
+  "squat": {
     "pose": "doing a slow warm-up squat at the bottom: feet slightly wider than the hips with toes turned out a little, hips pushed back and down to thigh-parallel, knees tracking over the feet, heels flat, both arms straight out in front at shoulder height, trunk leaning slightly forward with a flat back",
     "vue": "profil"
   },
@@ -70,29 +58,13 @@
     "pose": "doing a band shoulder dislocate: standing tall holding a long light blue resistance band taut with both hands very wide apart, both arms completely straight and raised directly overhead, with the band above the head, ribs down, back not arched, neck long",
     "vue": "profil"
   },
-  "livre-ouvert": {
-    "pose": "doing an open book thoracic rotation, photographed from directly above: lying on his left side on a black exercise mat, both knees bent at 90 degrees and stacked on top of each other, left arm straight on the floor in front of the chest, right arm opened wide behind him resting on the floor, chest turned up toward the ceiling, head turned to follow the right hand",
-    "vue": "dessus",
-    "mannequin": true
-  },
   "rotations-thoraciques-quadrupedie": {
     "pose": "doing a thoracic rotation on all fours on a black exercise mat: left hand flat on the floor under the left shoulder, knees under the hips, right hand behind the head, right elbow opened up toward the ceiling with the chest turned to the right, eyes following the elbow",
     "vue": "trois-quarts"
   },
-  "extension-thoracique-rouleau": {
-    "pose": "performing a thoracic extension on a black foam roller on a black exercise mat: lying on his back with the roller placed across under the shoulder blades, hips resting on the mat, knees bent with the feet flat, arms crossed over the chest, upper back gently arching back over the roller, head relaxed slightly back",
-    "vue": "profil",
-    "mannequin": true
-  },
   "glissements-muraux": {
     "pose": "doing a wall slide: standing with the back, head and hips against a plain white wall, feet a few centimeters from the wall, knees slightly bent, both arms raised in a high V shape with elbows, wrists and backs of the hands all touching the wall, ribs down",
     "vue": "face"
-  },
-  "cercles-epaules": {
-    "pose": "doing shoulder rolls with empty hands: both arms hanging straight down relaxed along his sides, hands open by his thighs, NOT touching his shoulders, no dumbbells, both shoulders shrugged high up toward his ears, neck long, looking straight ahead",
-    "vue": "face",
-    "reference": "shrug-halteres-22",
-    "mannequin": true
   },
   "cercles-poignets": {
     "pose": "doing wrist circles: standing tall with the right arm straight out in front at chest height, fingers open and relaxed, the right hand bent sideways at the wrist in the middle of a circle, the left arm relaxed at his side",
@@ -113,25 +85,8 @@
     "reference": "etirement-fessiers-figure-4-84",
     "mannequin": true
   },
-  "squat-profond-tenu": {
-    "pose": "holding a deep squat: feet wider than the shoulders with toes turned out, hips down between the heels, heels flat, elbows pressing inside the knees, palms together in front of the chest, knees pushed out over the toes, trunk upright and long",
-    "vue": "face"
-  },
-  "genou-au-mur": {
-    "pose": "doing a knee-to-wall ankle drill: facing a plain white wall, right foot a few centimeters from the wall with the whole foot flat and the heel down, right knee bent forward touching the wall above the second toe, left foot behind, both hands on the wall",
-    "vue": "profil",
-    "mannequin": true
-  },
   "extension-allonge": {
     "pose": "doing a sphinx back extension on a black exercise mat: lying face down with the elbows directly under the shoulders and forearms flat on the floor, chest lifted by pushing into the forearms, hips and legs relaxed on the floor, legs straight, head level with the eyes looking ahead",
-    "vue": "profil"
-  },
-  "rouleau-quadriceps": {
-    "pose": "foam rolling the quadriceps on a black exercise mat: face down in a forearm plank position with both forearms on the floor under the shoulders, a black foam roller under the right thigh near the middle, left leg bent and resting to the side, body straight, head up",
-    "vue": "profil"
-  },
-  "rouleau-mollets": {
-    "pose": "foam rolling the calf on a black exercise mat: sitting on the floor with both hands flat on the floor behind the hips, a black foam roller under the right calf, right leg straight, left leg bent with the left foot flat on the floor, hips slightly lifted off the floor",
     "vue": "profil"
   },
   "respiration-diaphragmatique": {
@@ -193,26 +148,12 @@
     "pose": "holding a lying figure-four glute stretch on a black mat: lying on his back, right ankle crossed over the left knee, the left thigh pulled toward the chest with both hands clasped behind the left thigh, head on the mat",
     "vue": "trois-quarts"
   },
-  "etirement-pigeon": {
-    "pose": "holding a pigeon stretch on a black exercise mat: right knee bent forward with the right shin angled across in front of the body, left leg stretched straight back on the floor, hips square to the floor, trunk leaning forward and resting on both forearms on the floor",
-    "vue": "trois-quarts"
-  },
   "etirement-adducteurs-papillon": {
     "pose": "holding a butterfly stretch on a black exercise mat: sitting tall on the floor with the soles of the feet pressed together, knees dropped open to the sides, both hands holding the feet, feet a comfortable distance from the body, back straight, trunk leaning slightly forward",
     "vue": "face"
   },
-  "etirement-adducteurs-grenouille": {
-    "pose": "doing a frog stretch on a black mat: on both forearms and both knees, knees spread very wide apart to the sides, lower legs pointing straight back behind the knees with the feet turned outward, hips pushed back, back long and flat, head low between the arms",
-    "vue": "face",
-    "mannequin": true
-  },
   "etirement-mollets-mur": {
     "pose": "performing a standing calf stretch against a wall: both hands flat on the wall at shoulder height, the front knee bent, the back leg straight with the back heel flat on the floor and the back foot pointing straight ahead, body leaning forward in one straight line from the back heel to the head",
-    "vue": "profil",
-    "mannequin": true
-  },
-  "etirement-soleaire": {
-    "pose": "performing a soleus stretch standing: a short step with one foot in front of the other, both heels flat on the floor, both knees bent so that the back knee moves forward over the back foot, torso slightly forward, both hands resting on the front thigh",
     "vue": "profil",
     "mannequin": true
   },

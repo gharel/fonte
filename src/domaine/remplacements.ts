@@ -1,5 +1,5 @@
 // Alternatives d’un exercice et adaptation d’un programme au matériel et à la santé (docs/PLAN.md § 8.1, § 9.2).
-import { faisable } from './materiel';
+import { faisableOuVariante } from './materiel';
 import type { Programme } from './modele';
 import { notation } from './notation';
 import { regleParDefaut } from './progression';
@@ -28,7 +28,7 @@ export function alternatives(ex: Exercice, tous: readonly Exercice[], ctx: Conte
         e.id !== ex.id &&
         memeFamille(e) &&
         (cible === undefined ? e.mouvement === ex.mouvement : e.muscles.principaux.includes(cible)) &&
-        faisable(e, ctx.materiel) &&
+        faisableOuVariante(e, ctx.materiel) &&
         !aRemplacer(e, ctx.sante),
     )
     .map((e) => ({
@@ -65,7 +65,7 @@ export function adapterProgramme(
     exercices: s.exercices.map((ligne) => {
       const ex = parId.get(ligne.exerciceId);
       if (!ex) return ligne;
-      const manque = !faisable(ex, ctx.materiel);
+      const manque = !faisableOuVariante(ex, ctx.materiel);
       const sante = !manque && aRemplacer(ex, ctx.sante);
       if (!manque && !sante) return ligne;
       const choix = alternatives(ex, tous, ctx)[0]?.exercice ?? null;
@@ -90,7 +90,7 @@ export function pointsDuProgramme(programme: Programme, parId: ReadonlyMap<strin
     for (const l of s.exercices) {
       const ex = parId.get(l.exerciceId);
       if (!ex) continue;
-      if (!faisable(ex, ctx.materiel)) manquants++;
+      if (!faisableOuVariante(ex, ctx.materiel)) manquants++;
       else if (avisSante(ex, ctx.sante).niveau === 'eviter') sante++;
     }
   return { manquants, sante };

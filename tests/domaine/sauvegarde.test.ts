@@ -17,7 +17,7 @@ const seance: Seance = {
   courante: 0,
   notes: '',
 };
-const serie: Serie = { id: 'r1', seanceId: 's1', cle: 'c', exerciceId: 'goblet-squat', ordre: 1, type: 'travail', charge: 22.5, repetitions: 10, rir: 2, faite: true, horodatage: 1_700_000_100_000 };
+const serie: Serie = { id: 'r1', seanceId: 's1', cle: 'c', exerciceId: 'squat', ordre: 1, type: 'travail', charge: 22.5, repetitions: 10, rir: 2, faite: true, horodatage: 1_700_000_100_000 };
 
 function sauvegarde() {
   return creerSauvegarde({ profil: profilDefaut(), programmes: [], seances: [seance], series: [serie], notesPerso: [{ exerciceId: 'crunch', note: 3 }] }, 0);

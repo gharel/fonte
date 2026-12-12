@@ -4,7 +4,7 @@ import { PROGRAMME_FOURNI } from '../../src/donnees/programmes';
 import { ajouterJours, debutSemaine, grilleMois, seancesParSemaine, semainesTenues } from '../../src/domaine/calendrier';
 import { composerEchauffement, composerRetourAuCalme, seriesApproche } from '../../src/domaine/echauffement';
 import { courbe, epley, records, recordsBattus } from '../../src/domaine/force';
-import { faisable, texteMateriel } from '../../src/domaine/materiel';
+import { faisable, faisableOuVariante, texteMateriel, varianteAFaire } from '../../src/domaine/materiel';
 import type { ExerciceModele, ProblemeDeclare, Serie } from '../../src/domaine/modele';
 import { REGLAGES_DEFAUT } from '../../src/domaine/modele';
 import { notation, score, tierDe } from '../../src/domaine/notation';
@@ -32,7 +32,7 @@ const epaule: ProblemeDeclare = { id: 'epaule', etat: 'en-cours', comportement: 
 let n = 0;
 function serie(p: Partial<Serie>): Serie {
   n++;
-  return { id: `s${n}`, seanceId: 'a', cle: 'c', exerciceId: 'goblet-squat', ordre: n, type: 'travail', faite: true, horodatage: n, ...p };
+  return { id: `s${n}`, seanceId: 'a', cle: 'c', exerciceId: 'souleve-terre-roumain-halteres', ordre: n, type: 'travail', faite: true, horodatage: n, ...p };
 }
 
 describe('notation', () => {
@@ -84,8 +84,8 @@ describe('santé', () => {
 
   it('« remplacer » écarte aussi les exercices à adapter', () => {
     const genou: ProblemeDeclare = { id: 'genou-avant', etat: 'en-cours', comportement: 'remplacer' };
-    expect(aRemplacer(ex('goblet-squat'), [genou])).toBe(true);
-    expect(aRemplacer(ex('goblet-squat'), [{ ...genou, comportement: 'avertir' }])).toBe(false);
+    expect(aRemplacer(ex('squat'), [genou])).toBe(true);
+    expect(aRemplacer(ex('souleve-terre-roumain-halteres'), [{ ...genou, comportement: 'avertir' }])).toBe(false);
   });
 
   it('sans problème déclaré, aucun avis', () => {
@@ -113,7 +113,7 @@ describe('matériel et recherche', () => {
   it('filtre mon matériel et la santé', () => {
     const sansMateriel = filtrer(EXERCICES, FILTRES_VIDES, ctx());
     expect(sansMateriel.some((e) => e.id === 'pompe')).toBe(true);
-    expect(sansMateriel.some((e) => e.id === 'goblet-squat')).toBe(false);
+    expect(sansMateriel.some((e) => e.id === 'ecarte-halteres')).toBe(false);
     const sante = filtrer(EXERCICES, { ...FILTRES_VIDES, materiel: 'tout' }, ctx([], [epaule]));
     expect(sante.some((e) => e.id === 'rowing-menton-halteres')).toBe(false);
   });
@@ -137,14 +137,20 @@ describe('programmes et remplacements', () => {
     expect(restants.length).toBeLessThan(adapte.seances[0]?.exercices.length ?? 0);
   });
 
-  it('un programme d’haltères adapté aux élastiques remplace les exercices absents', () => {
-    const programme = PROGRAMME_FOURNI.get('full-body');
-    if (!programme) throw new Error('full-body');
+  it('un programme adapté aux élastiques : chaque exercice se fait, tel quel ou en variante', () => {
+    const programme = PROGRAMME_FOURNI.get('ppl');
+    if (!programme) throw new Error('ppl');
     const c = ctx(['elastique', 'ancrage-porte']);
     const { programme: adapte, remplacements } = adapterProgramme(programme, PAR_ID, EXERCICES, c);
-    expect(remplacements.length).toBeGreaterThan(0);
-    const restants = adapte.seances.flatMap((s) => s.exercices).filter((l) => !faisable(ex(l.exerciceId), c.materiel));
+    const restants = adapte.seances.flatMap((s) => s.exercices).filter((l) => !faisableOuVariante(ex(l.exerciceId), c.materiel));
     expect(restants.length).toBe(remplacements.filter((r) => r.apres === null).length);
+  });
+
+  it('variante à faire : la première déclinaison faisable quand l’exercice ne l’est pas', () => {
+    expect(varianteAFaire(ex('pompe'), new Set())).toBeUndefined();
+    expect(varianteAFaire(ex('traction-australienne'), new Set(['halteres']))?.id).toBe('rowing-unilateral-haltere');
+    expect(varianteAFaire(ex('curl-halteres'), new Set(['elastique']))?.id).toBe('curl-elastique');
+    expect(faisableOuVariante(ex('curl-halteres'), new Set())).toBe(false);
   });
 
   it('volume hebdomadaire : 1 pour un muscle principal, 0,5 pour un secondaire', () => {
@@ -164,16 +170,16 @@ describe('programmes et remplacements', () => {
 });
 
 describe('progression', () => {
-  const ligne: ExerciceModele = { cle: 'c', exerciceId: 'goblet-squat', series: 3, repetitions: [8, 12], rir: 2, progression: 'double' };
+  const ligne: ExerciceModele = { cle: 'c', exerciceId: 'souleve-terre-roumain-halteres', series: 3, repetitions: [8, 12], rir: 2, progression: 'double' };
 
   it('double progression : charge augmentée quand toutes les séries touchent le haut', () => {
     const p = [12, 12, 12].map((r) => serie({ charge: 20, repetitions: r, rir: 2 }));
-    expect(suggerer(ligne, ex('goblet-squat'), p, 2)).toMatchObject({ charge: 22, quantite: 8 });
+    expect(suggerer(ligne, ex('souleve-terre-roumain-halteres'), p, 2)).toMatchObject({ charge: 22, quantite: 8 });
   });
 
   it('double progression : sinon une répétition de plus, même charge', () => {
     const p = [12, 10, 9].map((r) => serie({ charge: 20, repetitions: r }));
-    expect(suggerer(ligne, ex('goblet-squat'), p, 2)).toMatchObject({ charge: 20, quantite: 10, message: null });
+    expect(suggerer(ligne, ex('souleve-terre-roumain-halteres'), p, 2)).toMatchObject({ charge: 20, quantite: 10, message: null });
   });
 
   it('variante : propose l’exercice plus difficile', () => {
@@ -189,12 +195,12 @@ describe('progression', () => {
   });
 
   it('première fois : bas de la fourchette, sans charge', () => {
-    expect(suggerer(ligne, ex('goblet-squat'), [], 2)).toEqual({ quantite: 8, message: null });
+    expect(suggerer(ligne, ex('souleve-terre-roumain-halteres'), [], 2)).toEqual({ quantite: 8, message: null });
   });
 
   it('dernières séries : la séance la plus récente', () => {
     const s = [serie({ seanceId: 'x', horodatage: 1 }), serie({ seanceId: 'y', horodatage: 5 }), serie({ seanceId: 'y', horodatage: 6 })];
-    expect(dernieresSeries(s, 'goblet-squat').map((x) => x.seanceId)).toEqual(['y', 'y']);
+    expect(dernieresSeries(s, 'souleve-terre-roumain-halteres').map((x) => x.seanceId)).toEqual(['y', 'y']);
   });
 });
 
@@ -209,7 +215,7 @@ describe('échauffement et retour au calme', () => {
   });
 
   it('échauffement : général puis mobilité des articulations de la séance', () => {
-    const seance = ['goblet-squat', 'developpe-couche-halteres'].map(ex);
+    const seance = ['squat', 'ecarte-halteres'].map(ex);
     const e = composerEchauffement(seance, EXERCICES, { materiel: new Set(), sante: [] });
     expect(e.length).toBeGreaterThanOrEqual(3);
     expect(ex(e[0]?.exerciceId ?? '').type).toBe('echauffement');
@@ -221,7 +227,7 @@ describe('échauffement et retour au calme', () => {
   });
 
   it('retour au calme : des étirements des muscles travaillés', () => {
-    const r = composerRetourAuCalme([{ exercice: ex('goblet-squat'), series: 3 }, { exercice: ex('pompe'), series: 3 }], EXERCICES, { materiel: new Set(), sante: [] });
+    const r = composerRetourAuCalme([{ exercice: ex('squat'), series: 3 }, { exercice: ex('pompe'), series: 3 }], EXERCICES, { materiel: new Set(), sante: [] });
     expect(r.length).toBeGreaterThan(0);
     expect(r.every((x) => ex(x.exerciceId).type === 'etirement')).toBe(true);
   });
@@ -247,11 +253,11 @@ describe('records', () => {
 
 describe('repos et minuteur', () => {
   it('repos par défaut selon le type', () => {
-    expect(reposConseille(ex('goblet-squat'), undefined, REGLAGES_DEFAUT)).toBe(150);
+    expect(reposConseille(ex('souleve-terre-roumain-halteres'), undefined, REGLAGES_DEFAUT)).toBe(150);
     expect(reposConseille(ex('curl-halteres'), undefined, REGLAGES_DEFAUT)).toBe(90);
     expect(reposConseille(ex('planche'), undefined, REGLAGES_DEFAUT)).toBe(60);
-    expect(reposConseille(ex('goblet-squat'), { superset: 'A' }, REGLAGES_DEFAUT)).toBe(90);
-    expect(reposConseille(ex('goblet-squat'), { repos: 30 }, REGLAGES_DEFAUT)).toBe(30);
+    expect(reposConseille(ex('souleve-terre-roumain-halteres'), { superset: 'A' }, REGLAGES_DEFAUT)).toBe(90);
+    expect(reposConseille(ex('souleve-terre-roumain-halteres'), { repos: 30 }, REGLAGES_DEFAUT)).toBe(30);
   });
 
   it('heure de fin : juste après deux minutes en arrière-plan', () => {

@@ -21,7 +21,7 @@ test('retoucher un mannequin : pivot, tête, calques, vue, équipements, export'
   test.setTimeout(120_000);
   await ouvrir(page, '#profil');
   await chargerDonnees(page);
-  await ouvrir(page, '#exercices/goblet-squat');
+  await ouvrir(page, '#exercices/squat');
   const section = page.locator('section', { has: page.getByRole('heading', { name: 'Mannequin de pose' }) });
   await expect(section.getByRole('img', { name: /Mannequin de pose/ })).toBeVisible();
   await section.getByRole('button', { name: 'Retoucher le mannequin' }).click();
@@ -116,16 +116,16 @@ test('retoucher un mannequin : pivot, tête, calques, vue, équipements, export'
   const chemin = await dl.path();
   const f = JSON.parse(await import('node:fs').then((fs) => fs.readFileSync(chemin, 'utf8')));
   expect(f).toMatchObject({ application: 'fonte', type: 'mannequins-retouches', version: 1 });
-  expect(f.mannequins[0].exercice).toBe('goblet-squat');
+  expect(f.mannequins[0].exercice).toBe('squat');
   expect(f.mannequins[0].mannequin.regard).toBe(-1);
   const objets = f.mannequins[0].mannequin.objets as unknown[][];
   expect(objets.some((o) => o[0] === 'banc')).toBe(true);
-  // Le goblet squat a déjà un haltère (90°) : celui ajouté est le dernier.
+  // L’haltère ajouté est le dernier de la liste.
   expect(objets.filter((o) => o[0] === 'haltere').at(-1)?.[3]).toBe(-15);
   expect(await violationsAxe(page), 'mannequins retouchés').toEqual([]);
 
   // Revenir au mannequin d’origine, puis Annuler dans le message.
-  await ouvrir(page, '#exercices/goblet-squat');
+  await ouvrir(page, '#exercices/squat');
   await page.getByRole('button', { name: 'Retoucher le mannequin' }).click();
   await page.getByRole('button', { name: 'Revenir au mannequin d’origine' }).click();
   await expect(page.getByText('Retouché', { exact: true })).toHaveCount(0);
@@ -136,7 +136,7 @@ test('retoucher un mannequin : pivot, tête, calques, vue, équipements, export'
 test('mannequin remis debout : butée visible, alerte cliquable, ramener dans l’amplitude', async ({ page }) => {
   await ouvrir(page, '#profil');
   await chargerDonnees(page);
-  await ouvrir(page, '#exercices/curl-marteau');
+  await ouvrir(page, '#exercices/curl-halteres');
   // Chaque exercice a son mannequin (spec 012) : on le remet debout, de profil.
   await page.getByRole('button', { name: 'Retoucher le mannequin' }).click();
   const dessin = page.getByRole('application');
@@ -171,7 +171,7 @@ test('mannequin remis debout : butée visible, alerte cliquable, ramener dans l�
 test('quitter avec des changements : « Rétablir » ; revenir à l’origine retire la retouche', async ({ page }) => {
   await ouvrir(page, '#profil');
   await chargerDonnees(page);
-  await ouvrir(page, '#exercices/goblet-squat');
+  await ouvrir(page, '#exercices/squat');
   await page.getByRole('button', { name: 'Retoucher le mannequin' }).click();
   await page.getByRole('button', { name: 'Tourner la tête vers l’arrière' }).click();
   await page.getByRole('button', { name: 'Annuler', exact: true }).click();

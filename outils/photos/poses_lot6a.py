@@ -87,7 +87,7 @@ jambe(_j, 'p', _hip, (520, 702), -1, pied=90)
 jambe(_j, 'l', _hip, (516, 702), -1, pied=90)
 bras(_j, 'p', _j['epaule'], (640, 462), 1, main=88)
 bras(_j, 'l', _j['epaule'], (636, 466), 1, main=88)
-POSES_LOT['squat-echauffement'] = {'articulations': _j}
+POSES_LOT['squat'] = {'articulations': _j}
 
 # --- World's greatest stretch : grande fente, main p au sol, bras l tendu vers le plafond ---------------------------------
 _hip = (470, 598)

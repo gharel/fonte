@@ -28,8 +28,8 @@ describe('santé', () => {
 
   it('chaque règle touche au moins un exercice de la bibliothèque', () => {
     // Spec 013 : plus aucun exercice gardé ne charge la flexion ou la torsion du dos, ni l’élévation en rotation
-    // interne ; ces règles restent pour un exercice qui reviendrait.
-    const enSommeil = ['flexion-lombaire-chargee', 'torsion-chargee', 'epaule-rotation-interne-elevation'];
+    // interne ; le pistol squat, seul exercice à risque de chute, est une variante du squat. Ces règles restent pour un exercice qui reviendrait.
+    const enSommeil = ['flexion-lombaire-chargee', 'torsion-chargee', 'epaule-rotation-interne-elevation', 'chute-possible'];
     for (const p of PROBLEMES)
       for (const r of p.regles.filter((x) => !enSommeil.includes(x.etiquette))) {
         const touche = EXERCICES.some((e) => (e.contraintes as string[]).includes(r.etiquette) || (e.atouts as string[]).includes(r.etiquette));

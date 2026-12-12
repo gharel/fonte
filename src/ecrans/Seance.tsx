@@ -8,6 +8,8 @@ import { Confirmation } from '../app/Dialogue';
 import { contexte, PAR_ID, profil, seanceEnCours, series } from '../app/etat';
 import { Icone } from '../app/icones';
 import { photoExercice } from '../donnees/photos';
+import { ListeDeclinaisons } from '../app/Declinaisons';
+import { varianteAFaire } from '../domaine/materiel';
 import { aller, ancre } from '../app/routage';
 import {
   abandonner,
@@ -294,6 +296,7 @@ function BlocExercice({ s, ligne, premierDuMuscle }: { s: TSeance; ligne: LigneS
   const nbLignes = Math.max(ligne.series, travail.length);
   const repos = reposConseille(ex, ligne, profil.value.reglages);
   const remplace = ligne.remplaceDe ? PAR_ID.get(ligne.remplaceDe) : undefined;
+  const aFaire = varianteAFaire(ex, contexte.value.materiel);
   return (
     <section class="carte carte--exercice" aria-labelledby={`titre-${ligne.cle}`}>
       {photoExercice(ex.id) && (
@@ -329,6 +332,18 @@ function BlocExercice({ s, ligne, premierDuMuscle }: { s: TSeance; ligne: LigneS
           <Icone nom="echanger" />
           <span>Remplace « {remplace.nom} ».</span>
         </p>
+      )}
+      {aFaire && (
+        <p class="encart encart--info">
+          <Icone nom="echanger" />
+          <span>Avec votre matériel : {aFaire.nom}. Ses consignes sont dans les variantes ci-dessous.</span>
+        </p>
+      )}
+      {ex.declinaisons && ex.declinaisons.length > 0 && (
+        <details class="variantes-seance">
+          <summary>{pluriel(ex.declinaisons.length, 'variante')} : plus facile, plus difficile ou autre matériel</summary>
+          <ListeDeclinaisons declinaisons={ex.declinaisons} possede={contexte.value.materiel} />
+        </details>
       )}
       {sante.niveau && sante.niveau !== 'privilegier' && <EncartsSante avis={sante} compact />}
       {sugg.message && (

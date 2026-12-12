@@ -12,7 +12,7 @@ import {
   TYPES_PROGRAMME,
   type Demande,
 } from '../../src/domaine/generateur';
-import { faisable } from '../../src/domaine/materiel';
+import { faisableOuVariante } from '../../src/domaine/materiel';
 import { REGLAGES_DEFAUT, type ProblemeDeclare } from '../../src/domaine/modele';
 import { aRemplacer } from '../../src/domaine/sante';
 import type { Materiel } from '../../src/domaine/types';
@@ -134,7 +134,7 @@ describe('programme généré', () => {
           expect(ex).toBeDefined();
           if (!ex) continue;
           expect(l.series).toBe(3);
-          expect(faisable(ex, ctx.materiel), ex.id).toBe(true);
+          expect(faisableOuVariante(ex, ctx.materiel), ex.id).toBe(true);
           expect(ex.niveau).toBeLessThanOrEqual((d.niveau ?? 2) + 1);
           if (ex.type === 'force' && ex.charge === 'externe' && ex.mouvement !== 'tronc-flexion' && ex.mouvement !== 'tronc-rotation')
             expect(l.repetitions).toEqual(d.charges === 'legeres' ? [12, 20] : [6, 12]);

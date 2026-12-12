@@ -28,10 +28,9 @@ export const PART_CORPS: Readonly<Record<string, PartCorps | null>> = {
   // Tirages horizontaux : symétriques des pompes mains surélevées ou pieds surélevés [48a] [48d].
   'traction-australienne': e(0.55),
   // Squats et fentes : le corps moins les pieds et les jambes [48c] ; sur une jambe, l’autre jambe monte aussi.
-  'pistol-squat': s(0.94),
   'fente-laterale': s(0.88),
   'fente-bulgare': s(0.88),
-  'goblet-squat': s(0.88),
+  squat: s(0.88),
   // Ponts : le bassin monte, le tronc et les cuisses pivotent [48d].
   'hip-thrust-unilateral': e(0.4),
   // Mollets debout : le corps moins les pieds [48c].
@@ -51,14 +50,11 @@ export const PART_CORPS: Readonly<Record<string, PartCorps | null>> = {
 
 /** Exercices à deux haltères ou deux kettlebells : la charge saisie est celle d’une main. */
 export const DEUX_CHARGES: ReadonlySet<string> = new Set([
-  'developpe-couche-halteres',
   'ecarte-halteres',
   'shrug-halteres',
-  'developpe-militaire-debout-halteres',
   'elevations-laterales-halteres',
   'oiseau-halteres',
   'curl-halteres',
-  'curl-marteau',
   'souleve-terre-roumain-halteres',
   'marche-fermier',
 ]);

@@ -12,8 +12,8 @@ const ids = (f: Partial<Filtres>, c: Contexte = ctx()) => new Set(filtrer(EXERCI
 
 describe('facette matériel', () => {
   it('par défaut, le matériel du profil', () => {
-    expect(ids({}).has('goblet-squat')).toBe(false);
-    expect(ids({}, ctx(['halteres'])).has('goblet-squat')).toBe(true);
+    expect(ids({}).has('ecarte-halteres')).toBe(false);
+    expect(ids({}, ctx(['halteres'])).has('ecarte-halteres')).toBe(true);
   });
 
   it('« Tout » montre toute la bibliothèque', () => {
@@ -22,11 +22,11 @@ describe('facette matériel', () => {
 
   it('« Choisir » ignore le profil ; rien de choisi = sans matériel', () => {
     const choix = ids({ materiel: 'choix', materielChoisi: ['halteres'] }, ctx(['poulie']));
-    expect(choix.has('goblet-squat')).toBe(true);
+    expect(choix.has('ecarte-halteres')).toBe(true);
     expect(choix.has('traction-pronation')).toBe(false);
     const vide = ids({ materiel: 'choix', materielChoisi: [] }, ctx(['halteres']));
     expect(vide.has('pompe')).toBe(true);
-    expect(vide.has('goblet-squat')).toBe(false);
+    expect(vide.has('ecarte-halteres')).toBe(false);
   });
 });
 
@@ -34,7 +34,7 @@ describe('déclinaisons (spec 013)', () => {
   it('une déclinaison faisable montre l’exercice ; la recherche trouve son nom', () => {
     const poulie = ids({}, ctx(['poulie']));
     expect(poulie.has('kickback-haltere')).toBe(true);
-    expect(poulie.has('curl-marteau')).toBe(false);
+    expect(poulie.has('curl-poignet-haltere')).toBe(false);
     expect(ids({ materiel: 'tout', texte: 'face pull' }).has('oiseau-halteres')).toBe(true);
   });
 });

@@ -2,7 +2,7 @@
 // Volume [15] [16] [51] ; fréquence [16] [17] ; charges [18a] [18b] ; repos [19a] [19b] ; temps et supersets [23] [51] ;
 // split ou corps entier [49] ; types selon l’expérience [50].
 import { LIBELLES_MUSCLE } from './libelles';
-import { faisable, texteMateriel } from './materiel';
+import { faisable, faisableOuVariante, texteMateriel, varianteAFaire } from './materiel';
 import type { ExerciceModele, Programme, Reglages, SeanceModele } from './modele';
 import { notation } from './notation';
 import { regleParDefaut } from './progression';
@@ -223,7 +223,7 @@ function candidats(bloc: Bloc, tous: readonly Exercice[], ctx: Contexte, demande
       const cible = ex.muscles.principaux[0];
       if (!cible || !bloc.muscles.includes(cible) || !bloc.mouvements.includes(ex.mouvement)) return false;
       if (bloc.tronc ? ex.type !== 'force' && ex.type !== 'gainage' : ex.type !== 'force' || ex.mesure !== 'repetitions') return false;
-      return ex.niveau <= demande.niveau + 1 && faisable(ex, ctx.materiel) && !aRemplacer(ex, ctx.sante);
+      return ex.niveau <= demande.niveau + 1 && faisableOuVariante(ex, ctx.materiel) && !aRemplacer(ex, ctx.sante);
     })
     .map((ex) => {
       const n = notation(ex, ctx.notesPerso.get(ex.id));
@@ -495,7 +495,10 @@ export function genererProgramme(
 
   const materiel = new Set<Materiel>();
   for (const s of seances)
-    for (const l of s.lignes) for (const m of l.ex.materiel.find((c) => faisable({ ...l.ex, materiel: [c] }, ctx.materiel)) ?? []) materiel.add(m);
+    for (const l of s.lignes) {
+      const fait = varianteAFaire(l.ex, ctx.materiel) ?? l.ex;
+      for (const m of fait.materiel.find((c) => faisable({ materiel: [c] }, ctx.materiel)) ?? []) materiel.add(m);
+    }
   const [bas, haut] = FOURCHETTES[demande.charges];
   final.nom = `Sur mesure, ${LIBELLES_TYPE_PROGRAMME[demande.type].toLowerCase()}`;
   final.description = `${demande.seances} séance${demande.seances > 1 ? 's' : ''} par semaine de ${demande.minutes} minutes environ. 3 séries par exercice, de ${bas} à ${haut} répétitions (charges ${demande.charges}), autour de 10 séries par muscle et par semaine. Exercices choisis selon votre matériel, votre santé et la tier list.`;

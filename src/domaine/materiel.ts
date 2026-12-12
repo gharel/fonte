@@ -1,5 +1,5 @@
 // Matériel : libellés, et disponibilité d’un exercice selon ce que l’on possède.
-import type { Exercice, Materiel } from './types';
+import type { Declinaison, Exercice, Materiel } from './types';
 
 export const LIBELLES_MATERIEL: Record<Materiel, string> = {
   halteres: 'Haltères',
@@ -30,16 +30,29 @@ export const TOUJOURS_LA: readonly Materiel[] = ['tapis', 'chaise', 'mur'];
 
 /** Ordre et regroupement de l’écran « Matériel ». */
 export const GROUPES_MATERIEL: { titre: string; materiel: Materiel[] }[] = [
-  { titre: 'Charges', materiel: ['halteres', 'kettlebell', 'barre', 'disque'] },
-  { titre: 'Bancs et appuis', materiel: ['banc', 'banc-inclinable', 'step', 'parallettes', 'barres-dips'] },
+  { titre: 'Charges', materiel: ['halteres', 'kettlebell'] },
+  { titre: 'Bancs et appuis', materiel: ['banc', 'step', 'parallettes', 'barres-dips'] },
   { titre: 'Élastiques et poulie', materiel: ['elastique', 'mini-bande', 'ancrage-porte', 'poulie'] },
   { titre: 'Suspension', materiel: ['barre-traction', 'anneaux', 'sangles'] },
-  { titre: 'Divers', materiel: ['swiss-ball', 'rouleau'] },
 ];
 
 /** Un exercice est faisable si l’une de ses combinaisons de matériel est complète. */
 export function faisable(ex: Pick<Exercice, 'materiel'>, possede: ReadonlySet<Materiel>): boolean {
   return ex.materiel.some((combo) => combo.every((m) => TOUJOURS_LA.includes(m) || possede.has(m)));
+}
+
+/**
+ * La déclinaison à faire quand l’exercice lui-même ne l’est pas avec ce matériel : la première faisable.
+ * undefined si l’exercice est faisable tel quel, ou si rien ne l’est.
+ */
+export function varianteAFaire(ex: Pick<Exercice, 'materiel' | 'declinaisons'>, possede: ReadonlySet<Materiel>): Declinaison | undefined {
+  if (faisable(ex, possede)) return undefined;
+  return (ex.declinaisons ?? []).find((d) => faisable(d, possede));
+}
+
+/** Faisable tel quel ou par l’une de ses déclinaisons : les programmes proposent alors la déclinaison. */
+export function faisableOuVariante(ex: Pick<Exercice, 'materiel' | 'declinaisons'>, possede: ReadonlySet<Materiel>): boolean {
+  return faisable(ex, possede) || varianteAFaire(ex, possede) !== undefined;
 }
 
 /** Combinaison en clair : « Haltères et banc plat ». */

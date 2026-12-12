@@ -7,7 +7,8 @@ import { SectionMannequin } from '../app/SectionMannequin';
 import { ancre } from '../app/routage';
 import { records } from '../domaine/force';
 import { LIBELLES_ATOUT, LIBELLES_CONTRAINTE, LIBELLES_MOUVEMENT, LIBELLES_MUSCLE, LIBELLES_NIVEAU_EXERCICE, LIBELLES_TYPE, SENS_TIER } from '../domaine/libelles';
-import { faisable, texteMateriel } from '../domaine/materiel';
+import { faisableOuVariante, texteMateriel } from '../domaine/materiel';
+import { ListeDeclinaisons } from '../app/Declinaisons';
 import { CRITERES, LIBELLES_CRITERES, notation, score, tierDe } from '../domaine/notation';
 import { reposConseille } from '../domaine/repos';
 import { avisSante } from '../domaine/sante';
@@ -187,7 +188,7 @@ function Historique({ ex }: { ex: Exercice }) {
 export function FicheExercice({ ex }: { ex: Exercice }) {
   const sante = avisSante(ex, profil.value.sante);
   const repos = reposConseille(ex, undefined, profil.value.reglages);
-  const possede = faisable(ex, contexte.value.materiel);
+  const possede = faisableOuVariante(ex, contexte.value.materiel);
   const unite = ex.mesure === 'duree' ? 's' : 'répétitions';
   return (
     <article class="vue">
@@ -242,21 +243,9 @@ export function FicheExercice({ ex }: { ex: Exercice }) {
           </section>
           {ex.declinaisons && ex.declinaisons.length > 0 && (
             <section class="carte" aria-labelledby="titre-declinaisons">
-              <h2 id="titre-declinaisons">Déclinaisons</h2>
-              <p class="ui-note">Le même travail avec un autre matériel.</p>
-              {ex.declinaisons.map((d) => (
-                <details key={d.id} class="declinaison">
-                  <summary>
-                    <span class="declinaison__nom">{d.nom}</span>
-                    <span class="ui-note">{d.materiel.map(texteMateriel).join(' ou ')}</span>
-                  </summary>
-                  <ol class="consignes">
-                    {d.consignes.map((c) => (
-                      <li key={c}>{c}</li>
-                    ))}
-                  </ol>
-                </details>
-              ))}
+              <h2 id="titre-declinaisons">Variantes</h2>
+              <p class="ui-note">Le même geste, plus facile, plus difficile ou avec un autre matériel.</p>
+              <ListeDeclinaisons declinaisons={ex.declinaisons} possede={contexte.value.materiel} />
             </section>
           )}
           <SectionMannequin ex={ex} />
@@ -264,7 +253,7 @@ export function FicheExercice({ ex }: { ex: Exercice }) {
             <h2 id="titre-variantes">Progression</h2>
             <Variantes titre="Plus facile" ids={ex.plusFacile} />
             <Variantes titre="Plus difficile" ids={ex.plusDifficile} />
-            {ex.plusFacile.length + ex.plusDifficile.length === 0 && <p class="ui-note">Pas de variante répertoriée.</p>}
+            {ex.plusFacile.length + ex.plusDifficile.length === 0 && <p class="ui-note">Pas d’autre exercice répertorié.</p>}
           </section>
         </div>
         <div class="empile" style={{ gap: '20px' }}>

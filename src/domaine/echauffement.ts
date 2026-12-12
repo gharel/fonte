@@ -41,7 +41,7 @@ const milieu = ([a, b]: readonly [number, number]) => Math.round((a + b) / 2);
 /** Activité générale (2 min), puis mobilité des articulations de la séance (4 mouvements au plus) : 5 à 8 min. */
 export function composerEchauffement(seance: readonly Exercice[], bibliotheque: readonly Exercice[], c: Choix): ElementGuide[] {
   const elements: ElementGuide[] = [];
-  const general = ['jumping-jack', 'montees-genoux', 'marche-rapide-sur-place']
+  const general = ['jumping-jack', 'montees-genoux']
     .map((id) => bibliotheque.find((e) => e.id === id))
     .find((e): e is Exercice => e !== undefined && convient(e, c));
   if (general) elements.push({ exerciceId: general.id, quantite: general.mesure === 'duree' ? 120 : milieu(general.repetitions) });

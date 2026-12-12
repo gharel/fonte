@@ -6,7 +6,7 @@ import type { Serie } from '../../src/domaine/modele';
 const J = 86_400_000;
 const T = 100 * J;
 const serie = (seanceId: string, jour: number, charge: number, faite = true): Serie => ({
-  id: `${seanceId}-${charge}-${jour}`, seanceId, cle: 'a', exerciceId: 'goblet-squat', ordre: 0, type: 'travail' as Serie['type'], charge, repetitions: 8, faite, horodatage: T - jour * J,
+  id: `${seanceId}-${charge}-${jour}`, seanceId, cle: 'a', exerciceId: 'squat', ordre: 0, type: 'travail' as Serie['type'], charge, repetitions: 8, faite, horodatage: T - jour * J,
 });
 
 describe('chiffres clés', () => {

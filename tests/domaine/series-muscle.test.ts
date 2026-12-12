@@ -48,10 +48,10 @@ describe('séries par muscle', () => {
   it('moyenne sur 4 semaines pleines, échauffements et séries non faites ignorés', () => {
     // Développé couché aux haltères : 3 séries deux fois par semaine pendant 4 semaines, plus un historique plus ancien.
     const s = [
-      ...series('developpe-couche-halteres', [1, 4, 8, 11, 15, 18, 22, 25], 3),
-      ...series('developpe-couche-halteres', [40], 3),
-      serie('developpe-couche-halteres', 2, { type: 'echauffement' }),
-      serie('developpe-couche-halteres', 2, { faite: false }),
+      ...series('pompe', [1, 4, 8, 11, 15, 18, 22, 25], 3),
+      ...series('pompe', [40], 3),
+      serie('pompe', 2, { type: 'echauffement' }),
+      serie('pompe', 2, { faite: false }),
     ];
     const b = bilanSeriesMuscles(s, PAR_ID, undefined, maintenant);
     expect(b.semaines).toBe(4);
@@ -62,20 +62,20 @@ describe('séries par muscle', () => {
   });
 
   it('historique plus court : moyenne sur les semaines écoulées, une au moins', () => {
-    const deux = bilanSeriesMuscles(series('goblet-squat', [0, 3, 7, 10, 13], 3), PAR_ID, undefined, maintenant);
+    const deux = bilanSeriesMuscles(series('squat', [0, 3, 7, 10, 13], 3), PAR_ID, undefined, maintenant);
     expect(deux.semaines).toBe(2);
     expect(deux.lignes.find((l) => l.muscle === 'quadriceps')?.fait).toBe(7.5);
-    const un = bilanSeriesMuscles(series('goblet-squat', [0], 3), PAR_ID, undefined, maintenant);
+    const un = bilanSeriesMuscles(series('squat', [0], 3), PAR_ID, undefined, maintenant);
     expect(un.semaines).toBe(1);
   });
 
   it('prévu tiré du programme actif ; diagnostic séances manquées ou programme trop léger', () => {
     // Une série ancienne : l’historique couvre 4 semaines pleines.
-    const s = [...series('developpe-couche-halteres', [1, 8, 15, 22], 3), serie('developpe-couche-halteres', 40)];
+    const s = [...series('pompe', [1, 8, 15, 22], 3), serie('pompe', 40)];
     const p = programme(
       [
-        ['developpe-couche-halteres', 5],
-        ['curl-marteau', 2],
+        ['pompe', 5],
+        ['curl-halteres', 2],
       ],
       2,
     );
@@ -89,7 +89,7 @@ describe('séries par muscle', () => {
   });
 
   it('à la cible à une série près ; tri du plus loin de sa cible au plus proche', () => {
-    const s = [...series('developpe-couche-halteres', [1, 4, 8, 11, 15, 18, 22, 25], 5), serie('developpe-couche-halteres', 40)]; // 10 par semaine
+    const s = [...series('pompe', [1, 4, 8, 11, 15, 18, 22, 25], 5), serie('pompe', 40)]; // 10 par semaine
     const b = bilanSeriesMuscles(s, PAR_ID, undefined, maintenant);
     expect(b.lignes.find((l) => l.muscle === 'pectoraux')).toMatchObject({ fait: 10, atteint: true, diagnostic: 'ok' });
     expect(b.lignes.map((l) => l.muscle).sort()).toEqual([...CIBLES_VOLUME.keys()].sort());
@@ -99,7 +99,7 @@ describe('séries par muscle', () => {
   });
 
   it('rien de fait : aucun muscle à la cible, bilan vide', () => {
-    const b = bilanSeriesMuscles([serie('goblet-squat', 60)], PAR_ID, undefined, maintenant);
+    const b = bilanSeriesMuscles([serie('squat', 60)], PAR_ID, undefined, maintenant);
     expect(b.vide).toBe(true);
     expect(b.aLaCible).toBe(0);
   });

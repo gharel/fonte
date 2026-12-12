@@ -127,7 +127,7 @@ test('exercices : choisir un matériel absent du profil', async ({ page }) => {
 test('fiche : les déclinaisons poulie et élastique (spec 013)', async ({ page }) => {
   await chargerDonnees(page);
   await ouvrir(page, '#exercices/oiseau-halteres');
-  await expect(page.getByRole('heading', { name: 'Déclinaisons' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Variantes', exact: true })).toBeVisible();
   await page.getByText('Face pull à la poulie', { exact: true }).click();
   await expect(page.locator('details.declinaison[open] ol li').first()).toBeVisible();
 });
@@ -192,10 +192,10 @@ test('tout effacer : retour à l’accueil', async ({ page }) => {
 
 test('fiche exercice : lien pour proposer une correction sur GitHub', async ({ page }) => {
   await chargerDonnees(page);
-  await ouvrir(page, '#exercices/goblet-squat');
+  await ouvrir(page, '#exercices/squat');
   const lien = page.getByRole('link', { name: 'Proposer une correction sur GitHub' });
   await expect(lien).toHaveAttribute('href', /^https:\/\/github\.com\/gharel\/fonte\/issues\/new\?title=Correction/);
-  await expect(lien).toHaveAttribute('href', /goblet-squat/);
+  await expect(lien).toHaveAttribute('href', /squat/);
 });
 
 test('fiche : carte du corps, zone approchée nommée et échauffement avec muscles principaux', async ({ page }) => {

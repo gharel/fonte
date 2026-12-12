@@ -29,7 +29,7 @@ export const ECRANS = [
   { ancre: '#progres', titre: 'Progrès' },
   { ancre: '#progres/statistiques', titre: 'Progrès' },
   { ancre: '#programmes/sur-mesure', titre: 'Programme sur mesure' },
-  { ancre: '#progres/exercice/developpe-couche-halteres', titre: /Développé couché/ },
+  { ancre: '#progres/exercice/pompe', titre: /Pompe/ },
   { ancre: '#progres/seance/seance-4', titre: /.+/ },
   { ancre: '#profil', titre: 'Profil' },
   { ancre: '#profil/sante', titre: 'Santé' },
@@ -49,6 +49,8 @@ export const TAILLES = [
 export async function ouvrir(page: Page, ancre = ''): Promise<void> {
   await page.goto(`./${ancre}`);
   await expect(page.locator('main h1')).toHaveCount(1);
+  // L’écran de lancement disparaît en fondu (300 ms) : axe le lirait à demi transparent.
+  await expect(page.locator('#lancement')).toHaveCount(0);
 }
 
 /** Charge six semaines de données par l’import de sauvegarde (le chemin de l’utilisateur). */

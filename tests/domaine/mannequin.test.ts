@@ -83,7 +83,7 @@ describe('mannequins de poses.py dans l’appli', () => {
 });
 
 describe('gestes', () => {
-  const m = TOUS['goblet-squat'] ?? debout();
+  const m = TOUS['squat'] ?? debout();
 
   it('chaque geste garde les longueurs', () => {
     const l0 = longueurs(m);
@@ -189,17 +189,17 @@ describe('calques, vues, accessoires', () => {
 
 describe('fichier des mannequins retouchés', () => {
   it('s’exporte, se relit, refuse un autre fichier', () => {
-    const r = [{ exerciceId: 'goblet-squat', mannequin: debout(), date: '2026-12-08T00:00:00.000Z' }];
+    const r = [{ exerciceId: 'squat', mannequin: debout(), date: '2026-12-08T00:00:00.000Z' }];
     const f = fichierMannequins(r, (id) => PAR_ID.get(id)?.nom ?? id);
     expect(f).toMatchObject({ application: 'fonte', type: 'mannequins-retouches', version: 1 });
-    expect(f.mannequins[0]?.nom).toBe(PAR_ID.get('goblet-squat')?.nom);
+    expect(f.mannequins[0]?.nom).toBe(PAR_ID.get('squat')?.nom);
     expect(lireFichierMannequins(JSON.stringify(f), new Set(PAR_ID.keys()))).toEqual(r);
     expect(lireFichierMannequins(JSON.stringify(f), new Set())).toEqual([]);
     expect(() => lireFichierMannequins('{"application":"acro"}', new Set())).toThrow();
   });
   it('la sauvegarde complète garde les mannequins et refuse un mannequin abîmé', () => {
     const base = { format: 1, application: 'fonte', exporteLe: '', profil: { id: 'profil', materiel: [], sante: [] }, programmes: [], seances: [], series: [], notesPerso: [] };
-    const ok = lireSauvegarde({ ...base, mannequins: [{ exerciceId: 'goblet-squat', mannequin: debout(), date: 'x' }] });
+    const ok = lireSauvegarde({ ...base, mannequins: [{ exerciceId: 'squat', mannequin: debout(), date: 'x' }] });
     expect(ok.ok && ok.donnees.mannequins).toHaveLength(1);
     expect(lireSauvegarde(base).ok).toBe(true);
     expect(lireSauvegarde({ ...base, mannequins: [{ exerciceId: 'x', mannequin: {}, date: 'x' }] }).ok).toBe(false);

@@ -8,7 +8,7 @@ import { Icone } from '../app/icones';
 import { aller, ancre } from '../app/routage';
 import { demarrerDuProgramme } from '../app/seance-etat';
 import { LIBELLES_MUSCLE, LIBELLES_NIVEAU_EXERCICE } from '../domaine/libelles';
-import { faisable } from '../domaine/materiel';
+import { faisableOuVariante, varianteAFaire } from '../domaine/materiel';
 import { notation, ORDRE_TIERS } from '../domaine/notation';
 import type { Tier } from '../domaine/types';
 import { photoExercice, vignetteExercice } from '../donnees/photos';
@@ -192,7 +192,8 @@ function Volume({ p }: { p: Programme }) {
 export function LigneModele({ l }: { l: ExerciceModele }) {
   const ex = PAR_ID.get(l.exerciceId);
   if (!ex) return null;
-  const absent = !faisable(ex, contexte.value.materiel);
+  const absent = !faisableOuVariante(ex, contexte.value.materiel);
+  const variante = varianteAFaire(ex, contexte.value.materiel);
   const sante = avisSante(ex, profil.value.sante).niveau;
   const unite = ex.mesure === 'duree' ? 's' : '';
   return (
@@ -211,6 +212,7 @@ export function LigneModele({ l }: { l: ExerciceModele }) {
             {ex.unilateral ? ' par côté' : ''}
             {l.repos !== undefined && l.repos > 0 ? ` · repos ${duree(l.repos)}` : ''}
             {absent ? ' · matériel absent' : ''}
+            {variante ? ` · en variante : ${variante.nom}` : ex.declinaisons?.length ? ` · ${pluriel(ex.declinaisons.length, 'variante')}` : ''}
           </span>
           {sante && sante !== 'privilegier' && <PastilleSante niveau={sante} />}
         </span>

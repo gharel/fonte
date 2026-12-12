@@ -67,18 +67,18 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
     id: 'full-body',
     nom: 'Full body, 45 minutes',
     description:
-      'Tout le corps en une séance de 45 minutes, deux ou trois fois par semaine : des exercices bien notés de la tier list (S à B) aux haltères, sans banc, enchaînés par deux. 3 séries par exercice, lourdes (6 à 12 répétitions) pour les mouvements de base, légères (12 à 20) pour l’isolation ; à trois séances, chaque grand muscle reçoit autour de 10 séries par semaine.',
+      'Tout le corps en une séance de 45 minutes, deux ou trois fois par semaine : des exercices bien notés de la tier list (S à B), au poids du corps ou en variante aux haltères, sans banc, enchaînés par deux. 3 séries par exercice, lourdes (6 à 12 répétitions) pour les mouvements de base, légères (12 à 20) pour l’isolation ; à trois séances, chaque grand muscle reçoit autour de 10 séries par semaine.',
     origine: 'fourni',
     parSemaine: 3,
     duree: 45,
     niveau: 1,
-    materielTexte: 'Haltères',
+    materielTexte: 'Haltères, ou barre de traction',
     sources: ['15', '16', '17', '18a', '23'],
     seances: [
       seance('full-body', 'fb', 'Full body 45 minutes', [
-        ['goblet-squat', 3, ...L, { superset: 'A' }],
-        ['rowing-unilateral-haltere', 3, ...L, { superset: 'A' }],
-        ['developpe-couche-halteres', 3, ...L, { superset: 'B' }],
+        ['squat', 3, ...G, { superset: 'A' }],
+        ['traction-australienne', 3, ...L, { superset: 'A' }],
+        ['pompe', 3, ...L, { superset: 'B' }],
         ['souleve-terre-roumain-halteres', 3, ...L, { superset: 'B' }],
         ['extension-triceps-nuque-haltere', 3, ...G, { superset: 'C' }],
         ['curl-halteres', 3, ...G, { superset: 'C' }],
@@ -89,22 +89,22 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
     id: 'half-body',
     nom: 'Half body, haut et bas, 30 minutes',
     description:
-      'Deux séances de 30 minutes, haut du corps puis bas du corps, à alterner quatre fois par semaine : chaque muscle est travaillé deux fois. Exercices S à B de la tier list aux haltères, sans banc, 3 séries, en supersets de muscles différents.',
+      'Deux séances de 30 minutes, haut du corps puis bas du corps, à alterner quatre fois par semaine : chaque muscle est travaillé deux fois. Exercices S à B de la tier list, au poids du corps ou en variante aux haltères, sans banc, 3 séries, en supersets de muscles différents.',
     origine: 'fourni',
     parSemaine: 4,
     duree: 30,
     niveau: 1,
-    materielTexte: 'Haltères',
+    materielTexte: 'Haltères, ou barre de traction',
     sources: ['15', '16', '18a', '23', '50'],
     seances: [
       seance('half-body', 'hb-haut', 'Half body haut', [
-        ['developpe-couche-halteres', 3, ...L, { superset: 'A' }],
-        ['rowing-unilateral-haltere', 3, ...L, { superset: 'A' }],
+        ['pompe', 3, ...L, { superset: 'A' }],
+        ['traction-australienne', 3, ...L, { superset: 'A' }],
         ['extension-triceps-nuque-haltere', 3, ...G, { superset: 'B' }],
         ['curl-halteres', 3, ...G, { superset: 'B' }],
       ]),
       seance('half-body', 'hb-bas', 'Half body bas', [
-        ['goblet-squat', 3, ...L, { superset: 'A' }],
+        ['squat', 3, ...G, { superset: 'A' }],
         ['mollets-marche', 3, ...G, { superset: 'A' }],
         ['souleve-terre-roumain-halteres', 3, ...L, { superset: 'B' }],
         ['dead-bug', 3, 8, 12, { superset: 'B' }],
@@ -124,7 +124,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
     sources: ['15', '16', '18a', '23', '50'],
     seances: [
       seance('ppl', 'ppl-push', 'Push', [
-        ['developpe-couche-halteres', 3, ...L, { superset: 'A' }],
+        ['pompe', 3, ...L, { superset: 'A' }],
         ['oiseau-halteres', 3, ...G, { superset: 'A' }],
         ['extension-triceps-nuque-haltere', 3, ...G, { superset: 'B' }],
         ['ecarte-halteres', 3, ...G, { superset: 'B' }],
@@ -132,7 +132,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
       seance('ppl', 'ppl-pull', 'Pull', [
         ['traction-pronation', 3, ...L, { superset: 'A' }],
         ['dead-bug', 3, 8, 12, { superset: 'A' }],
-        ['rowing-unilateral-haltere', 3, ...L, { superset: 'B' }],
+        ['traction-australienne', 3, ...L, { superset: 'B' }],
         ['elevations-laterales-halteres', 3, ...G, { superset: 'B' }],
       ]),
       seance('ppl', 'ppl-legs', 'Legs', [
@@ -147,7 +147,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
     id: 'calisthenie',
     nom: 'Calisthénie, 45 minutes',
     description:
-      'Deux séances de 45 minutes au poids du corps, A et B en alternance, trois fois par semaine : tractions et dips, pompes, fentes et squats sur une jambe, en supersets tirer et jambes ou pousser. Pour qui fait déjà quelques tractions ; 3 séries de 6 à 12, et une déclinaison plus difficile (dans la fiche de l’exercice) quand les trois séries atteignent 12.',
+      'Deux séances de 45 minutes au poids du corps, A et B en alternance, trois fois par semaine : tractions et dips, pompes, fentes et squats, en supersets tirer et jambes ou pousser. Pour qui fait déjà quelques tractions ; 3 séries de 6 à 12, et une déclinaison plus difficile (dans la fiche de l’exercice) quand les trois séries atteignent 12.',
     origine: 'fourni',
     parSemaine: 3,
     duree: 45,
@@ -166,7 +166,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
       ]),
       seance('calisthenie', 'cal-b', 'Calisthénie B', [
         ['traction-pronation', 3, ...L, { superset: 'A', repos: 90 }],
-        ['pistol-squat', 3, ...L, { superset: 'A', repos: 90 }],
+        ['squat', 3, ...L, { superset: 'A', repos: 90 }],
         ['pompe', 3, ...L, { superset: 'B', repos: 90 }],
         ['nordic-inverse', 3, ...L, { superset: 'B', repos: 90 }],
         ['traction-australienne', 3, ...L, { superset: 'C', repos: 90 }],
@@ -197,12 +197,10 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
           ['worlds-greatest-stretch', 1, 4, 6, { repos: 0 }],
           ['cercles-hanches', 1, 6, 8, { repos: 0 }],
           ['hanches-90-90', 1, 5, 8, { repos: 0 }],
-          ['livre-ouvert', 1, 6, 10, { repos: 0 }],
-          ['genou-au-mur', 1, 8, 12, { repos: 0 }],
+          ['etirement-mollets-mur', 1, 30, 45, { repos: 0 }],
           ['glissements-muraux', 1, 8, 12, { repos: 0 }],
-          ['squat-profond-tenu', 1, 30, 60, { repos: 0 }],
           ['etirement-psoas-fente', 1, 30, 45, { repos: 0 }],
-          ['etirement-pigeon', 1, 30, 45, { repos: 0 }],
+          ['etirement-fessiers-figure-4', 1, 30, 45, { repos: 0 }],
           ['etirement-pectoraux-porte', 1, 30, 45, { repos: 0 }],
         ],
         { echauffement: 'aucun', etirements: 'aucun' },

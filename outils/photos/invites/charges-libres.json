@@ -1,9 +1,4 @@
 {
-  "developpe-couche-halteres": {
-    "pose": "performing a dumbbell floor press at the bottom position: lying on his back on a black exercise mat, knees bent and feet flat, the backs of the upper arms lightly touching the mat about 45 degrees from the torso, forearms vertical, a hex dumbbell in each hand with palms facing each other, wrists straight",
-    "vue": "profil",
-    "mannequin": true
-  },
   "ecarte-halteres": {
     "pose": "performing a dumbbell floor fly at the top position: lying on his back on a black exercise mat on the floor, knees bent, feet flat, both arms extended above the chest with elbows slightly bent, a hex dumbbell in each hand, no bench",
     "vue": "profil",
@@ -14,18 +9,8 @@
     "vue": "profil",
     "mannequin": true
   },
-  "rowing-unilateral-haltere": {
-    "pose": "performing a standing one-arm dumbbell row at the top of the pull, seen exactly from the side: staggered stance, knees bent, flat back leaning forward at 45 degrees, free hand resting on the front thigh, the working elbow pulled up behind the torso, the hex dumbbell at the lower ribs, no bench",
-    "vue": "profil",
-    "mannequin": true
-  },
   "shrug-halteres": {
     "pose": "performing a dumbbell shrug at the top position: standing upright facing the camera, a hex dumbbell in each hand hanging at his sides with straight arms, shoulders lifted straight up toward the ears, neck long, head facing forward",
-    "vue": "face",
-    "mannequin": true
-  },
-  "developpe-militaire-debout-halteres": {
-    "pose": "performing a standing dumbbell shoulder press at the bottom position: standing with feet hip-width apart, glutes and abs tight, a hex dumbbell in each hand at ear height on each side of the head, elbows out to the sides and slightly forward, forearms vertical, palms facing forward",
     "vue": "face",
     "mannequin": true
   },
@@ -47,10 +32,6 @@
     "pose": "performing a standing dumbbell biceps curl at the top position: standing upright with feet hip-width apart, elbows pinned against the sides of the ribs, a hex dumbbell in each hand curled up toward the shoulders with palms facing up, forearms almost vertical, torso still",
     "vue": "profil"
   },
-  "curl-marteau": {
-    "pose": "performing a dumbbell hammer curl at the top position: standing upright, elbows pinned against the ribs, a hex dumbbell in each hand held vertically like a hammer with the handles pointing forward and the palms facing each other, thumbs on top, forearms almost vertical, wrists straight",
-    "vue": "trois-quarts"
-  },
   "extension-triceps-nuque-haltere": {
     "pose": "performing a standing overhead dumbbell triceps extension at the bottom stretched position: standing tall, BOTH hands together holding one single hex dumbbell behind his head by its top plate, both elbows pointing straight up at the ceiling beside his ears, both forearms folded down so the dumbbell hangs vertically behind his neck",
     "vue": "profil",
@@ -63,11 +44,6 @@
   },
   "extension-poignet-excentrique": {
     "pose": "performing a standing eccentric wrist extension at a table, seen exactly from the side: leaning forward, forearm resting flat on a black table, palm down, the wrist past the table edge bent down holding a light hex dumbbell, other hand resting on the table",
-    "vue": "profil",
-    "mannequin": true
-  },
-  "goblet-squat": {
-    "pose": "performing a goblet squat at the very bottom of a deep squat: hips lower than the knees, thighs below parallel, holding one hex dumbbell vertically right against his upper chest with both hands cupped under the top plate, elbows down inside the knees, heels flat, torso upright with a flat back",
     "vue": "profil",
     "mannequin": true
   },
