@@ -182,3 +182,45 @@ _j = _penche(500)
 _j = _penche(500 + (_MUR + 4) - _j['main_p'][0])
 POSES_LOT['elevation-laterale-penchee-haltere'] = {
     'vue': 'face', 'derriere': [('mur', _MUR, 'g')], 'devant': [('haltere-bout', _j['main_l'][0] + 6, _j['main_l'][1] - 2)], 'articulations': _j}
+
+# --- Repasse du 13 décembre 2026 : schémas alignés sur les consignes et sur les photos -------------------------------------
+# Rotation externe allongé : sur le côté, de face ; bras du dessus plié à 90 degrés, haut du bras le long du flanc,
+# coude posé sur la taille dans l'alignement du tronc (jamais devant le ventre), avant-bras dressé vers le plafond (fin du mouvement), haltère léger dans la main.
+_j = dict(_BASE['rotation-externe-allonge-haltere']['articulations'])
+_co = d(_j['epaule_p'], -93, 96)  # sur la ligne du flanc, pas sur le ventre
+_po = d(_co, 180, 80)
+_j |= {'coude_p': _co, 'poignet_p': _po, 'main_p': d(_po, 180, 30)}
+POSES_LOT['rotation-externe-allonge-haltere'] = {
+    'vue': 'face', 'derriere': [('tapis', 110, 960, SOL_T)], 'devant': [('haltere', _j['main_p'][0], _j['main_p'][1] - 10, 0)],
+    'largeur': 96, 'articulations': _j}
+
+# Glissements muraux, de face : dos au mur (le fond), bras en chandelier plaqués au mur, coudes à hauteur d'épaules.
+_j = face(cx=500, hy=444, bp=(-92, 180), bl=(92, 180), jp=(-3, -1), jl=(3, 1))
+POSES_LOT['glissements-muraux'] = {'vue': 'face', 'articulations': _j}
+
+# Balanciers de jambe, comme la photo : dos au mur, mains posées derrière soi sur le mur (bras tendus vers le bas, épaules sans excès), jambe proche balancée
+# loin devant, genou presque tendu, jambe d'appui droite.
+_h = (480, 446)
+_j = tronc(_h, d(_h, 178, 150), tete=172)
+_e = _j['epaule']
+_j = bras(_j, 'l', _e, d(_e, -52, 170), d(_e, -54, 206), s=1)
+_j = bras(_j, 'p', _e, d(_e, -48, 170), d(_e, -50, 206), s=1)
+_j = jambe(_j, 'p', _h, d(_h, 72, 255), d(_h, 76, 300), s=-1)
+_j = jambe(_j, 'l', _h, (_h[0] - 2, 698), (_h[0] + 44, 708), s=-1)
+POSES_LOT['balanciers-jambes-avant'] = {'derriere': [('mur', round(min(_j['main_l'][0], _j['main_p'][0])) - 4, 'g')], 'articulations': _j}
+
+# Cercles de hanche, de face comme la photo : mur à gauche, main droite (côté p) posée dessus, genou gauche levé
+# et ouvert vers l'extérieur, main gauche sur la hanche.
+_j = face(cx=520, hy=446, bp=(-80, -80), bl=(30, -40), jp=(0, 0), jl=(66, 2))
+_j |= {'genou_l': (658, 502), 'cheville_l': (664, 630), 'pied_l': (680, 644)}
+POSES_LOT['cercles-hanches'] = {'vue': 'face', 'derriere': [('mur', round(_j['main_p'][0]) - 4, 'g')], 'articulations': _j}
+
+# Curl aux haltères, de face comme la photo : coudes au corps, les deux haltères montés près des épaules.
+_j = face(cx=500, hy=444, bp=(-7, 205, 200), bl=(7, 155, 160), jp=(-3, -1), jl=(3, 1))
+POSES_LOT['curl-halteres'] = {
+    'vue': 'face', 'devant': [('haltere', _j['main_p'][0], _j['main_p'][1], 0), ('haltere', _j['main_l'][0], _j['main_l'][1], 0)],
+    'articulations': _j}
+
+# Vues de dessus : tout le fond est le sol (sinon le tapis semble flotter devant le mur).
+for _id in ('rotation-lombaire-allonge', 'livre-ouvert'):
+    POSES_LOT[_id] = {**_BASE[_id], 'sol': True}

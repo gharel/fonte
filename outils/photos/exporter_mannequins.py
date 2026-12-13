@@ -57,6 +57,8 @@ def exporter() -> dict:
         m = {'vue': p.get('vue', 'profil'), 'avant': AVANT.get(id_, _avant(p['articulations'])), 'articulations': j, 'objets': objets, 'ordre': ordre}
         if 'largeur' in p:
             m['largeur'] = p['largeur']
+        if p.get('sol'):
+            m['sol'] = True
         sortie[id_] = m
     return sortie
 

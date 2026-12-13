@@ -151,9 +151,9 @@ export function Scene({ m, vb = [0, 0, LARGEUR, HAUTEUR] }: { m: Mannequin; vb?:
   return (
     <>
       {/* Mur et sol limités au cadre affiché. */}
-      <rect x={vb[0]} y={vb[1]} width={vb[2]} height={vb[3]} fill={MUR} />
-      <rect x={vb[0]} y={HORIZON} width={vb[2]} height={Math.max(vb[1] + vb[3] - HORIZON, 0)} fill={SOLC} />
-      <ellipse cx={(Math.min(...xs) + Math.max(...xs)) / 2} cy="718" rx={(Math.max(...xs) - Math.min(...xs)) / 2 + 20} ry="12" fill="rgb(150 150 146)" opacity=".35" />
+      <rect x={vb[0]} y={vb[1]} width={vb[2]} height={vb[3]} fill={m.sol ? SOLC : MUR} />
+      {!m.sol && <rect x={vb[0]} y={HORIZON} width={vb[2]} height={Math.max(vb[1] + vb[3] - HORIZON, 0)} fill={SOLC} />}
+      {!m.sol && <ellipse cx={(Math.min(...xs) + Math.max(...xs)) / 2} cy="718" rx={(Math.max(...xs) - Math.min(...xs)) / 2 + 20} ry="12" fill="rgb(150 150 146)" opacity=".35" />}
       {m.ordre.map((c) => <g key={c}>{calque(m, c)}</g>)}
     </>
   );

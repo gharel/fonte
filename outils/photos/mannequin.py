@@ -177,12 +177,14 @@ def _buste(d, pose, j):
 def dessiner(pose: dict, sortie: Path) -> Path:
     im = Image.new('RGB', (W, H), MUR)
     d = ImageDraw.Draw(im)
-    d.rectangle([0, HORIZON, W, H], fill=SOL)
+    # Vue de dessus (« sol ») : tout le fond est le sol, sans ombre portée.
+    d.rectangle([0, 0 if pose.get('sol') else HORIZON, W, H], fill=SOL)
     j = {k: tuple(v) for k, v in pose['articulations'].items()}
-    ombre = Image.new('L', (W, H), 0)
-    xs = [p[0] for p in j.values()]
-    ImageDraw.Draw(ombre).ellipse([min(xs) - 20, 706, max(xs) + 20, 730], fill=70)
-    im.paste((150, 150, 146), (0, 0), ombre.filter(ImageFilter.GaussianBlur(10)))
+    if not pose.get('sol'):
+        ombre = Image.new('L', (W, H), 0)
+        xs = [p[0] for p in j.values()]
+        ImageDraw.Draw(ombre).ellipse([min(xs) - 20, 706, max(xs) + 20, 730], fill=70)
+        im.paste((150, 150, 146), (0, 0), ombre.filter(ImageFilter.GaussianBlur(10)))
     # Mannequin retouché dans l'appli (spec 012) : accessoires et parties dans l'ordre des calques.
     ordre = pose.get('ordre') or ([f'o:{i}' for i in range(len(pose.get('derriere', [])))] + ['bras_l', 'jambe_l', 'buste', 'jambe_p', 'bras_p']
                                   + [f'o:{len(pose.get("derriere", [])) + i}' for i in range(len(pose.get('devant', [])))])

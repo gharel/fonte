@@ -48,6 +48,8 @@ export interface Mannequin {
   ordre: Calque[];
   /** Largeur du buste de profil (84 par défaut). */
   largeur?: number;
+  /** Vu de dessus : tout le fond est le sol, sans ombre. */
+  sol?: true;
 }
 
 const RAD = Math.PI / 180;

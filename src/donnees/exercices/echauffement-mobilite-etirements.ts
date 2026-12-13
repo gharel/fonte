@@ -193,7 +193,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     charge: 'aucune',
     repetitions: [10, 15],
     consignes: [
-      'Tenez-vous debout de profil, une main posée sur un mur ou un meuble pour l’équilibre.',
+      'Tenez-vous debout, une main ou les deux posées sur un mur ou un meuble pour l’équilibre.',
       'Balancez la jambe libre d’avant en arrière, genou presque tendu, d’abord petit, puis plus ample.',
       'Gardez le buste droit et le bassin stable.',
       'Faites toutes les répétitions d’un côté, puis changez de jambe.',

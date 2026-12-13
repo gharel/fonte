@@ -20,7 +20,7 @@
     "vue": "face"
   },
   "balanciers-jambes-avant": {
-    "pose": "doing forward and backward leg swings: standing on the left leg with the left hand resting on a plain white wall, right leg straight and swung forward to about hip height, toes pointing up, trunk upright, hips level, standing leg slightly soft",
+    "pose": "doing forward leg swings: standing on the left leg with his back near a plain white wall, both hands resting on the wall behind him, right leg straight and swung forward to about hip height, trunk upright, hips level, standing leg slightly soft",
     "vue": "profil"
   },
   "chenille": {
@@ -63,8 +63,9 @@
     "vue": "trois-quarts"
   },
   "glissements-muraux": {
-    "pose": "doing a wall slide: standing with the back, head and hips against a plain white wall, feet a few centimeters from the wall, knees slightly bent, both arms raised in a high V shape with elbows, wrists and backs of the hands all touching the wall, ribs down",
-    "vue": "face"
+    "pose": "doing a wall slide, facing the camera: standing with the back, head and hips flat against a plain white wall, knees slightly soft, both arms in a goalpost position, upper arms horizontal at shoulder height, elbows bent 90 degrees, forearms vertical, backs of the arms and hands pressed against the wall behind him, ribs down",
+    "vue": "face",
+    "mannequin": true
   },
   "cercles-poignets": {
     "pose": "doing wrist circles: standing tall with the right arm straight out in front at chest height, fingers open and relaxed, the right hand bent sideways at the wrist in the middle of a circle, the left arm relaxed at his side",
@@ -133,8 +134,9 @@
     "mannequin": true
   },
   "etirement-ischio-jambiers": {
-    "pose": "holding a lying hamstring stretch on a black exercise mat: lying on his back, left leg straight on the mat, right leg raised fully straight toward the ceiling with the knee locked, both hands holding a strap around the right foot, head on the mat",
-    "vue": "profil"
+    "pose": "holding a lying hamstring stretch on a black exercise mat: lying on his back, head on the mat, left knee bent with the left foot flat on the mat, right leg raised straight toward the ceiling, both hands clasped behind the right thigh, no strap, hips flat on the mat",
+    "vue": "profil",
+    "mannequin": true
   },
   "etirement-psoas-fente": {
     "pose": "holding a kneeling hip flexor stretch on a black exercise mat: left knee on the floor, right foot forward with the right knee bent at 90 degrees directly over the ankle, pelvis tucked under and gently pushed forward, trunk upright and tall, hands resting on the right thigh",
