@@ -10,7 +10,7 @@
     "mannequin": true
   },
   "shrug-halteres": {
-    "pose": "performing a dumbbell shrug at the top position: standing upright facing the camera, a hex dumbbell in each hand hanging at his sides with straight arms, shoulders lifted straight up toward the ears, neck long, head facing forward",
+    "pose": "performing a dumbbell shrug at the very top, facing the camera: standing upright, a hex dumbbell in each hand at his sides with straight arms, both shoulders shrugged up as high as possible so they almost touch the ears, trapezius clearly bunched up, neck looking short, head facing forward",
     "vue": "face",
     "mannequin": true
   },
@@ -25,8 +25,9 @@
     "mannequin": true
   },
   "curl-halteres": {
-    "pose": "performing a standing dumbbell biceps curl at the top position: standing upright with feet hip-width apart, elbows pinned against the sides of the ribs, a hex dumbbell in each hand curled up toward the shoulders with palms facing up, forearms almost vertical, torso still",
-    "vue": "profil"
+    "pose": "performing a standing dumbbell biceps curl, seen exactly from the front, facing the camera: feet hip-width apart, elbows pinned against the ribs, a hex dumbbell in each hand curled up toward the shoulders, palms facing up, torso still",
+    "vue": "face",
+    "mannequin": true
   },
   "extension-triceps-nuque-haltere": {
     "pose": "performing a standing overhead dumbbell triceps extension at the bottom stretched position: standing tall, BOTH hands together holding one single hex dumbbell behind his head by its top plate, both elbows pointing straight up at the ceiling beside his ears, both forearms folded down so the dumbbell hangs vertically behind his neck",
@@ -34,12 +35,12 @@
     "mannequin": true
   },
   "curl-poignet-haltere": {
-    "pose": "performing a standing wrist curl at a table, seen exactly from the side: leaning forward, forearm resting flat on a black table, palm up, the wrist past the table edge curled up holding a hex dumbbell, other hand resting on the table",
+    "pose": "wrist curl in a half-kneeling position on a black mat, seen exactly from the side: left knee on the floor, right foot forward, right thigh horizontal, the whole right forearm lying flat on top of the right thigh from the elbow to the wrist, the wrist just beyond the kneecap, palm up, one hand only curling a small hex dumbbell up, left hand resting on his left hip, no table",
     "vue": "profil",
     "mannequin": true
   },
   "extension-poignet-excentrique": {
-    "pose": "performing a standing eccentric wrist extension at a table, seen exactly from the side: leaning forward, forearm resting flat on a black table, palm down, the wrist past the table edge bent down holding a light hex dumbbell, other hand resting on the table",
+    "pose": "eccentric wrist extension on a black mat, seen exactly from the side: left knee on the floor, right foot flat forward, right thigh horizontal; torso leaning forward over the right thigh, right shoulder above the elbow; the whole right forearm lying flat along the top of the right thigh, elbow at mid-thigh, wrist just past the kneecap; palm down, hand bent down at 45 degrees gripping a small hex dumbbell; left hand on left hip",
     "vue": "profil",
     "mannequin": true
   },

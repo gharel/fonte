@@ -420,7 +420,7 @@ export function boite(o: Accessoire): [number, number, number, number] {
   switch (o[0]) {
     case 'barre': return [x1, y - 8, x2, y + 8];
     case 'poignees': return [x1 - 8, y - 60, x1 + 8, y];
-    case 'barre-bout': return [x1 - 12, y - 160, x1 + 30, SOL];
+    case 'barre-bout': return [x1 - 12, y - 12, x1 + 30, SOL];
     case 'tapis': return [x1, y - 22, x2 + 30, y + 8];
     case 'banc': case 'marche': case 'barres-dips': return [x1, y - 8, x2, SOL];
     case 'chaise': return [x1, y - 170, x2, SOL];

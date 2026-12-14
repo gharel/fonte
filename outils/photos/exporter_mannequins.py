@@ -15,7 +15,8 @@ RETIRES = set(json.loads((ICI / 'retires' / 'ids.json').read_text(encoding='utf-
 
 # Côté du ventre, quand les membres tendus ne le disent pas (vu une à une sur la planche du 8 décembre 2026) :
 # +1 = à droite du sens bassin vers épaules (debout, regard vers la droite de l'image), -1 = de l'autre côté.
-AVANT: dict[str, int] = {'extension-dos-banc': 1, 'hollow-body': -1, 'hanches-90-90': 1}
+AVANT: dict[str, int] = {'extension-dos-banc': 1, 'hollow-body': -1, 'hanches-90-90': 1,
+                         'etirement-fessiers-figure-4': -1, 'etirement-ischio-jambiers': -1}
 
 
 def _avant(j: dict) -> int:
@@ -53,7 +54,7 @@ def exporter() -> dict:
         objets = [[a[0], *[list(map(list, x)) if isinstance(x, (list, tuple)) and x and isinstance(x[0], (list, tuple)) else x for x in a[1:]]]
                   for a in p.get('derriere', []) + p.get('devant', [])]
         nd = len(p.get('derriere', []))
-        ordre = [f'o:{i}' for i in range(nd)] + ['bras_l', 'jambe_l', 'buste', 'jambe_p', 'bras_p'] + [f'o:{i}' for i in range(nd, len(objets))]
+        ordre = p.get('ordre') or [f'o:{i}' for i in range(nd)] + ['bras_l', 'jambe_l', 'buste', 'jambe_p', 'bras_p'] + [f'o:{i}' for i in range(nd, len(objets))]
         m = {'vue': p.get('vue', 'profil'), 'avant': AVANT.get(id_, _avant(p['articulations'])), 'articulations': j, 'objets': objets, 'ordre': ordre}
         if 'largeur' in p:
             m['largeur'] = p['largeur']

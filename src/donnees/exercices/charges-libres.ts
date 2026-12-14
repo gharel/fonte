@@ -645,7 +645,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     charge: 'externe',
     repetitions: [12, 25],
     consignes: [
-      'Debout devant une table, avant-bras posé à plat dessus, paume vers le haut, poignet qui dépasse du bord.',
+      'Un genou au sol, l’autre pied devant : posez tout l’avant-bras à plat sur la cuisse avant, paume vers le haut, poignet juste au-delà du genou.',
       'Laissez l’haltère rouler vers les doigts, en gardant la prise, puis refermez la main.',
       'Montez le poignet à fond, puis redescendez lentement sans lâcher l’haltère.',
       'Gardez l’avant-bras immobile : seul le poignet bouge.',
@@ -686,7 +686,7 @@ export const CHARGES_LIBRES: Exercice[] = [
     charge: 'externe',
     repetitions: [10, 20],
     consignes: [
-      'Debout devant une table, avant-bras posé à plat dessus, paume vers le bas, poignet au bord.',
+      'Un genou au sol, l’autre pied devant : posez tout l’avant-bras à plat sur la cuisse avant, paume vers le bas, poignet juste au-delà du genou.',
       'Aidez-vous de l’autre main pour monter l’haltère, poignet en extension.',
       'Redescendez seul, très lentement, en 4 à 5 secondes, jusqu’à la flexion du poignet.',
       'Choisissez une charge très légère : la gêne doit rester faible et ne pas durer après la séance.',

@@ -20,7 +20,7 @@
     "mannequin": true
   },
   "traction-australienne": {
-    "pose": "performing an inverted row at the top position, seen exactly from the side: lying face up under a black barbell in the J-hooks of a black squat rack at waist height, the bar pointing toward the camera, one upright post visible, overhand grip, chest touching the bar, body straight from head to heels, heels on the floor, head in line with the body, face and eyes looking straight up at the ceiling",
+    "pose": "performing an inverted row at the top position, seen exactly from the side: lying face up under a black barbell resting on top of the uprights of a rack at waist height, bar pointing toward the camera, chest close under the bar, body straight from head to heels, heels on the floor",
     "vue": "profil",
     "mannequin": true
   },
@@ -33,8 +33,9 @@
     "vue": "profil"
   },
   "chaise-murale": {
-    "pose": "performing a wall sit: back, shoulders and head flat against a plain white wall, thighs close to horizontal, knees bent at 90 degrees directly above the ankles, feet hip-width apart about 50 centimeters from the wall, weight on the heels, arms crossed on the chest",
-    "vue": "profil"
+    "pose": "performing a wall sit, seen exactly from the side: back, shoulders and head flat against a plain white wall, thighs horizontal, knees bent at 90 degrees directly above the ankles, shins vertical, feet flat, arms hanging straight down along the wall",
+    "vue": "profil",
+    "mannequin": true
   },
   "nordic-curl": {
     "pose": "performing a nordic hamstring curl, lowering phase: kneeling upright on a folded black exercise mat, both ankles held down under the bottom edge of a heavy grey sofa behind him, body in one rigid straight line from the knees to the head leaning forward about 45 degrees, hips straight, arms in front of the chest with open hands ready to catch",
@@ -67,7 +68,7 @@
     "mannequin": true
   },
   "abduction-allonge": {
-    "pose": "performing a side-lying hip abduction: lying on his side on a black exercise mat, body in one straight line, head resting on the extended lower arm, top hand on the floor or hip, the top leg straight and raised about 35 cm from the bottom leg with the foot parallel to the floor, the bottom leg lying on the mat",
+    "pose": "performing a side-lying hip abduction on a black exercise mat: lying on his side, body in one straight line, head resting on the extended lower arm, top arm straight with the top hand resting on the top thigh, top leg straight and raised about 35 cm, foot parallel to the floor, bottom leg on the mat",
     "vue": "face",
     "mannequin": true
   },
@@ -96,7 +97,7 @@
     "mannequin": true
   },
   "releve-jambes-suspendu": {
-    "pose": "performing a hanging leg raise at the top position: hanging with straight arms from the top crossbar of a black steel pull-up station, both hands holding the bar with an overhand grip, legs straight and together raised forward to horizontal, upper body vertical, feet far off the floor. The bar is held by the two vertical floor posts of the station; nothing floats in the air",
+    "pose": "performing a hanging leg raise at the top position, seen exactly from the side: hanging with straight arms from the bar of a black pull-up station, the bar pointing toward the camera and resting on top of the posts, legs straight together raised to horizontal, upper body vertical",
     "vue": "profil",
     "mannequin": true
   },

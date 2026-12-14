@@ -18,6 +18,7 @@ STYLE = 'Realistic sports photography, one person only, full body visible with f
 HOMME = 'a fit man in his thirties with short dark hair, wearing a plain charcoal grey t-shirt, plain black training shorts and plain grey sneakers, all clothes and shoes completely unbranded without any logo or swoosh'
 DECOR = 'Seamless plain very light grey studio background and light grey floor, soft even daylight from the side, subtle floor shadow.'
 VUES = {'profil': 'Seen from the side.', 'face': 'Seen from the front.', 'trois-quarts': 'Seen from a three-quarter front angle.',
+        'dos': 'Seen from directly behind, his back to the camera.',
         'dessus': 'Seen from directly above, the camera pointing straight down at him lying on the mat.'}
 
 

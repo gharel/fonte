@@ -84,7 +84,7 @@ export function accessoire(o: Accessoire): JSX.Element {
   switch (t) {
     case 'barre': return <line x1={b} y1={a} x2={c} y2={a} stroke={NOIR} stroke-width="14" />;
     case 'poignees': return <line x1={a} y1={b - 60} x2={a} y2={b} stroke={NOIR} stroke-width="12" />;
-    case 'barre-bout': return <g><line x1={a + 14} y1={b - 160} x2={a + 14} y2={SOL} stroke={GRIS} stroke-width="18" /><circle cx={a} cy={b} r="12" fill={NOIR} /></g>;
+    case 'barre-bout': return <g><line x1={a + 14} y1={b - 12} x2={a + 14} y2={SOL} stroke={GRIS} stroke-width="18" /><circle cx={a} cy={b} r="12" fill={NOIR} /></g>;
     case 'tapis': return <polygon points={`${a + 30},${c - 22} ${b + 30},${c - 22} ${b},${c + 8} ${a},${c + 8}`} fill="rgb(40 40 42)" />;
     case 'banc': return <g fill={NOIR}><rect x={a} y={c} width={b - a} height="22" />{[a + 20, b - 32].map((x) => <rect key={x} x={x} y={c + 22} width="12" height={SOL - c - 22} />)}</g>;
     case 'marche': return <rect x={a} y={c} width={b - a} height={SOL - c} fill={NOIR} />;

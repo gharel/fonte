@@ -64,9 +64,9 @@ def accessoires(d, liste):
         elif t == 'poignees':  # poignées parallèles sous la barre : x, y du bas
             x, y = v
             d.line([(x, y - 60), (x, y)], fill=NOIR, width=12)
-        elif t == 'barre-bout':  # barre vue en bout sur un montant : x, y
+        elif t == 'barre-bout':  # barre vue en bout posée en haut d'un montant : x, y
             x, y = v
-            d.line([(x + 14, y - 160), (x + 14, 712)], fill=GRIS, width=18)
+            d.line([(x + 14, y - 12), (x + 14, 712)], fill=GRIS, width=18)
             d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=NOIR)
         elif t == 'tapis':  # x1, x2, y du dessus
             x1, x2, y = v
@@ -172,6 +172,8 @@ def _buste(d, pose, j):
     r = atan2(y - cy, x - cx) + radians(90)
     demi = [(36 * cos(radians(a)), -7 + 37 * sin(radians(a))) for a in range(180, 361, 6)]
     d.polygon([(x + u * cos(r) - v * sin(r), y + u * sin(r) + v * cos(r)) for u, v in demi], fill=CHEVEUX)
+    if pose.get('dos'):  # vu de dos : l'arrière du crâne est couvert de cheveux
+        d.ellipse([x - 34, y - 40, x + 34, y + 28], fill=CHEVEUX)
 
 
 def dessiner(pose: dict, sortie: Path) -> Path:
@@ -195,7 +197,7 @@ def dessiner(pose: dict, sortie: Path) -> Path:
         elif c == 'buste':
             _buste(d, pose, j)
         else:
-            (_bras if c.startswith('bras') else _jambe)(d, j, c[-1], PEAU if c.endswith('_p') else PEAU_L)
+            (_bras if c.startswith('bras') else _jambe)(d, j, c[-1], pose.get('couleurs', {}).get(c) or (PEAU if c.endswith('_p') else PEAU_L))
     sortie.parent.mkdir(exist_ok=True)
     im.filter(ImageFilter.GaussianBlur(1.2)).save(sortie)
     return sortie

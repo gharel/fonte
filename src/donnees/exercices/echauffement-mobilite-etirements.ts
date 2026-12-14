@@ -287,7 +287,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     charge: 'aucune',
     repetitions: [8, 12],
     consignes: [
-      'Debout, pieds largeur de hanches, mains derrière la tête ou croisées sur la poitrine, genoux légèrement fléchis.',
+      'Debout, pieds largeur de hanches, mains croisées dans le bas du dos, juste au-dessus des fesses, genoux légèrement fléchis.',
       'Poussez les fesses vers l’arrière en inclinant le buste, le dos reste droit.',
       'Descendez jusqu’à sentir l’arrière des cuisses travailler, puis revenez en poussant les hanches vers l’avant.',
       'Allez lentement : c’est un geste de préparation.',
@@ -425,8 +425,8 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
     charge: 'aucune',
     repetitions: [6, 10],
     consignes: [
-      'À quatre pattes, placez une main derrière la tête, le coude vers le côté.',
-      'Tournez le buste pour amener le coude vers le sol, puis ouvrez-le vers le plafond en suivant du regard.',
+      'À quatre pattes, mains sous les épaules et genoux sous les hanches.',
+      'Glissez une main sous le buste, puis ouvrez ce bras tendu vers le plafond en tournant la poitrine et en suivant la main du regard.',
       'Gardez les hanches immobiles : seul le haut du dos tourne.',
       'Faites toutes les répétitions d’un côté, puis changez.',
     ],
