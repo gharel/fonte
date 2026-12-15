@@ -287,8 +287,8 @@ test('les fiches détail affichent leur numéro d’identification', async ({ pa
     ['#exercices/squat', 'Exercice n° squat'],
     ['#programmes/full-body', 'Programme n° full-body'],
     ['#sante/lombalgie', 'Fiche santé n° lombalgie'],
-  ]) {
-    await ouvrir(page, route!);
-    await expect(page.getByTestId('identifiant')).toHaveText(texte!);
+  ] as [string, string][]) {
+    await ouvrir(page, route);
+    await expect(page.getByTestId('identifiant')).toHaveText(texte);
   }
 });
