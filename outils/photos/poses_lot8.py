@@ -417,3 +417,11 @@ _je = POSES_LOT['extension-poignet-excentrique']['articulations']
 _je |= {'coude_p': (536, 548), 'poignet_p': (608, 550)}
 _je['main_p'] = d(_je['poignet_p'], 45, 36)
 POSES_LOT['extension-poignet-excentrique']['devant'] = [('haltere-bout', _je['main_p'][0], _je['main_p'][1])]
+
+# --- Septième reprise (15 décembre 2026) ---
+# Extension des triceps au-dessus de la tête : bras verticaux le long des oreilles, coudes vers le plafond,
+# avant-bras repliés derrière la tête, les deux mains ensemble sous le disque du haut, haltère vertical derrière la nuque.
+_et = POSES_LOT['extension-triceps-nuque-haltere'] = _base('extension-triceps-nuque-haltere')
+_et['articulations'] |= {'coude_p': (524, 190), 'poignet_p': (478, 256), 'main_p': (470, 292),
+                         'coude_l': (518, 192), 'poignet_l': (474, 258), 'main_l': (466, 294)}
+_et['derriere'] = [('haltere', 464, 326, 90)]
