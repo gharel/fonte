@@ -1,4 +1,4 @@
-import { signal } from '@preact/signals';
+import { effect, signal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import { contexte, EXERCICES, PAR_ID } from '../app/etat';
@@ -15,9 +15,28 @@ import { PROBLEMES } from '../donnees/sante';
 import { FicheExercice } from './Fiche';
 import { FAMILLES } from './Profil';
 
-/** Filtres gardés d’une visite à l’autre de l’onglet. */
-const filtres = signal<Filtres>({ ...FILTRES_VIDES });
-const vue = signal<'liste' | 'tiers'>('liste');
+/** Filtres gardés d’une visite à l’autre de l’onglet, et pendant la session si la page est rechargée. */
+const CLE_FILTRES = 'fonte:filtres-exercices';
+
+function filtresGardes(): { filtres: Filtres; vue: 'liste' | 'tiers' } {
+  try {
+    const g = JSON.parse(sessionStorage.getItem(CLE_FILTRES) ?? 'null') as { filtres?: Partial<Filtres>; vue?: string } | null;
+    return { filtres: { ...FILTRES_VIDES, ...(g?.filtres ?? {}) }, vue: g?.vue === 'tiers' ? 'tiers' : 'liste' };
+  } catch {
+    return { filtres: { ...FILTRES_VIDES }, vue: 'liste' };
+  }
+}
+
+const garde = typeof sessionStorage === 'undefined' ? { filtres: { ...FILTRES_VIDES }, vue: 'liste' as const } : filtresGardes();
+const filtres = signal<Filtres>(garde.filtres);
+const vue = signal<'liste' | 'tiers'>(garde.vue);
+effect(() => {
+  try {
+    sessionStorage.setItem(CLE_FILTRES, JSON.stringify({ filtres: filtres.value, vue: vue.value }));
+  } catch {
+    // Stockage indisponible : les filtres restent gardés en mémoire.
+  }
+});
 
 function maj(modif: Partial<Filtres>) {
   filtres.value = { ...filtres.value, ...modif };

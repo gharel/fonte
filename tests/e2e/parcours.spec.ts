@@ -235,3 +235,25 @@ test('séance : faire une variante avec charge et saisir la charge (spec 013)', 
   await expect(choix).toHaveValue(avecCharge ?? '');
   expect(await violationsAxe(page)).toEqual([]);
 });
+
+test('bibliothèque : le retour depuis une fiche garde les filtres et la position', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#exercices');
+  await page.locator('#pilule-materiel').click();
+  await page.locator('#panneau-materiel').getByRole('button', { name: 'Tout' }).click();
+  await page.locator('#panneau-materiel .panneau-filtre__pied button').click();
+  await page.getByLabel('Rechercher un exercice').fill('e');
+  const liens = page.locator('main a[href^="#exercices/"]');
+  const n = await liens.count();
+  const cible = liens.nth(Math.min(12, n - 1));
+  await cible.scrollIntoViewIfNeeded();
+  const avant = await page.evaluate(() => scrollY);
+  expect(avant).toBeGreaterThan(200);
+  await cible.click();
+  await page.waitForURL(/#exercices\/.+/);
+  await page.getByRole('link', { name: 'Retour' }).click();
+  await page.waitForURL(/#exercices$/);
+  await expect(page.getByLabel('Rechercher un exercice')).toHaveValue('e');
+  await expect(page.locator('#pilule-materiel')).toHaveClass(/pilule-filtre--actif/);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(avant - 40);
+});

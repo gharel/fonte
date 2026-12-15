@@ -79,6 +79,46 @@ function Lecteur() {
   );
 }
 
+const CLE_DEFILEMENT = 'fonte:defilement';
+let indiceCourant = -1;
+let ancreCourante = '';
+
+function positions(): Record<string, number> {
+  try {
+    return JSON.parse(sessionStorage.getItem(CLE_DEFILEMENT) ?? '{}') as Record<string, number>;
+  } catch {
+    return {};
+  }
+}
+
+function noterDefilement() {
+  if (!ancreCourante) return;
+  try {
+    sessionStorage.setItem(CLE_DEFILEMENT, JSON.stringify({ ...positions(), [ancreCourante]: Math.round(scrollY) }));
+  } catch {
+    // Stockage indisponible : la position n’est simplement pas gardée.
+  }
+}
+
+function positionGardee(): number | undefined {
+  const y = positions()[location.hash || '#'];
+  return y && y > 0 ? y : undefined;
+}
+
+/** Numérote les entrées de l’historique ; vrai quand on revient sur une entrée antérieure. */
+function entreeHistorique(): boolean {
+  ancreCourante = location.hash || '#';
+  const etat = history.state as { indice?: number } | null;
+  if (typeof etat?.indice !== 'number') {
+    indiceCourant += 1;
+    history.replaceState({ ...(etat ?? {}), indice: indiceCourant }, '');
+    return false;
+  }
+  const retour = etat.indice < indiceCourant;
+  indiceCourant = etat.indice;
+  return retour;
+}
+
 export function Coque() {
   const r = route.value;
   const onglet = ongletDe(r);
@@ -89,14 +129,24 @@ export function Coque() {
     document.title = `${nom}\u00a0· Fonte`;
   }, [nom]);
 
-  // Après un changement d’écran : haut de page et focus sur le titre (lecteurs d’écran, clavier).
+  // Position de défilement gardée par écran, pour la retrouver au retour arrière.
   useEffect(() => {
+    const noter = () => noterDefilement();
+    addEventListener('scroll', noter, { passive: true });
+    return () => removeEventListener('scroll', noter);
+  }, []);
+
+  // Après un changement d’écran : haut de page (ou position gardée au retour arrière) et focus sur le titre.
+  useEffect(() => {
+    const retour = entreeHistorique();
     if (premier.current) {
       premier.current = false;
       return;
     }
-    scrollTo(0, 0);
+    const garde = retour ? positionGardee() : undefined;
     document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
+    if (garde) requestAnimationFrame(() => scrollTo(0, garde));
+    else scrollTo(0, 0);
   }, [r]);
 
   // Premier lancement : trois écrans facultatifs.
