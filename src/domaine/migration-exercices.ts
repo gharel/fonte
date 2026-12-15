@@ -1,6 +1,7 @@
 // Migration des données de l’utilisateur vers la bibliothèque resserrée (spec 013) : chaque exercice retiré est
 // remplacé par l’exercice gardé qui le reprend. Une série migrée garde l’ancien identifiant (exerciceOrigine).
 import type { ElementGuide, MannequinRetouche, NotePerso, Programme, Seance, Serie } from './modele';
+import { numeroter } from './modele';
 
 /** Ancien identifiant → identifiant gardé. */
 export type TableRetires = Readonly<Record<string, { vers: string }>>;
@@ -51,8 +52,8 @@ export function migrerDonnees<T extends DonneesMigrables>(d: T, table: TableReti
   const garde = (id: string) => !Object.hasOwn(table, id);
   const sortie: T = {
     ...d,
-    programmes: d.programmes.map((p) => migrerProgramme(p, table)),
-    seances: d.seances.map((s) => migrerSeance(s, table)),
+    programmes: numeroter(d.programmes.map((p) => migrerProgramme(p, table)), (p) => p.creeLe ?? 0),
+    seances: numeroter(d.seances.map((s) => migrerSeance(s, table)), (s) => s.debut),
     series: d.series.map((s) => migrerSerie(s, table)),
     notesPerso: d.notesPerso.filter((n) => garde(n.exerciceId)),
   };

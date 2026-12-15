@@ -14,6 +14,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   // Pompes et poussées
   {
     id: 'pompe-deficit',
+    num: 1,
     nom: 'Pompe en déficit',
     alias: ['pompe déficit', 'deficit push-up', 'pompe sur parallettes'],
     type: 'force',
@@ -123,6 +124,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'pike-push-up',
+    num: 2,
     nom: 'Pompe en pic',
     alias: ['pike push-up', 'pompe pike', 'pompe en V inversé'],
     type: 'force',
@@ -199,6 +201,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'dips-barres',
+    num: 3,
     nom: 'Dips aux barres parallèles',
     alias: ['dips', 'dips aux barres', 'parallel bar dips'],
     type: 'force',
@@ -265,6 +268,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   // Tirages et tractions
   {
     id: 'suspension-barre',
+    num: 4,
     nom: 'Suspension à la barre',
     alias: ['dead hang', 'hang', 'suspension passive'],
     type: 'gainage',
@@ -319,6 +323,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'traction-pronation',
+    num: 5,
     nom: 'Traction en pronation',
     alias: ['traction', 'pull-up', 'tractions', 'traction prise large'],
     type: 'force',
@@ -398,6 +403,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'traction-australienne',
+    num: 6,
     nom: 'Traction australienne',
     alias: ['rowing inversé', 'inverted row', 'australian pull-up', 'rowing au poids du corps'],
     type: 'force',
@@ -504,6 +510,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   // Jambes : squats, fentes, montées
   {
     id: 'squat',
+    num: 7,
     nom: 'Squat au poids du corps',
     alias: ['squat', 'air squat', 'squat à vide', 'squat d’échauffement'],
     type: 'force',
@@ -602,6 +609,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'fente-laterale',
+    num: 8,
     nom: 'Fente latérale au poids du corps',
     alias: ['fente latérale', 'side lunge', 'lateral lunge'],
     type: 'force',
@@ -656,6 +664,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'fente-bulgare',
+    num: 9,
     nom: 'Fente bulgare au poids du corps',
     alias: ['squat bulgare', 'bulgarian split squat', 'split squat pied surélevé'],
     type: 'force',
@@ -714,6 +723,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'chaise-murale',
+    num: 10,
     nom: 'Chaise murale',
     alias: ['squat au mur', 'wall sit', 'chaise contre le mur'],
     type: 'gainage',
@@ -756,6 +766,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   // Jambes : arrière de cuisse, fessiers
   {
     id: 'nordic-curl',
+    num: 11,
     nom: 'Nordic curl',
     alias: ['nordic', 'nordic hamstring', 'curl nordique', 'descente nordique'],
     type: 'force',
@@ -832,6 +843,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'nordic-inverse',
+    num: 12,
     nom: 'Nordic inversé',
     alias: ['reverse nordic', 'nordic curl inversé', 'extension nordique du quadriceps'],
     type: 'force',
@@ -886,6 +898,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'hip-thrust-unilateral',
+    num: 13,
     nom: 'Hip thrust unijambiste au poids du corps',
     alias: ['hip thrust une jambe', 'single-leg hip thrust', 'poussée de hanche unilatérale'],
     type: 'force',
@@ -973,6 +986,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'mollets-marche',
+    num: 14,
     nom: 'Mollets debout sur une marche',
     alias: ['montée sur pointes', 'calf raise', 'extension des mollets sur marche', 'mollets debout'],
     type: 'force',
@@ -1038,6 +1052,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'releve-tibial',
+    num: 15,
     nom: 'Relevé de pointes de pieds contre le mur',
     alias: ['relevé tibial', 'tibialis raise', 'flexion dorsale de cheville', 'pointes de pieds'],
     type: 'force',
@@ -1078,6 +1093,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'copenhague',
+    num: 16,
     nom: 'Copenhague',
     alias: ['Copenhagen plank', 'planche Copenhague', 'adduction sur banc'],
     type: 'gainage',
@@ -1119,6 +1135,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'abduction-allonge',
+    num: 17,
     nom: 'Abduction de hanche allongé sur le côté',
     alias: ['relevé de jambe latéral', 'side-lying leg raise', 'abduction couchée', 'élévation latérale de jambe'],
     type: 'force',
@@ -1185,6 +1202,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   // Gainage, abdominaux, corps entier
   {
     id: 'planche',
+    num: 18,
     nom: 'Planche sur les avant-bras',
     alias: ['planche', 'gainage ventral', 'plank', 'gainage'],
     type: 'gainage',
@@ -1229,6 +1247,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'gainage-lateral',
+    num: 19,
     nom: 'Gainage latéral',
     alias: ['planche latérale', 'side plank', 'planche sur le côté'],
     type: 'gainage',
@@ -1294,6 +1313,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'bird-dog',
+    num: 20,
     nom: 'Bird dog',
     alias: ['chien d’oiseau', 'quadrupédie bras jambe opposés', 'bird-dog'],
     type: 'gainage',
@@ -1335,6 +1355,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'dead-bug',
+    num: 21,
     nom: 'Dead bug',
     alias: ['insecte mort', 'dead-bug', 'coléoptère'],
     type: 'gainage',
@@ -1376,6 +1397,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'superman',
+    num: 22,
     nom: 'Superman au sol',
     alias: ['superman', 'extension lombaire au sol', 'relevé de buste ventral', 'back extension au sol'],
     type: 'gainage',
@@ -1417,6 +1439,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'releve-jambes-suspendu',
+    num: 23,
     nom: 'Relevé de jambes tendues suspendu',
     alias: ['hanging leg raise', 'relevé de jambes à la barre', 'jambes tendues à la barre'],
     type: 'force',
@@ -1458,6 +1481,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'dragon-flag',
+    num: 24,
     nom: 'Dragon flag',
     alias: ['drapeau du dragon', 'dragon flag sur banc', 'drapeau'],
     type: 'force',
@@ -1499,6 +1523,7 @@ export const POIDS_DU_CORPS: Exercice[] = [
   },
   {
     id: 'mountain-climber',
+    num: 25,
     nom: 'Mountain climber',
     alias: ['grimpeur', 'montées de genoux en planche', 'escalade au sol'],
     type: 'gainage',

@@ -116,7 +116,7 @@ export function FicheSante({ id }: { id: string }) {
         <h2 id="titre-sources-sante">Sources</h2>
         <ListeSources cles={p.sources} />
       </section>
-      <Identifiant libelle="Fiche santé" id={p.id} />
+      <Identifiant libelle="Fiche santé" id={p.id} num={p.num} />
     </article>
   );
 }

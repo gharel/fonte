@@ -15,6 +15,8 @@ export interface RegleSante {
 
 export interface ProblemeSante {
   id: string;
+  /** Numéro unique et stable (1..N), écrit dans les données. */
+  num: number;
   nom: string;
   /** Libellé court pour les pastilles et les listes. */
   court: string;
@@ -37,6 +39,7 @@ export const MENTION_SANTE = 'Fonte ne remplace pas l’avis d’un professionne
 export const PROBLEMES: ProblemeSante[] = [
   {
     id: 'lombalgie',
+    num: 1,
     nom: 'Mal de dos (lombalgie commune)',
     court: 'Mal de dos',
     famille: 'dos',
@@ -76,6 +79,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'sciatique',
+    num: 2,
     nom: 'Sciatique, hernie discale',
     court: 'Sciatique',
     famille: 'dos',
@@ -106,6 +110,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'cervicalgie',
+    num: 3,
     nom: 'Douleur de nuque (cervicalgie)',
     court: 'Nuque',
     famille: 'dos',
@@ -129,6 +134,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'epaule',
+    num: 4,
     nom: 'Épaule douloureuse',
     court: 'Épaule',
     famille: 'articulations',
@@ -157,6 +163,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'coude',
+    num: 5,
     nom: 'Coude (épicondylite, « tennis elbow »)',
     court: 'Coude',
     famille: 'tendons',
@@ -177,6 +184,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'poignet',
+    num: 6,
     nom: 'Poignet douloureux',
     court: 'Poignet',
     famille: 'articulations',
@@ -192,6 +200,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'genou-avant',
+    num: 7,
     nom: 'Genou, douleur à l’avant (fémoro-patellaire)',
     court: 'Genou (avant)',
     famille: 'articulations',
@@ -214,6 +223,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'gonarthrose',
+    num: 8,
     nom: 'Arthrose du genou',
     court: 'Arthrose genou',
     famille: 'articulations',
@@ -237,6 +247,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'coxarthrose',
+    num: 9,
     nom: 'Arthrose de la hanche',
     court: 'Arthrose hanche',
     famille: 'articulations',
@@ -256,6 +267,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'achille',
+    num: 10,
     nom: 'Tendon d’Achille (tendinopathie)',
     court: 'Achille',
     famille: 'tendons',
@@ -275,6 +287,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'rotulien',
+    num: 11,
     nom: 'Tendon rotulien (tendinopathie)',
     court: 'Tendon rotulien',
     famille: 'tendons',
@@ -292,6 +305,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'hypertension',
+    num: 12,
     nom: 'Hypertension artérielle',
     court: 'Tension',
     famille: 'general',
@@ -317,6 +331,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'cardiaque',
+    num: 13,
     nom: 'Maladie cardiovasculaire',
     court: 'Cœur',
     famille: 'general',
@@ -337,6 +352,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'diabete',
+    num: 14,
     nom: 'Diabète',
     court: 'Diabète',
     famille: 'general',
@@ -354,6 +370,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'osteoporose',
+    num: 15,
     nom: 'Ostéoporose',
     court: 'Ostéoporose',
     famille: 'general',
@@ -380,6 +397,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'grossesse',
+    num: 16,
     nom: 'Grossesse',
     court: 'Grossesse',
     famille: 'femmes',
@@ -406,6 +424,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'post-partum',
+    num: 17,
     nom: 'Après l’accouchement, diastasis',
     court: 'Post-partum',
     famille: 'femmes',
@@ -425,6 +444,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'hernie-inguinale',
+    num: 18,
     nom: 'Hernie inguinale',
     court: 'Hernie inguinale',
     famille: 'general',
@@ -444,6 +464,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'glaucome',
+    num: 19,
     nom: 'Glaucome',
     court: 'Glaucome',
     famille: 'general',
@@ -461,6 +482,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'fibromyalgie',
+    num: 20,
     nom: 'Fibromyalgie',
     court: 'Fibromyalgie',
     famille: 'general',
@@ -475,6 +497,7 @@ export const PROBLEMES: ProblemeSante[] = [
   },
   {
     id: 'senior',
+    num: 21,
     nom: '65 ans et plus',
     court: '65 ans et plus',
     famille: 'general',

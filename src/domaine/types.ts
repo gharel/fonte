@@ -168,6 +168,8 @@ export interface Declinaison {
 
 export interface Exercice {
   id: string;
+  /** Numéro unique et stable (1..N), écrit dans les données : jamais recalculé. */
+  num: number;
   nom: string;
   alias: string[];
   type: TypeExercice;

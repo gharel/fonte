@@ -6,6 +6,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   // ---------- Échauffement ----------
   {
     id: 'montees-genoux',
+    num: 39,
     nom: 'Montées de genoux',
     alias: ['high knees', 'course sur place genoux hauts'],
     type: 'echauffement',
@@ -46,6 +47,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'talons-fesses',
+    num: 40,
     nom: 'Talons aux fesses',
     alias: ['butt kicks', 'course talons fesses'],
     type: 'echauffement',
@@ -73,6 +75,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'jumping-jack',
+    num: 41,
     nom: 'Jumping jack',
     alias: ['jumping jacks', 'saut en étoile', 'écarté sauté'],
     type: 'echauffement',
@@ -113,6 +116,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'corde-a-sauter',
+    num: 42,
     nom: 'Corde à sauter',
     alias: ['saut à la corde', 'jump rope', 'corde imaginaire'],
     type: 'echauffement',
@@ -140,6 +144,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'cercles-bras',
+    num: 43,
     nom: 'Cercles de bras',
     alias: ['arm circles', 'moulinets de bras'],
     type: 'echauffement',
@@ -180,6 +185,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'balanciers-jambes-avant',
+    num: 44,
     nom: 'Balanciers de jambe avant et arrière',
     alias: ['leg swings', 'balancés de jambe', 'swing jambe avant arrière'],
     type: 'echauffement',
@@ -220,6 +226,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'chenille',
+    num: 45,
     nom: 'Chenille',
     alias: ['inchworm', 'marche de l’ours en avant', 'marche en planche'],
     type: 'echauffement',
@@ -247,6 +254,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'pompe-scapulaire',
+    num: 46,
     nom: 'Pompe scapulaire',
     alias: ['scapular push-up', 'pompe des omoplates', 'protraction-rétraction scapulaire'],
     type: 'echauffement',
@@ -274,6 +282,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'good-morning-poids-du-corps',
+    num: 47,
     nom: 'Good morning au poids du corps',
     alias: ['good morning', 'bonjour', 'charnière de hanche debout'],
     type: 'echauffement',
@@ -301,6 +310,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'rotations-tronc-debout',
+    num: 48,
     nom: 'Rotations du tronc debout',
     alias: ['trunk rotations', 'torsions debout', 'rotations de buste'],
     type: 'echauffement',
@@ -330,6 +340,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   // ---------- Mobilité ----------
   {
     id: 'cat-camel',
+    num: 49,
     nom: 'Cat-camel',
     alias: ['chat-vache', 'cat cow', 'dos rond dos creux'],
     type: 'mobilite',
@@ -358,6 +369,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'worlds-greatest-stretch',
+    num: 50,
     nom: 'World’s greatest stretch',
     alias: ['worlds greatest stretch', 'fente avec rotation', 'étirement complet fente rotation'],
     type: 'mobilite',
@@ -385,6 +397,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'dislocations-epaule-elastique',
+    num: 51,
     nom: 'Dislocations d’épaule à l’élastique',
     alias: ['pass-through élastique', 'shoulder dislocates', 'passage d’élastique au-dessus de la tête'],
     type: 'mobilite',
@@ -412,6 +425,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'rotations-thoraciques-quadrupedie',
+    num: 52,
     nom: 'Rotations thoraciques à quatre pattes',
     alias: ['thread the needle', 'rotation du haut du dos quadrupédie', 'ouverture du coude en quadrupédie'],
     type: 'mobilite',
@@ -453,6 +467,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'glissements-muraux',
+    num: 53,
     nom: 'Glissements muraux',
     alias: ['wall slide', 'wall angel', 'ange contre le mur'],
     type: 'mobilite',
@@ -480,6 +495,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'cercles-poignets',
+    num: 54,
     nom: 'Cercles de poignets',
     alias: ['wrist circles', 'rotations de poignets'],
     type: 'mobilite',
@@ -507,6 +523,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'rentrer-menton',
+    num: 55,
     nom: 'Rentrer le menton',
     alias: ['chin tuck', 'rétraction cervicale', 'double menton'],
     type: 'mobilite',
@@ -534,6 +551,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'cercles-hanches',
+    num: 56,
     nom: 'Cercles de hanche',
     alias: ['hip circles', 'cercles de genou debout', 'rotations de hanche'],
     type: 'mobilite',
@@ -561,6 +579,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'hanches-90-90',
+    num: 57,
     nom: 'Hanches 90/90',
     alias: ['90/90 hips', 'rotations 90 90', 'transition 90-90'],
     type: 'mobilite',
@@ -588,6 +607,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'extension-allonge',
+    num: 58,
     nom: 'Extension du dos allongé',
     alias: ['sphinx', 'extension sur les avant-bras', 'cobra doux'],
     type: 'mobilite',
@@ -616,6 +636,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'respiration-diaphragmatique',
+    num: 59,
     nom: 'Respiration diaphragmatique',
     alias: ['respiration abdominale', 'respiration ventrale', 'belly breathing'],
     type: 'mobilite',
@@ -646,6 +667,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   // ---------- Étirements ----------
   {
     id: 'etirement-pectoraux-porte',
+    num: 60,
     nom: 'Étirement des pectoraux dans l’encadrement d’une porte',
     alias: ['doorway chest stretch', 'étirement du pectoral à la porte', 'étirement des pecs'],
     type: 'etirement',
@@ -674,6 +696,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-grand-dorsal',
+    num: 61,
     nom: 'Étirement du grand dorsal au mur',
     alias: ['lat stretch', 'étirement des dorsaux', 'étirement des muscles du dos sur les côtés'],
     type: 'etirement',
@@ -702,6 +725,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-triceps-nuque',
+    num: 62,
     nom: 'Étirement des triceps derrière la tête',
     alias: ['overhead triceps stretch', 'étirement du triceps coude levé'],
     type: 'etirement',
@@ -730,6 +754,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-epaule-croise',
+    num: 63,
     nom: 'Étirement de l’épaule bras croisé',
     alias: ['cross-body shoulder stretch', 'étirement du deltoïde postérieur', 'bras en travers de la poitrine'],
     type: 'etirement',
@@ -758,6 +783,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-biceps-mur',
+    num: 64,
     nom: 'Étirement des biceps contre un mur',
     alias: ['wall biceps stretch', 'étirement du biceps main au mur'],
     type: 'etirement',
@@ -786,6 +812,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-avant-bras',
+    num: 65,
     nom: 'Étirement des muscles de l’avant-bras',
     alias: ['wrist flexor stretch', 'étirement des fléchisseurs du poignet', 'étirement du poignet'],
     type: 'etirement',
@@ -814,6 +841,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-trapezes-cou',
+    num: 66,
     nom: 'Étirement des trapèzes et du cou',
     alias: ['neck stretch', 'étirement latéral de la nuque', 'inclinaison de tête'],
     type: 'etirement',
@@ -842,6 +870,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-dos-enfant',
+    num: 67,
     nom: 'Posture de l’enfant',
     alias: ['child’s pose', 'étirement du dos en enfant', 'étirement du dos à genoux'],
     type: 'etirement',
@@ -870,6 +899,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'rotation-lombaire-allonge',
+    num: 68,
     nom: 'Rotation du bas du dos allongé',
     alias: ['lumbar rotation stretch', 'torsion allongée', 'genoux sur le côté'],
     type: 'etirement',
@@ -898,6 +928,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-ischio-jambiers',
+    num: 69,
     nom: 'Étirement des ischio-jambiers allongé',
     alias: ['hamstring stretch', 'étirement de l’arrière de la cuisse', 'jambe tendue vers le plafond'],
     type: 'etirement',
@@ -926,6 +957,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-psoas-fente',
+    num: 70,
     nom: 'Étirement des fléchisseurs de hanche en fente',
     alias: ['hip flexor stretch', 'étirement du psoas', 'fente basse genou au sol', 'étirement de l’avant de la hanche'],
     type: 'etirement',
@@ -954,6 +986,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-quadriceps-debout',
+    num: 71,
     nom: 'Étirement des quadriceps debout',
     alias: ['standing quad stretch', 'étirement de l’avant de la cuisse', 'talon à la fesse'],
     type: 'etirement',
@@ -982,6 +1015,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-fessiers-figure-4',
+    num: 72,
     nom: 'Étirement des fessiers en figure 4',
     alias: ['figure 4 stretch', 'étirement du piriforme', 'cheville sur le genou'],
     type: 'etirement',
@@ -1023,6 +1057,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-adducteurs-papillon',
+    num: 73,
     nom: 'Étirement des adducteurs en papillon',
     alias: ['butterfly stretch', 'posture du papillon', 'étirement assis plantes de pieds jointes'],
     type: 'etirement',
@@ -1064,6 +1099,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-mollets-mur',
+    num: 74,
     nom: 'Étirement des mollets contre un mur',
     alias: ['calf stretch wall', 'étirement du gastrocnémien', 'étirement des jumeaux'],
     type: 'etirement',
@@ -1116,6 +1152,7 @@ export const ECHAUFFEMENT_MOBILITE_ETIREMENTS: Exercice[] = [
   },
   {
     id: 'etirement-releveurs-pied',
+    num: 75,
     nom: 'Étirement des releveurs du pied',
     alias: ['tibialis anterior stretch', 'étirement du tibia', 'dessus du pied au sol'],
     type: 'etirement',

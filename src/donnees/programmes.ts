@@ -36,6 +36,7 @@ const G = [12, 20] as const;
 export const PROGRAMMES_FOURNIS: Programme[] = [
   {
     id: 'etirements-dos-hanches',
+    num: 1,
     nom: 'Étirements dos et hanches, 10 minutes',
     description:
       'Dix minutes, tous les jours si vous le souhaitez : bas du dos, fessiers, fléchisseurs de hanche, ischio-jambiers et adducteurs. Chaque position se tient 30 à 45 secondes par côté, sans douleur ; un étirement entretient la souplesse mais ne prévient pas les blessures.',
@@ -65,6 +66,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
   },
   {
     id: 'full-body',
+    num: 2,
     nom: 'Full body, 45 minutes',
     description:
       'Tout le corps en une séance de 45 minutes, deux ou trois fois par semaine : des exercices bien notés de la tier list (S à B), au poids du corps ou en variante aux haltères, sans banc, enchaînés par deux. 3 séries par exercice, lourdes (6 à 12 répétitions) pour les mouvements de base, légères (12 à 20) pour l’isolation ; à trois séances, chaque grand muscle reçoit autour de 10 séries par semaine.',
@@ -87,6 +89,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
   },
   {
     id: 'half-body',
+    num: 3,
     nom: 'Half body, haut et bas, 30 minutes',
     description:
       'Deux séances de 30 minutes, haut du corps puis bas du corps, à alterner quatre fois par semaine : chaque muscle est travaillé deux fois. Exercices S à B de la tier list, au poids du corps ou en variante aux haltères, sans banc, 3 séries, en supersets de muscles différents.',
@@ -113,6 +116,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
   },
   {
     id: 'ppl',
+    num: 4,
     nom: 'Push, Pull, Legs, 30 minutes',
     description:
       'Trois séances de 30 minutes : pousser (pectoraux, épaules, triceps), tirer (dos, biceps, avec gainage et épaules en superset), jambes (avec adducteurs et mollets). En rotation, trois à six fois par semaine ; à six séances, chaque muscle est travaillé deux fois. Exercices S à B de la tier list, 3 séries.',
@@ -145,6 +149,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
   },
   {
     id: 'calisthenie',
+    num: 5,
     nom: 'Calisthénie, 45 minutes',
     description:
       'Deux séances de 45 minutes au poids du corps, A et B en alternance, trois fois par semaine : tractions et dips, pompes, fentes et squats, en supersets tirer et jambes ou pousser. Pour qui fait déjà quelques tractions ; 3 séries de 6 à 12, et une déclinaison plus difficile (dans la fiche de l’exercice) quand les trois séries atteignent 12.',
@@ -177,6 +182,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
   },
   {
     id: 'mobilite',
+    num: 6,
     nom: 'Mobilité, 20 minutes',
     description:
       'Vingt minutes pour la colonne, les hanches, les épaules et les chevilles, deux ou trois fois par semaine ou les jours sans renforcement. La force travaillée en grande amplitude améliore aussi la souplesse ; ces mouvements entretiennent l’aisance au quotidien.',

@@ -81,6 +81,8 @@ export interface SeanceModele {
 
 export interface Programme {
   id: string;
+  /** Numéro unique et stable dans sa série (fournis, ou personnels), écrit dans les données (toujours présent pour les fournis ; attribué à l’enregistrement pour les personnels). */
+  num?: number;
   nom: string;
   description: string;
   origine: 'fourni' | 'perso';
@@ -113,6 +115,8 @@ export interface ElementGuide {
 
 export interface Seance {
   id: string;
+  /** Numéro unique et stable des séances, attribué à la création (max + 1). */
+  num?: number;
   nom: string;
   programmeId?: string;
   modeleId?: string;
@@ -203,4 +207,22 @@ export function profilDefaut(): Profil {
 
 export function nouvelId(): string {
   return globalThis.crypto.randomUUID();
+}
+
+/** Numérote par ordre de création ce qui n’a pas encore de `num` (max + 1, les numéros existants sont gardés). */
+export function numeroter<T extends { num?: number }>(items: readonly T[], date: (x: T) => number): T[] {
+  let max = items.reduce((m, x) => Math.max(m, x.num ?? 0), 0);
+  const sansNum = items.filter((x) => x.num === undefined).sort((a, b) => date(a) - date(b));
+  const attribues = new Map<T, number>(sansNum.map((x) => [x, ++max]));
+  return items.map((x) => (attribues.has(x) ? { ...x, num: attribues.get(x) as number } : x));
+}
+
+/** Numéro à donner à un nouvel élément : max + 1 dans sa série. */
+export const prochainNum = (items: readonly { num?: number }[]): number => items.reduce((m, x) => Math.max(m, x.num ?? 0), 0) + 1;
+
+/** Copie sans le numéro : une copie de programme reçoit le sien à l’enregistrement. */
+export function sansNum<T extends { num?: number }>(x: T): Omit<T, 'num'> {
+  const reste: Partial<T> = { ...x };
+  delete reste.num;
+  return reste as Omit<T, 'num'>;
 }

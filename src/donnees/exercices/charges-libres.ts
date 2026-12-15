@@ -4,6 +4,7 @@ import type { Exercice } from '../../domaine/types';
 export const CHARGES_LIBRES: Exercice[] = [
   {
     id: 'ecarte-halteres',
+    num: 26,
     nom: 'Écarté au sol aux haltères',
     alias: ['dumbbell floor fly', 'écarté haltères', 'écarté au sol', 'chest fly'],
     type: 'force',
@@ -69,6 +70,7 @@ export const CHARGES_LIBRES: Exercice[] = [
   },
   {
     id: 'pullover-haltere',
+    num: 27,
     nom: 'Pullover au sol à l’haltère',
     alias: ['dumbbell floor pullover', 'pullover haltère', 'pull-over au sol'],
     type: 'force',
@@ -123,6 +125,7 @@ export const CHARGES_LIBRES: Exercice[] = [
   },
   {
     id: 'shrug-halteres',
+    num: 28,
     nom: 'Haussement d’épaules aux haltères',
     alias: ['dumbbell shrug', 'shrug', 'haussements d’épaules'],
     type: 'force',
@@ -164,6 +167,7 @@ export const CHARGES_LIBRES: Exercice[] = [
   },
   {
     id: 'elevation-laterale-penchee-haltere',
+    num: 29,
     nom: 'Élévation latérale penchée contre un mur',
     alias: ['leaning lateral raise', 'élévation latérale appuyée', 'élévation latérale penchée'],
     type: 'force',
@@ -241,6 +245,7 @@ export const CHARGES_LIBRES: Exercice[] = [
   },
   {
     id: 'oiseau-halteres',
+    num: 30,
     nom: 'Oiseau aux haltères buste penché',
     alias: ['rear delt fly', 'bent-over reverse fly', 'oiseau debout', 'reverse fly haltères'],
     type: 'force',
@@ -328,6 +333,7 @@ export const CHARGES_LIBRES: Exercice[] = [
   },
   {
     id: 'rotation-externe-allonge-haltere',
+    num: 31,
     nom: 'Rotation externe allongé sur le côté à l’haltère',
     alias: ['side-lying external rotation', 'rotation externe haltère', 'external rotation haltère'],
     type: 'force',
@@ -393,6 +399,7 @@ export const CHARGES_LIBRES: Exercice[] = [
   },
   {
     id: 'curl-halteres',
+    num: 32,
     nom: 'Curl aux haltères debout',
     alias: ['dumbbell curl', 'curl biceps haltères', 'biceps curl', 'curl alterné'],
     type: 'force',
@@ -480,6 +487,7 @@ export const CHARGES_LIBRES: Exercice[] = [
   },
   {
     id: 'kickback-haltere',
+    num: 33,
     nom: 'Kickback des triceps à l’haltère',
     alias: ['triceps kickback', 'dumbbell kickback', 'extension triceps buste penché'],
     type: 'force',
@@ -556,6 +564,7 @@ export const CHARGES_LIBRES: Exercice[] = [
   },
   {
     id: 'extension-triceps-nuque-haltere',
+    num: 34,
     nom: 'Extension des triceps au-dessus de la tête à l’haltère',
     alias: ['overhead triceps extension', 'dumbbell overhead extension', 'extension triceps nuque', 'french press haltère'],
     type: 'force',
@@ -632,6 +641,7 @@ export const CHARGES_LIBRES: Exercice[] = [
   },
   {
     id: 'curl-poignet-haltere',
+    num: 35,
     nom: 'Curl des poignets à l’haltère',
     alias: ['wrist curl', 'curl poignet', 'flexion du poignet haltère'],
     type: 'force',
@@ -673,6 +683,7 @@ export const CHARGES_LIBRES: Exercice[] = [
   },
   {
     id: 'extension-poignet-excentrique',
+    num: 36,
     nom: 'Extension du poignet en excentrique à l’haltère',
     alias: ['eccentric wrist extension', 'Tyler twist haltère', 'extension poignet'],
     type: 'force',
@@ -714,6 +725,7 @@ export const CHARGES_LIBRES: Exercice[] = [
   },
   {
     id: 'souleve-terre-roumain-halteres',
+    num: 37,
     nom: 'Soulevé de terre roumain aux haltères',
     alias: ['RDL', 'romanian deadlift', 'dumbbell Romanian deadlift', 'soulevé de terre jambes tendues'],
     type: 'force',
@@ -801,6 +813,7 @@ export const CHARGES_LIBRES: Exercice[] = [
   },
   {
     id: 'marche-fermier',
+    num: 38,
     nom: 'Marche du fermier',
     alias: ['farmer’s walk', 'farmer carry', 'porter deux charges', 'marche chargée'],
     type: 'force',

@@ -5,7 +5,7 @@ import { contexte, enregistrerProgramme, EXERCICES, majProfil, PAR_ID, profil, p
 import { Icone } from '../app/icones';
 import { aller, ancre } from '../app/routage';
 import { LIBELLES_NIVEAU_EXERCICE } from '../domaine/libelles';
-import { nouvelId, type Programme } from '../domaine/modele';
+import { nouvelId, sansNum, type Programme } from '../domaine/modele';
 import { proposerProgrammes, type Proposition } from '../domaine/proposition';
 import { adapterProgramme } from '../domaine/remplacements';
 import { pluriel } from '../domaine/texte';
@@ -29,7 +29,7 @@ function CarteProposition({ prop, premiere }: { prop: Proposition; premiere: boo
     let choisi: Programme = p;
     if (prop.manquants > 0) {
       const { programme } = adapterProgramme(p, PAR_ID, EXERCICES, contexte.value);
-      choisi = { ...programme, id: nouvelId(), origine: 'perso', nom: `${p.nom} (adapté)`, modele: p.id, creeLe: Date.now() };
+      choisi = { ...sansNum(programme), id: nouvelId(), origine: 'perso', nom: `${p.nom} (adapté)`, modele: p.id, creeLe: Date.now() };
       await enregistrerProgramme(choisi);
     }
     await majProfil({ programmeActif: choisi.id, prochaineSeance: 0, accueilFait: true });

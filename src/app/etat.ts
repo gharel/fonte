@@ -3,7 +3,7 @@ import { computed, signal } from '@preact/signals';
 import { base } from '../donnees/base';
 import { EXERCICES, PAR_ID } from '../donnees/exercices';
 import { PROGRAMMES_FOURNIS } from '../donnees/programmes';
-import { profilDefaut, type MannequinRetouche, type Profil, type Programme, type Seance, type Serie } from '../domaine/modele';
+import { prochainNum, profilDefaut, type MannequinRetouche, type Profil, type Programme, type Seance, type Serie } from '../domaine/modele';
 import type { Contexte } from '../domaine/recherche';
 import { lireAncre, type Route } from './routage';
 
@@ -70,7 +70,8 @@ export async function majProfil(modif: { [K in keyof Profil]?: Profil[K] | undef
   await base.profil.put(profil.value);
 }
 
-export async function enregistrerProgramme(p: Programme): Promise<void> {
+export async function enregistrerProgramme(prog: Programme): Promise<void> {
+  const p = prog.num === undefined || programmesPerso.value.some((x) => x.id !== prog.id && x.num === prog.num) ? { ...prog, num: prochainNum(programmesPerso.value) } : prog;
   await base.programmes.put(p);
   programmesPerso.value = [p, ...programmesPerso.value.filter((x) => x.id !== p.id)];
 }
@@ -93,7 +94,8 @@ export async function noter(exerciceId: string, note: number | null): Promise<vo
   notesPerso.value = suivant;
 }
 
-export async function enregistrerSeance(s: Seance): Promise<void> {
+export async function enregistrerSeance(sea: Seance): Promise<void> {
+  const s = sea.num === undefined || seances.value.some((x) => x.id !== sea.id && x.num === sea.num) ? { ...sea, num: prochainNum(seances.value) } : sea;
   await base.seances.put(s);
   seances.value = [s, ...seances.value.filter((x) => x.id !== s.id)].sort(parDebut);
 }

@@ -284,9 +284,9 @@ test('bibliothèque : le retour depuis une fiche garde les filtres et la positio
 
 test('les fiches détail affichent leur numéro d’identification', async ({ page }) => {
   for (const [route, texte] of [
-    ['#exercices/squat', 'Exercice n° squat'],
-    ['#programmes/full-body', 'Programme n° full-body'],
-    ['#sante/lombalgie', 'Fiche santé n° lombalgie'],
+    ['#exercices/squat', 'Exercice n° 7 · squat'],
+    ['#programmes/full-body', 'Programme n° 2 · full-body'],
+    ['#sante/lombalgie', 'Fiche santé n° 1 · lombalgie'],
   ] as [string, string][]) {
     await ouvrir(page, route);
     await expect(page.getByTestId('identifiant')).toHaveText(texte);

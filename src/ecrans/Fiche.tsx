@@ -330,7 +330,7 @@ Source (si possible) :
           </p>
         </div>
       </div>
-      <Identifiant libelle="Exercice" id={ex.id} />
+      <Identifiant libelle="Exercice" id={ex.id} num={ex.num} />
     </article>
   );
 }

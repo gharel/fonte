@@ -12,7 +12,7 @@ import { faisableOuVariante, varianteAFaire } from '../domaine/materiel';
 import { notation, ORDRE_TIERS } from '../domaine/notation';
 import type { Tier } from '../domaine/types';
 import { photoExercice, vignetteExercice } from '../donnees/photos';
-import { nouvelId, type ExerciceModele, type Programme, type RegleProgression, type SeanceModele } from '../domaine/modele';
+import { nouvelId, sansNum, type ExerciceModele, type Programme, type RegleProgression, type SeanceModele } from '../domaine/modele';
 import { regleParDefaut } from '../domaine/progression';
 import { adapterProgramme, pointsDuProgramme } from '../domaine/remplacements';
 import { avisSante } from '../domaine/sante';
@@ -262,7 +262,7 @@ function Detail({ p }: { p: Programme }) {
   };
   const adapter = async () => {
     const { programme, remplacements } = adapterProgramme(p, PAR_ID, EXERCICES, contexte.value);
-    const copie: Programme = { ...programme, id: nouvelId(), origine: 'perso', nom: `${p.nom} (adapté)`, modele: p.modele ?? p.id, creeLe: Date.now() };
+    const copie: Programme = { ...sansNum(programme), id: nouvelId(), origine: 'perso', nom: `${p.nom} (adapté)`, modele: p.modele ?? p.id, creeLe: Date.now() };
     await enregistrerProgramme(copie);
     if (actif || !profil.value.programmeActif) await majProfil({ programmeActif: copie.id, prochaineSeance: 0 });
     const faits = remplacements.filter((r) => r.apres).length;
@@ -270,7 +270,7 @@ function Detail({ p }: { p: Programme }) {
     aller(ancre.programme(copie.id));
   };
   const copier = async () => {
-    const copie: Programme = { ...structuredClone(p), id: nouvelId(), origine: 'perso', nom: `${p.nom} (copie)`, modele: p.modele ?? p.id, creeLe: Date.now() };
+    const copie: Programme = { ...sansNum(structuredClone(p)), id: nouvelId(), origine: 'perso', nom: `${p.nom} (copie)`, modele: p.modele ?? p.id, creeLe: Date.now() };
     await enregistrerProgramme(copie);
     aller(ancre.modifierProgramme(copie.id));
   };
@@ -407,7 +407,7 @@ function Detail({ p }: { p: Programme }) {
           }}
         />
       )}
-      <Identifiant libelle="Programme" id={p.id} />
+      <Identifiant libelle="Programme" id={p.id} num={p.num} />
     </article>
   );
 }

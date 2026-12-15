@@ -59,6 +59,9 @@ function texteDe(ex: Exercice): string {
 export function correspond(ex: Exercice, requete: string): boolean {
   const mots = normaliser(requete).split(' ').filter(Boolean);
   if (mots.length === 0) return true;
+  // Un numéro seul (« 37 » ou « n° 37 ») trouve l’exercice de ce numéro.
+  const numero = /^(?:n°?\s*)?(\d+)$/.exec(requete.trim().toLowerCase());
+  if (numero && ex.num === Number(numero[1])) return true;
   const t = texteDe(ex);
   const compact = t.replace(/ /g, '');
   return mots.every((m) => t.includes(m) || compact.includes(m));

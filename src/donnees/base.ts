@@ -1,6 +1,6 @@
 // Base locale IndexedDB (Dexie), nom « fonte » (ADR 0002). Seules les données de l’utilisateur y sont.
 import Dexie, { type EntityTable, type Transaction } from 'dexie';
-import type { MannequinRetouche, NotePerso, Profil, Programme, Seance, Serie } from '../domaine/modele';
+import { numeroter, type MannequinRetouche, type NotePerso, type Profil, type Programme, type Seance, type Serie } from '../domaine/modele';
 import { migrerDonnees, migrerProgramme, migrerSeance, migrerSerie } from '../domaine/migration-exercices';
 import type { Sauvegarde } from '../domaine/sauvegarde';
 import { RETIRES } from './exercices/retires';
@@ -33,6 +33,8 @@ export class BaseFonte extends Dexie {
     this.version(5).stores({}).upgrade(migrerRetires);
     this.version(6).stores({}).upgrade(migrerRetires);
     this.version(7).stores({}).upgrade(migrerRetires);
+    // Version 8 : numéro unique et stable des programmes personnels et des séances, par date de création.
+    this.version(8).stores({}).upgrade(numeroterTout);
   }
 
   /** Remplace tout par le contenu d’une sauvegarde déjà vérifiée, en une seule transaction. */
@@ -60,6 +62,13 @@ export class BaseFonte extends Dexie {
 export const base = new BaseFonte();
 
 /** Remplace partout les exercices retirés par leur remplaçant (`retires.ts`) et oublie leurs notes et mannequins. */
+async function numeroterTout(tx: Transaction): Promise<void> {
+  const progs = numeroter(await tx.table<Programme, string>('programmes').toArray(), (p) => p.creeLe ?? 0);
+  await tx.table<Programme, string>('programmes').bulkPut(progs);
+  const seances = numeroter(await tx.table<Seance, string>('seances').toArray(), (s) => s.debut);
+  await tx.table<Seance, string>('seances').bulkPut(seances);
+}
+
 async function migrerRetires(tx: Transaction): Promise<void> {
   await tx.table<Programme, string>('programmes').toCollection().modify((p, ref) => {
     ref.value = migrerProgramme(p, RETIRES);

@@ -385,7 +385,7 @@ function DetailSeance({ id }: { id: string }) {
           }}
         />
       )}
-      <Identifiant libelle="Séance" id={s.id} />
+      <Identifiant libelle="Séance" id={s.id} num={s.num} />
     </article>
   );
 }
@@ -552,7 +552,7 @@ function DetailExercice({ id }: { id: string }) {
       <a class="ui-btn ui-btn--outline" href={ancre.exercice(ex.id)} style={{ alignSelf: 'flex-start' }}>
         Fiche de l’exercice
       </a>
-      <Identifiant libelle="Exercice" id={ex.id} />
+      <Identifiant libelle="Exercice" id={ex.id} num={ex.num} />
     </article>
   );
 }

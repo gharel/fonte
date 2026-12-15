@@ -257,13 +257,19 @@ export function Compteur({
   );
 }
 
-/** Numéro d’identification d’un élément (exercice, programme, séance, fiche santé), sélectionnable pour un retour rapide. Les identifiants aléatoires sont abrégés à leurs 8 premiers caractères. */
-export function Identifiant({ libelle, id }: { libelle: string; id: string }) {
+/** Numéro d’identification d’un élément (exercice, programme, séance, fiche santé), sélectionnable pour un retour rapide : le numéro unique d’abord, l’identifiant en petit à côté (un identifiant aléatoire est abrégé à ses 8 premiers caractères). */
+export function Identifiant({ libelle, id, num }: { libelle: string; id: string; num?: number | undefined }) {
   const court = /^[0-9a-f]{8}-[0-9a-f]{4}-/.test(id) ? id.slice(0, 8) : id;
   return (
     <p class="ui-note identifiant" data-testid="identifiant">
-      {libelle} n°{' '}
-      <code>{court}</code>
+      {libelle} n°{'\u00a0'}
+      {num !== undefined ? (
+        <>
+          <strong class="chiffres">{num}</strong> · <code>{court}</code>
+        </>
+      ) : (
+        <code>{court}</code>
+      )}
     </p>
   );
 }
