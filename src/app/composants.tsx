@@ -256,3 +256,14 @@ export function Compteur({
     </span>
   );
 }
+
+/** Numéro d’identification d’un élément (exercice, programme, séance, fiche santé), sélectionnable pour un retour rapide. Les identifiants aléatoires sont abrégés à leurs 8 premiers caractères. */
+export function Identifiant({ libelle, id }: { libelle: string; id: string }) {
+  const court = /^[0-9a-f]{8}-[0-9a-f]{4}-/.test(id) ? id.slice(0, 8) : id;
+  return (
+    <p class="ui-note identifiant" data-testid="identifiant">
+      {libelle} n°{' '}
+      <code>{court}</code>
+    </p>
+  );
+}

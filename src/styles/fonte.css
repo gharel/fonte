@@ -2514,3 +2514,13 @@ body {
   cursor: pointer;
   font-weight: 500;
 }
+
+.identifiant {
+  margin-top: 24px;
+  font-size: var(--text-xs, 0.75rem);
+  user-select: text;
+}
+.identifiant code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  user-select: all;
+}

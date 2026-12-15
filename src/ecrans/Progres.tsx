@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { annoncer } from '../app/annonces';
 import { CarteVolume } from '../app/CarteCorps';
-import { BarreDonnee, LigneExercice, PastilleTier, Retour } from '../app/composants';
+import { BarreDonnee, Identifiant, LigneExercice, PastilleTier, Retour } from '../app/composants';
 import { Confirmation, Dialogue } from '../app/Dialogue';
 import { contexte, datesEntrainement, enregistrerSeance, enregistrerSerie, PAR_ID, profil, programmeActif, seancesFinies, series, supprimerSeance, supprimerSerie } from '../app/etat';
 import { Icone } from '../app/icones';
@@ -385,6 +385,7 @@ function DetailSeance({ id }: { id: string }) {
           }}
         />
       )}
+      <Identifiant libelle="Séance" id={s.id} />
     </article>
   );
 }
@@ -551,6 +552,7 @@ function DetailExercice({ id }: { id: string }) {
       <a class="ui-btn ui-btn--outline" href={ancre.exercice(ex.id)} style={{ alignSelf: 'flex-start' }}>
         Fiche de l’exercice
       </a>
+      <Identifiant libelle="Exercice" id={ex.id} />
     </article>
   );
 }

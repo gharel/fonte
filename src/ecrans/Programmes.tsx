@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { annoncer } from '../app/annonces';
 import { ChoixExercice, ChoixRemplacement } from '../app/ChoixExercice';
-import { BarreDonnee, Compteur, Interrupteur, ListeSources, PastilleSante, PastilleTier, Retour } from '../app/composants';
+import { BarreDonnee, Compteur, Identifiant, Interrupteur, ListeSources, PastilleSante, PastilleTier, Retour } from '../app/composants';
 import { Confirmation } from '../app/Dialogue';
 import { contexte, enregistrerProgramme, EXERCICES, majProfil, PAR_ID, profil, programmes, seanceEnCours, supprimerProgramme } from '../app/etat';
 import { Icone } from '../app/icones';
@@ -407,6 +407,7 @@ function Detail({ p }: { p: Programme }) {
           }}
         />
       )}
+      <Identifiant libelle="Programme" id={p.id} />
     </article>
   );
 }

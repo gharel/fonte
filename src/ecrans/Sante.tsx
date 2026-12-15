@@ -1,4 +1,4 @@
-import { ListeSources, MentionSante, Retour } from '../app/composants';
+import { Identifiant, ListeSources, MentionSante, Retour } from '../app/composants';
 import { EXERCICES, majProfil, profil } from '../app/etat';
 import { Icone } from '../app/icones';
 import { ancre } from '../app/routage';
@@ -116,6 +116,7 @@ export function FicheSante({ id }: { id: string }) {
         <h2 id="titre-sources-sante">Sources</h2>
         <ListeSources cles={p.sources} />
       </section>
+      <Identifiant libelle="Fiche santé" id={p.id} />
     </article>
   );
 }

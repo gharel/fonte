@@ -177,7 +177,7 @@ test('programmes : fréquence par muscle, et avertissement au-delà de deux exer
     ['dips', 'Dips aux barres parallèles'],
     ['pompe en', 'Pompe en déficit'],
     ['écarté', 'Écarté au sol aux haltères'],
-  ]) {
+  ] as [string, string][]) {
     await page.getByRole('button', { name: 'Ajouter un exercice' }).first().click();
     await page.getByRole('searchbox', { name: 'Rechercher' }).fill(recherche);
     const seul = page.getByLabel('Seulement avec mon matériel');
@@ -280,4 +280,15 @@ test('bibliothèque : le retour depuis une fiche garde les filtres et la positio
   await expect(page.getByLabel('Rechercher un exercice')).toHaveValue('e');
   await expect(page.locator('#pilule-materiel')).toHaveClass(/pilule-filtre--actif/);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(avant - 40);
+});
+
+test('les fiches détail affichent leur numéro d’identification', async ({ page }) => {
+  for (const [route, texte] of [
+    ['#exercices/squat', 'Exercice n° squat'],
+    ['#programmes/full-body', 'Programme n° full-body'],
+    ['#sante/lombalgie', 'Fiche santé n° lombalgie'],
+  ]) {
+    await ouvrir(page, route!);
+    await expect(page.getByTestId('identifiant')).toHaveText(texte!);
+  }
 });

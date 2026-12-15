@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { CarteMuscles } from '../app/CarteCorps';
-import { BarreDonnee, EncartsSante, ListeSources, PastilleTier, PhotoExercice, Refs } from '../app/composants';
+import { BarreDonnee, EncartsSante, Identifiant, ListeSources, PastilleTier, PhotoExercice, Refs } from '../app/composants';
 import { contexte, noter, PAR_ID, profil, series } from '../app/etat';
 import { Icone } from '../app/icones';
 import { SectionMannequin } from '../app/SectionMannequin';
@@ -330,6 +330,7 @@ Source (si possible) :
           </p>
         </div>
       </div>
+      <Identifiant libelle="Exercice" id={ex.id} />
     </article>
   );
 }
