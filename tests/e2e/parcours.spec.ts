@@ -165,6 +165,30 @@ test('programme personnel : création, ajout d’un exercice, volume', async ({ 
   await expect(page.getByText('Mon haut du corps')).toBeVisible();
 });
 
+test('programmes : fréquence par muscle, et avertissement au-delà de deux exercices par muscle (spec 014)', async ({ page }) => {
+  await chargerDonnees(page);
+  await ouvrir(page, '#programmes/full-body');
+  await expect(page.locator('[data-frequence]')).toContainText('Chaque grand muscle : 3 fois par semaine.');
+  await expect(page.getByText('Plus de deux exercices pour')).toHaveCount(0);
+  await ouvrir(page, '#programmes');
+  await page.getByRole('button', { name: 'Programme vide' }).click();
+  await page.waitForURL(/\/modifier$/);
+  for (const [recherche, nom] of [
+    ['dips', 'Dips aux barres parallèles'],
+    ['pompe en', 'Pompe en déficit'],
+    ['écarté', 'Écarté au sol aux haltères'],
+  ]) {
+    await page.getByRole('button', { name: 'Ajouter un exercice' }).first().click();
+    await page.getByRole('searchbox', { name: 'Rechercher' }).fill(recherche);
+    const seul = page.getByLabel('Seulement avec mon matériel');
+    if (await seul.isChecked()) await seul.uncheck();
+    await page.getByRole('dialog').getByRole('button').filter({ has: page.locator('.ligne__titre', { hasText: new RegExp(`^${nom}$`) }) }).click();
+    await expect(page.getByRole('button', { name: `Retirer « ${nom} »` })).toBeVisible();
+  }
+  await expect(page.getByText('Plus de deux exercices pour : pectoraux (3).')).toBeVisible();
+  expect(await violationsAxe(page)).toEqual([]);
+});
+
 test('sauvegarde : un fichier invalide est refusé sans rien changer', async ({ page }) => {
   await chargerDonnees(page);
   await ouvrir(page, '#profil/sauvegarde');

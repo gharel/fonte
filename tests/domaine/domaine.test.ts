@@ -11,6 +11,7 @@ import { notation, score, tierDe } from '../../src/domaine/notation';
 import { dernieresSeries, suggerer } from '../../src/domaine/progression';
 import { correspond, filtrer, FILTRES_VIDES, parTier, type Contexte } from '../../src/domaine/recherche';
 import { adapterProgramme, alternatives } from '../../src/domaine/remplacements';
+import { depassements } from '../../src/domaine/frequence';
 import { decaler, reposConseille, restant } from '../../src/domaine/repos';
 import { aRemplacer, avisSante } from '../../src/domaine/sante';
 import { chrono, duree, normaliser } from '../../src/domaine/texte';
@@ -144,6 +145,14 @@ describe('programmes et remplacements', () => {
     const { programme: adapte, remplacements } = adapterProgramme(programme, PAR_ID, EXERCICES, c);
     const restants = adapte.seances.flatMap((s) => s.exercices).filter((l) => !faisableOuVariante(ex(l.exerciceId), c.materiel));
     expect(restants.length).toBe(remplacements.filter((r) => r.apres === null).length);
+  });
+
+  it('adapter ne fait jamais dépasser deux exercices par muscle (spec 014)', () => {
+    for (const p of PROGRAMME_FOURNI.values())
+      for (const materiel of [[], ['elastique', 'ancrage-porte'], ['halteres']] as Materiel[][]) {
+        const { programme: adapte } = adapterProgramme(p, PAR_ID, EXERCICES, ctx(materiel));
+        expect(depassements(adapte, PAR_ID), `${p.id} ${materiel.join(',')}`).toEqual([]);
+      }
   });
 
   it('variante à faire : la première déclinaison faisable quand l’exercice ne l’est pas', () => {

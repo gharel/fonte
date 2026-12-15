@@ -7,6 +7,7 @@ import { PROGRAMMES_FOURNIS } from '../../src/donnees/programmes';
 import { PROBLEMES } from '../../src/donnees/sante';
 import { SOURCES } from '../../src/donnees/sources';
 import { dureeSeance } from '../../src/domaine/generateur';
+import { depassements, frequenceGroupe, frequenceParMuscle, GRANDS_MUSCLES } from '../../src/domaine/frequence';
 import { REGLAGES_DEFAUT } from '../../src/domaine/modele';
 import { DEUX_CHARGES, PART_CORPS, UNE_CHARGE_MALGRE_LE_NOM } from '../../src/donnees/tonnage';
 import { ATOUTS, CONTRAINTES, MUSCLES, type Exercice, type Muscle } from '../../src/domaine/types';
@@ -139,6 +140,15 @@ describe('programmes fournis : 3 séries, durée annoncée réaliste', () => {
           if (a && b) expect(groupeMusculaire(a) !== groupeMusculaire(b) || sansMuscleCommun(a, b), `${s.id} ${cle}`).toBe(true);
         }
       }
+  });
+  it('deux exercices au plus par muscle ; chaque grand muscle au moins deux fois par semaine, push pull legs excepté (spec 014)', () => {
+    for (const p of PROGRAMMES_FOURNIS) {
+      expect(depassements(p, PAR_ID), p.id).toEqual([]);
+      if (p.id === 'ppl') continue;
+      const f = frequenceParMuscle(p, PAR_ID);
+      if (f.size === 0) continue;
+      for (const g of GRANDS_MUSCLES) expect(frequenceGroupe(f, g), `${p.id} ${g.join('/')}`).toBeGreaterThanOrEqual(2);
+    }
   });
   it('durée annoncée à 10 minutes près de l’estimation de chaque séance', () => {
     for (const p of PROGRAMMES_FOURNIS)

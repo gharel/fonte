@@ -1,6 +1,7 @@
 // Programme sur mesure (docs/specs/003-programme-sur-mesure.md).
 // Volume [15] [16] [51] ; fréquence [16] [17] ; charges [18a] [18b] ; repos [19a] [19b] ; temps et supersets [23] [51] ;
-// split ou corps entier [49] ; types selon l’expérience [50].
+// split ou corps entier [49] ; types selon l’expérience [50] ; deux exercices par muscle (spec 014).
+import { EXERCICES_PAR_MUSCLE, frequenceParMuscle, scoreFrequence } from './frequence';
 import { LIBELLES_MUSCLE } from './libelles';
 import { faisable, faisableOuVariante, texteMateriel, varianteAFaire } from './materiel';
 import type { ExerciceModele, Programme, Reglages, SeanceModele } from './modele';
@@ -349,19 +350,29 @@ export function genererProgramme(
   let seances: SeanceTravail[] = [];
   /**
    * Le meilleur exercice du bloc absent de la séance ; un exercice pas encore pris ailleurs dans le programme
-   * passe devant s’il est presque aussi bien noté (variété sans perdre en qualité). Sinon, un bloc de repli.
+   * passe devant s’il est presque aussi bien noté (variété sans perdre en qualité). Deux exercices différents
+   * au plus par muscle cible sur la semaine : au-delà, seul un exercice déjà pris revient (spec 014).
+   * Sinon, un bloc de repli. « limite » : des exercices existent, mais le muscle a déjà ses deux exercices.
    */
-  const choisir = (cle: CleBloc, seance: SeanceTravail): Exercice | null => {
+  const choisir = (cle: CleBloc, seance: SeanceTravail): Exercice | null | 'limite' => {
     const dansSeance = new Set(seance.lignes.map((l) => l.ex.id));
-    const ailleurs = new Set(seances.flatMap((s) => s.lignes.map((l) => l.ex.id)));
+    const pris = seances.flatMap((s) => s.lignes.map((l) => l.ex));
+    const ailleurs = new Set(pris.map((e) => e.id));
+    const autorise = (ex: Exercice) => {
+      const m = ex.muscles.principaux[0];
+      return ailleurs.has(ex.id) || new Set(pris.filter((e) => e.muscles.principaux[0] === m).map((e) => e.id)).size < EXERCICES_PAR_MUSCLE;
+    };
+    let limite = false;
     for (const c of [cle, ...(REPLIS[cle] ?? [])]) {
-      const liste = options(c).filter((x) => !dansSeance.has(x.ex.id));
+      const possibles = options(c).filter((x) => !dansSeance.has(x.ex.id));
+      const liste = possibles.filter((x) => autorise(x.ex));
+      if (possibles.length > liste.length) limite = true;
       const meilleur = liste[0];
       if (!meilleur) continue;
       const neuf = liste.find((x) => !ailleurs.has(x.ex.id));
       return neuf && neuf.cle >= meilleur.cle - 1 ? neuf.ex : meilleur.ex;
     }
-    return null;
+    return limite ? 'limite' : null;
   };
 
   // 1. Séances types et exercices.
@@ -371,6 +382,7 @@ export function genererProgramme(
     if (!s) return;
     g.blocs.forEach(([cle, priorite], ordre) => {
       const ex = choisir(cle, s);
+      if (ex === 'limite') return;
       if (!ex) {
         const m = BLOCS[cle].muscles[0];
         if (m && priorite < 3) introuvables.add(m);
@@ -452,7 +464,7 @@ export function genererProgramme(
     for (const { s } of ordreSeances) {
       for (const cle of BLOCS_AJOUT.get(m) ?? []) {
         const ex = choisir(cle, s);
-        if (!ex) continue;
+        if (!ex || ex === 'limite') continue;
         const ligne: Ligne = { bloc: cle, priorite: 2, ex, ordre: Math.max(0, ...s.lignes.map((l) => l.ordre)) + 1 };
         s.lignes.push(ligne);
         if (duree(s) <= demande.minutes) {
@@ -514,6 +526,8 @@ export function genererProgramme(
 export const TOLERANCE_COUVERTURE = 0.03;
 /** Écart de temps par semaine sous lequel deux types sont jugés aussi courts (10 %). */
 export const TOLERANCE_TEMPS = 0.1;
+/** Écart de fréquence moyenne sous lequel deux types sont jugés aussi fréquents (spec 014). */
+export const TOLERANCE_FREQUENCE = 0.25;
 
 /**
  * Départage selon l’expérience [50] : le plus simple d’abord pour un débutant ou un intermédiaire
@@ -540,6 +554,8 @@ export interface ComparaisonType {
   type: TypeProgramme;
   couverture: number;
   minutesSemaine: number;
+  /** Fois par semaine en moyenne pour les grands muscles, plafonné à 3 (spec 014). */
+  frequence: number;
   resultat: ResultatGeneration;
 }
 
@@ -556,7 +572,8 @@ const parSemaine = (minutes: number) => dureeLongue(minutes * 60_000);
 
 /**
  * Type conseillé [49] [50] [51] : la meilleure couverture des séries visées, à 3 points près ;
- * parmi ces types, les plus courts par semaine, à 10 % près ; puis l’ordre de préférence de l’expérience.
+ * parmi ces types, les plus courts par semaine, à 10 % près ; puis les grands muscles les plus souvent
+ * travaillés, à 0,25 fois près (spec 014) ; puis l’ordre de préférence de l’expérience.
  */
 export function conseillerType(
   demande: Omit<Demande, 'type'>,
@@ -565,28 +582,40 @@ export function conseillerType(
   reglages: Reglages,
   ids: { id: string; maintenant: number },
 ): Conseil {
+  const parId = new Map(tous.map((e) => [e.id, e]));
   const types = TYPES_PROGRAMME.filter((t) => raisonIndisponible(t, demande.niveau, demande.seances) === null).map((type): ComparaisonType => {
     const resultat = genererProgramme({ ...demande, type }, tous, ctx, reglages, ids);
-    return { type, couverture: couverture(resultat.volume), minutesSemaine: minutesParSemaine(resultat, demande.seances), resultat };
+    return {
+      type,
+      couverture: couverture(resultat.volume),
+      minutesSemaine: minutesParSemaine(resultat, demande.seances),
+      frequence: scoreFrequence(frequenceParMuscle(resultat.programme, parId)),
+      resultat,
+    };
   });
   const meilleure = Math.max(...types.map((t) => t.couverture));
   const proches = types.filter((t) => t.couverture >= meilleure - TOLERANCE_COUVERTURE);
   const plusCourt = Math.min(...proches.map((t) => t.minutesSemaine));
   const finalistes = proches.filter((t) => t.minutesSemaine <= plusCourt * (1 + TOLERANCE_TEMPS));
+  const plusFrequent = Math.max(...finalistes.map((t) => t.frequence));
+  const frequents = finalistes.filter((t) => t.frequence >= plusFrequent - TOLERANCE_FREQUENCE);
   const ordre = preferences(demande.niveau);
-  const choisi = [...finalistes].sort((a, b) => ordre.indexOf(a.type) - ordre.indexOf(b.type))[0] ?? types[0];
+  const choisi = [...frequents].sort((a, b) => ordre.indexOf(a.type) - ordre.indexOf(b.type))[0] ?? types[0];
   if (!choisi) throw new Error('aucun type ouvert');
 
   const contexteSeances = `Avec ${pluriel(demande.seances, 'séance')} de ${demande.minutes} minutes`;
   const loin = types.filter((t) => !proches.includes(t)).sort((a, b) => b.couverture - a.couverture)[0];
   const plusLong = proches.filter((t) => !finalistes.includes(t)).sort((a, b) => b.couverture - a.couverture)[0];
-  const egal = finalistes.find((t) => t !== choisi);
+  const egal = frequents.find((t) => t !== choisi);
+  const moinsFrequent = finalistes.filter((t) => !frequents.includes(t)).sort((a, b) => b.frequence - a.frequence)[0];
   let pourquoi: string;
   if (types.length === 1) pourquoi = `${contexteSeances} par semaine, c’est le seul type qui travaille tout le corps.`;
   else if (proches.length === 1 && loin)
     pourquoi = `${contexteSeances}, c’est lui qui place le plus de séries visées : ${pourcent(choisi.couverture)}, contre ${pourcent(loin.couverture)} pour ${DANS_PHRASE[loin.type]}.`;
   else if (!egal && plusLong)
     pourquoi = `Autant de séries visées que ${DANS_PHRASE[plusLong.type]} (${pourcent(choisi.couverture)} contre ${pourcent(plusLong.couverture)}), en moins de temps : environ ${parSemaine(choisi.minutesSemaine)} par semaine contre ${parSemaine(plusLong.minutesSemaine)}.`;
+  else if (!egal && moinsFrequent)
+    pourquoi = `Séries visées et temps proches ${APRES_DE[moinsFrequent.type]}, mais chaque grand muscle y revient plus souvent : ${nombreFr(choisi.frequence)} fois par semaine en moyenne, contre ${nombreFr(moinsFrequent.frequence)} [16] [17].`;
   else if (egal && demande.niveau === 3)
     pourquoi = `Séries visées et temps proches ${APRES_DE[egal.type]} : pour un pratiquant avancé, Fonte préfère des séances plus spécialisées, avec plus de séries par muscle et par séance [50].`;
   else if (egal) pourquoi = `Séries visées et temps proches ${APRES_DE[egal.type]} : Fonte préfère le plus simple [50].`;

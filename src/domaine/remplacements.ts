@@ -1,4 +1,5 @@
 // Alternatives d’un exercice et adaptation d’un programme au matériel et à la santé (docs/PLAN.md § 8.1, § 9.2).
+import { EXERCICES_PAR_MUSCLE } from './frequence';
 import { faisableOuVariante } from './materiel';
 import type { Programme } from './modele';
 import { notation } from './notation';
@@ -52,7 +53,11 @@ export interface Remplacement {
   raison: 'materiel' | 'sante';
 }
 
-/** « Adapter à mon matériel » : chaque exercice absent ou à éviter remplacé par sa meilleure alternative. */
+/**
+ * « Adapter à mon matériel » : chaque exercice absent ou à éviter remplacé par sa meilleure alternative,
+ * en gardant deux exercices différents au plus par muscle cible (spec 014) : un exercice déjà au programme
+ * passe devant un troisième ; s’il n’y en a pas, la meilleure alternative reste.
+ */
 export function adapterProgramme(
   programme: Programme,
   parId: ReadonlyMap<string, Exercice>,
@@ -60,6 +65,14 @@ export function adapterProgramme(
   ctx: Contexte,
 ): { programme: Programme; remplacements: Remplacement[] } {
   const remplacements: Remplacement[] = [];
+  /** Exercices du programme, mis à jour à chaque remplacement : clé de ligne → exercice. */
+  const actuels = new Map<string, string>(programme.seances.flatMap((s) => s.exercices.map((l): [string, string] => [`${s.id}/${l.cle}`, l.exerciceId])));
+  const convient = (e: Exercice, cle: string) => {
+    const m = e.muscles.principaux[0];
+    const autres = [...actuels].filter(([k]) => k !== cle).map(([, id]) => parId.get(id)).filter((x): x is Exercice => !!x);
+    if (autres.some((x) => x.id === e.id)) return true;
+    return new Set(autres.filter((x) => x.muscles.principaux[0] === m && (x.type === 'force' || x.type === 'gainage')).map((x) => x.id)).size < EXERCICES_PAR_MUSCLE;
+  };
   const seances = programme.seances.map((s) => ({
     ...s,
     exercices: s.exercices.map((ligne) => {
@@ -68,7 +81,10 @@ export function adapterProgramme(
       const manque = !faisableOuVariante(ex, ctx.materiel);
       const sante = !manque && aRemplacer(ex, ctx.sante);
       if (!manque && !sante) return ligne;
-      const choix = alternatives(ex, tous, ctx)[0]?.exercice ?? null;
+      const cle = `${s.id}/${ligne.cle}`;
+      const liste = alternatives(ex, tous, ctx).map((a) => a.exercice);
+      const choix = liste.find((e) => convient(e, cle)) ?? liste[0] ?? null;
+      if (choix) actuels.set(cle, choix.id);
       remplacements.push({ seanceId: s.id, cle: ligne.cle, avant: ex.id, apres: choix?.id ?? null, raison: manque ? 'materiel' : 'sante' });
       if (!choix) return ligne;
       return {

@@ -1,6 +1,6 @@
 # 014 : chaque muscle trois fois par semaine, deux exercices par muscle
 
-Statut : **validée** (15 décembre 2026), à coder.
+Statut : **codée** (15 décembre 2026).
 
 ## Besoin
 
@@ -16,17 +16,20 @@ Appliquer aux programmes les règles d’entraînement que Nico Dalam suit depui
 
 ### Fréquence
 
-- Un programme fourni travaille chaque grand muscle (pectoraux, dos, épaules, quadriceps, ischio-jambiers, fessiers) **au moins deux fois par semaine**, et **trois fois** quand son nombre de séances le permet (test), sauf le push pull legs (voir plus bas).
+- Un programme fourni travaille chaque grand muscle (pectoraux, dos au sens du grand dorsal ou du haut du dos, quadriceps, ischio-jambiers, fessiers ; `GRANDS_MUSCLES` dans `src/domaine/frequence.ts`) **au moins deux fois par semaine**, et **trois fois** quand son nombre de séances le permet (test), sauf le push pull legs (voir plus bas).
 - Le générateur (`src/domaine/generateur.ts`) calcule la fréquence par muscle de ce qu’il propose et, à volume égal, préfère le type qui atteint trois fois par semaine (après les critères actuels : séries visées, puis temps par semaine).
 - **Push pull legs inchangé** (décision du 15 décembre 2026) : le programme fourni et le type du générateur restent tels quels, trois à six séances ; la règle de fréquence ne s’y applique pas.
-- La fiche d’un programme affiche « Chaque muscle : N fois par semaine » à côté des séries par muscle (spec 005).
+- Une séance « travaille » un muscle quand l’un de ses exercices de force ou de gainage l’a en muscle principal ou secondaire ; chaque séance type revient parSemaine / nombre de séances fois par semaine.
+- La fiche d’un programme et son éditeur affichent « Chaque grand muscle : N (à M) fois par semaine » sous le volume par semaine.
+- Le conseil du type départage, après les séries visées et le temps, par la fréquence moyenne des grands muscles (plafonnée à 3, à 0,25 près), puis par la préférence de l’expérience.
 
 ### Deux exercices par muscle
 
 - Dans un programme, un même premier muscle principal compte **au plus deux exercices différents** sur toute la semaine (les déclinaisons et variantes faites à la place comptent pour l’exercice qu’elles remplacent).
 - Pour atteindre le volume, on répète les mêmes exercices d’une séance à l’autre plutôt que d’en ajouter.
 - Le générateur et « Adapter » respectent cette limite ; un programme personnel modifié à la main qui la dépasse reçoit un avertissement, sans blocage.
-- Programmes fournis à revoir : **Calisthénie** (quadriceps : fente bulgare, squat et reverse Nordic, soit trois) ; les autres sont à vérifier par le test.
+- **Calisthénie** : le reverse Nordic de la séance B devient un Nordic curl ; les quadriceps gardent deux exercices (fente bulgare, squat) et les ischio-jambiers passent de 1,5 à 3 fois par semaine. Les autres programmes fournis respectaient déjà les deux règles.
+- « Adapter » prend, parmi les alternatives, un exercice déjà au programme ou qui ne fait pas dépasser deux exercices ; sinon la meilleure alternative.
 
 ### Inchangé
 
@@ -42,9 +45,9 @@ Appliquer aux programmes les règles d’entraînement que Nico Dalam suit depui
 
 ## Tests
 
-- Domaine : fréquence par muscle d’un programme (séances × présence du muscle en premier muscle principal ou secondaire compté à 0,5 selon [16]) ; au plus deux exercices par premier muscle principal sur la semaine .
+- Domaine (`tests/domaine/frequence.test.ts`) : fréquence par muscle d’un programme ; au plus deux exercices par premier muscle principal sur la semaine .
 - Données : les programmes fournis de force (hors push pull legs pour la fréquence) respectent la fréquence minimale et la limite de deux exercices ; durée annoncée toujours à 10 minutes près de `dureeSeance`.
-- Générateur : à volume égal, le type à trois fois par semaine est conseillé ; jamais plus de deux exercices par muscle.
+- Générateur : à volume égal, le type à trois fois par semaine est conseillé ; jamais plus de deux exercices par muscle ; « Adapter » non plus.
 - E2E : la fiche d’un programme affiche la fréquence par muscle ; l’avertissement apparaît quand un programme personnel dépasse deux exercices pour un muscle.
 
 ## Sources

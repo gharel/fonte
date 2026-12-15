@@ -168,7 +168,7 @@ export const PROGRAMMES_FOURNIS: Programme[] = [
         ['traction-pronation', 3, ...L, { superset: 'A', repos: 90 }],
         ['squat', 3, ...L, { superset: 'A', repos: 90 }],
         ['pompe-deficit', 3, ...L, { superset: 'B', repos: 90 }],
-        ['nordic-inverse', 3, ...L, { superset: 'B', repos: 90 }],
+        ['nordic-curl', 3, ...L, { superset: 'B', repos: 90 }],
         ['traction-australienne', 3, ...L, { superset: 'C', repos: 90 }],
         ['pike-push-up', 3, ...L, { superset: 'C', repos: 90 }],
         ['copenhague', 3, 20, 30, { repos: 60 }],

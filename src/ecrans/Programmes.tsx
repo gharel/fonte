@@ -16,6 +16,7 @@ import { nouvelId, type ExerciceModele, type Programme, type RegleProgression, t
 import { regleParDefaut } from '../domaine/progression';
 import { adapterProgramme, pointsDuProgramme } from '../domaine/remplacements';
 import { avisSante } from '../domaine/sante';
+import { depassements, fourchetteFrequence, frequenceParMuscle } from '../domaine/frequence';
 import { duree, fourchette, nombre, pluriel } from '../domaine/texte';
 import { classer, lireVolume, REPERES_VOLUME, TEXTES_VOLUME, volumeHebdo } from '../domaine/volume';
 import { SurMesure } from './SurMesure';
@@ -185,7 +186,36 @@ function Volume({ p }: { p: Programme }) {
         Séries par semaine : directes comptées 1, indirectes 0,5. Repères tracés : 4 au minimum, 10 et plus pour la prise de muscle, rendements décroissants au-delà de 20 environ [15] [16].
         {v[0] && ` ${LIBELLES_MUSCLE[v[0][0]]} : ${TEXTES_VOLUME[lireVolume(v[0][1])].toLowerCase()}`}
       </p>
+      <Frequence p={p} />
     </div>
+  );
+}
+
+/** Fréquence des grands muscles et, pour un programme personnel, plus de deux exercices pour un muscle (spec 014). */
+function Frequence({ p }: { p: Programme }) {
+  const f = fourchetteFrequence(frequenceParMuscle(p, PAR_ID));
+  const trop = p.origine === 'perso' ? depassements(p, PAR_ID) : [];
+  const fois = (n: number) => nombre(n);
+  return (
+    <>
+      {f && (
+        <p class="ui-note" data-frequence>
+          <strong>Chaque grand muscle : {f[0] === f[1] ? fois(f[0]) : `${fois(f[0])} à ${fois(f[1])}`} fois par semaine.</strong> Au moins deux fois est le
+          repère ; à volume égal, la fréquence aide surtout la force et le geste, pas la prise de muscle [16] [17].
+        </p>
+      )}
+      {trop.length > 0 && (
+        <div class="encart encart--adapter" role="note">
+          <Icone nom="alerte" />
+          <div>
+            <strong>
+              Plus de deux exercices pour : {trop.map(([m, n]) => `${LIBELLES_MUSCLE[m].toLowerCase()} (${n})`).join(', ')}.
+            </strong>
+            <span>Deux exercices par muscle, repris d’une séance à l’autre, s’apprennent mieux et laissent voir les progrès. Ce n’est qu’un conseil.</span>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

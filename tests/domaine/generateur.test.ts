@@ -8,10 +8,12 @@ import {
   raisonIndisponible,
   preferences,
   TOLERANCE_COUVERTURE,
+  TOLERANCE_FREQUENCE,
   TOLERANCE_TEMPS,
   TYPES_PROGRAMME,
   type Demande,
 } from '../../src/domaine/generateur';
+import { depassements } from '../../src/domaine/frequence';
 import { faisableOuVariante } from '../../src/domaine/materiel';
 import { REGLAGES_DEFAUT, type ProblemeDeclare } from '../../src/domaine/modele';
 import { aRemplacer } from '../../src/domaine/sante';
@@ -52,7 +54,7 @@ describe('type de programme', () => {
       for (let seances = 1; seances <= 6; seances++)
         for (const minutes of [20, 30, 45, 60, 90]) grille.push([{ niveau, seances, minutes, charges: 'lourdes' }, materiel]);
 
-  it('conseil : la meilleure couverture à 3 points près, le plus court à 10 % près, puis l’expérience', () => {
+  it('conseil : la meilleure couverture à 3 points près, le plus court à 10 % près, le plus fréquent, puis l’expérience', () => {
     for (const [d, materiel] of grille) {
       const c = conseiller(d, materiel);
       const cas = JSON.stringify({ ...d, materiel });
@@ -66,8 +68,11 @@ describe('type de programme', () => {
       const plusCourt = Math.min(...proches.map((t) => t.minutesSemaine));
       const finalistes = proches.filter((t) => t.minutesSemaine <= plusCourt * (1 + TOLERANCE_TEMPS));
       expect(finalistes, cas).toContain(choisi);
+      const plusFrequent = Math.max(...finalistes.map((t) => t.frequence));
+      const frequents = finalistes.filter((t) => t.frequence >= plusFrequent - TOLERANCE_FREQUENCE);
+      expect(frequents, cas).toContain(choisi);
       const ordre = preferences(d.niveau);
-      for (const f of finalistes) expect(ordre.indexOf(choisi.type), cas).toBeLessThanOrEqual(ordre.indexOf(f.type));
+      for (const f of frequents) expect(ordre.indexOf(choisi.type), cas).toBeLessThanOrEqual(ordre.indexOf(f.type));
       expect(c.pourquoi.length, cas).toBeGreaterThan(20);
       for (const t of c.types) {
         expect(t.couverture).toBeGreaterThan(0);
@@ -75,6 +80,11 @@ describe('type de programme', () => {
         expect(t.couverture).toBe(couverture(t.resultat.volume));
       }
     }
+  });
+
+  it('jamais plus de deux exercices différents par muscle sur la semaine (spec 014)', () => {
+    for (const [d, materiel] of grille)
+      for (const t of conseiller(d, materiel).types) expect(depassements(t.resultat.programme, PAR_ID), `${t.type} ${JSON.stringify(d)}`).toEqual([]);
   });
 
   it('le temps par séance change le conseil', () => {
