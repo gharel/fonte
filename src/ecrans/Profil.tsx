@@ -1,4 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
+import { RechercheMaj } from '../app/MiseAJour';
 import { bip, demanderNotifications, preparerSon } from '../app/alarme';
 import { annoncer } from '../app/annonces';
 import { Compteur, Interrupteur, ListeSources, MentionSante, Retour } from '../app/composants';
@@ -379,6 +380,10 @@ function PageReglages() {
             <option value="femme">Femme</option>
           </select>
         </div>
+      </section>
+      <section class="carte" aria-labelledby="titre-version">
+        <h2 id="titre-version">Version</h2>
+        <RechercheMaj />
       </section>
     </section>
   );

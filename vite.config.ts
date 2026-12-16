@@ -22,7 +22,7 @@ export default defineConfig(({ command, isPreview }) => ({
   plugins: [
     preact(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       injectRegister: false,
       pwaAssets: { config: true, overrideManifestIcons: true, injectThemeColor: false },
       manifest: {
@@ -57,7 +57,6 @@ export default defineConfig(({ command, isPreview }) => ({
         navigateFallbackDenylist: [/\/maquette\//],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
-        skipWaiting: true,
       },
     }),
     copierMaquette(),

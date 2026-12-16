@@ -6,6 +6,7 @@ import { Annonces } from './annonces';
 import { BoutonInstaller, BoutonTheme, LienPerso } from './boutons';
 import { pret, PAR_ID, profil, route, seanceEnCours } from './etat';
 import { Icone, SpriteIcones } from './icones';
+import { BandeauMaj } from './MiseAJour';
 import { ONGLETS, ongletDe, type Route } from './routage';
 import { maintenant } from './seance-etat';
 
@@ -194,6 +195,7 @@ export function Coque() {
             <BoutonTheme />
             <LienPerso />
           </header>
+          {r.ecran !== 'seance' && <BandeauMaj />}
           <main id="contenu" tabIndex={-1}>
             {pret.value ? (
               <Ecran r={r} />

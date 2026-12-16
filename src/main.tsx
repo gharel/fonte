@@ -2,7 +2,7 @@ import '@fontsource-variable/inter';
 import './styles/socle-shadcn.css';
 import './styles/fonte.css';
 import { render } from 'preact';
-import { registerSW } from 'virtual:pwa-register';
+import { demarrerMaj } from './app/maj';
 import { Coque, prechargerEcrans } from './app/Coque';
 import { effect } from '@preact/signals';
 import { demarrerEtat, pret, route } from './app/etat';
@@ -49,17 +49,6 @@ void demarrerEtat().then(() => {
   setTimeout(prechargerEcrans, 0);
 });
 
-// Hors ligne : tout le site est mis en cache ; une nouvelle version s’installe d’elle-même et recharge la page,
-// sans réafficher l’écran de lancement (seulement pour une mise à jour, pas pour la première installation).
-if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    try {
-      sessionStorage.setItem('fonte:maj', '1');
-    } catch {
-      // Stockage bloqué : l’écran de lancement s’affichera, sans gravité.
-    }
-  });
-}
-registerSW({ immediate: true });
-// Ancien cache des grandes photos, aux adresses sans empreinte : il gardait les photos refaites dans leur ancienne version.
-if ('caches' in window) void caches.delete('fonte-photos').catch(() => undefined);
+// Hors ligne : tout le site est mis en cache. Une nouvelle version attend l’accord de l’utilisateur (spec 015) :
+// jamais de rechargement au milieu d’une séance.
+if (import.meta.env.PROD) demarrerMaj({ url: `${import.meta.env.BASE_URL}sw.js`, cle: 'fonte:maj' });

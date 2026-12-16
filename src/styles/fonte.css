@@ -2524,3 +2524,32 @@ body {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   user-select: all;
 }
+
+/* Mises à jour : bouton des réglages et bandeau */
+.recherche-maj {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.bandeau-maj {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--primary-soft);
+  font-size: 14px;
+  font-weight: 500;
+}
+.bandeau-maj p {
+  margin: 0;
+}
+.bandeau-maj__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
