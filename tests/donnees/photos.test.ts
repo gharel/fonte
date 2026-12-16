@@ -1,8 +1,11 @@
 // Photos des exercices (docs/specs/006-photos-exercices.md).
+import { createHash } from 'node:crypto';
 import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { EXERCICES, PAR_ID } from '../../src/donnees/exercices';
 import ids from '../../src/donnees/photos.json';
+import versions from '../../src/donnees/photos-versions.json';
+import { photoExercice } from '../../src/donnees/photos';
 
 /** Largeur et hauteur d’un fichier WebP (VP8, VP8L ou VP8X), d’après ses 32 premiers octets. */
 function tailleWebp(chemin: string): [number, number] {
@@ -45,6 +48,14 @@ describe('photos des exercices', () => {
     if (existsSync('public/photos')) {
       const publiees = readdirSync('public/photos').filter((f) => f.endsWith('.webp'));
       expect(publiees.map((f) => f.replace('.webp', '')).sort()).toEqual([...ids].sort());
+    }
+  });
+
+  it('l’adresse de chaque grande photo porte l’empreinte du fichier : une photo refaite n’est pas servie depuis l’ancien cache', () => {
+    expect(Object.keys(versions).sort()).toEqual([...ids].sort());
+    for (const id of ids) {
+      const empreinte = createHash('sha256').update(readFileSync(`public/photos/${id}.webp`)).digest('hex').slice(0, 8);
+      expect(photoExercice(id), id).toMatch(new RegExp(`photos/${id}\\.webp\\?v=${empreinte}$`));
     }
   });
 

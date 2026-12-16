@@ -61,3 +61,5 @@ if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
   });
 }
 registerSW({ immediate: true });
+// Ancien cache des grandes photos, aux adresses sans empreinte : il gardait les photos refaites dans leur ancienne version.
+if ('caches' in window) void caches.delete('fonte-photos').catch(() => undefined);

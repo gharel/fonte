@@ -42,13 +42,14 @@ export default defineConfig(({ command, isPreview }) => ({
         ],
       },
       workbox: {
-        // Vignettes des exercices dans l’appli installée ; grandes photos mises en cache à la première lecture (ADR 0005).
+        // Vignettes des exercices dans l’appli installée ; grandes photos mises en cache à la première lecture (ADR 0005),
+        // sous une adresse qui porte leur empreinte (src/donnees/photos.ts).
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}', 'photos/vignettes/*.webp'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => /\/photos\/[^/]+\.webp$/.test(url.pathname),
             handler: 'CacheFirst',
-            options: { cacheName: 'fonte-photos', expiration: { maxEntries: 400 } },
+            options: { cacheName: 'fonte-photos-2', expiration: { maxEntries: 400 } },
           },
         ],
         // Polices : seuls les sous-ensembles latins servent au français.

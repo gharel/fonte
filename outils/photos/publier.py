@@ -1,6 +1,8 @@
 # Publie les photos relues (spec 006) : choix.json { id: graine } -> public/photos/<id>.webp (960 x 720)
-# et public/photos/vignettes/<id>.webp (240 x 180), puis src/donnees/photos.json (liste triée des identifiants).
+# et public/photos/vignettes/<id>.webp (240 x 180), puis src/donnees/photos.json (liste triée des identifiants)
+# et src/donnees/photos-versions.json (empreinte de chaque grande photo, dans son adresse : une photo refaite n'est jamais servie depuis l'ancien cache).
 # python outils/photos/publier.py
+import hashlib
 import json
 from pathlib import Path
 from PIL import Image
@@ -41,4 +43,6 @@ if __name__ == '__main__':
         if f.stem not in choix:
             f.unlink()
     (RACINE / 'src' / 'donnees' / 'photos.json').write_text(json.dumps(sorted(choix), ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+    versions = {id_: hashlib.sha256((PHOTOS / f'{id_}.webp').read_bytes()).hexdigest()[:8] for id_ in sorted(choix)}
+    (RACINE / 'src' / 'donnees' / 'photos-versions.json').write_text(json.dumps(versions, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(len(choix), 'photos publiées')
