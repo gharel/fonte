@@ -109,7 +109,8 @@
   },
   "etirement-grand-dorsal": {
     "pose": "holding a wall lat stretch: both hands flat on a plain white wall slightly wider than the shoulders, feet stepped back, arms straight, hips pushed back and trunk lowered to a flat horizontal back, chest pressed gently down toward the floor, head between the arms, knees slightly bent",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "etirement-triceps-nuque": {
     "pose": "overhead triceps stretch, standing, seen from behind: right upper arm vertical against the right ear, right elbow pointing straight at the ceiling, right forearm hanging down behind his head, right palm flat on his upper back between the shoulder blades; left arm over the top of his head, left hand gripping the right elbow; head straight",

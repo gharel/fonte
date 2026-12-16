@@ -46,7 +46,8 @@
   },
   "souleve-terre-roumain-halteres": {
     "pose": "performing a dumbbell Romanian deadlift at the bottom position: feet hip-width apart, knees slightly bent, hips pushed far back, flat back leaning forward, head neutral, a hex dumbbell in each hand sliding down the front of the thighs to mid-shin, arms straight",
-    "vue": "profil"
+    "vue": "profil",
+    "mannequin": true
   },
   "marche-fermier": {
     "pose": "performing a farmer walk mid-stride: walking forward with short steady steps, a heavy hex dumbbell hanging in each hand at his sides with arms straight, shoulders low and back, chest open, torso upright, abs tight, head up and looking ahead",
