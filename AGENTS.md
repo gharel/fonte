@@ -85,6 +85,7 @@ docs/                     PLAN.md, RECHERCHE.md, BENCHMARK.md, adr/, specs/
 
 ## Git et publication
 
+- Versions : à chaque publication notable, augmenter la version de `package.json`, ajouter une entrée à `CHANGELOG.md` et poser l’étiquette `vX.Y.Z` (depuis la 0.2.0).
 - Dépôt public `gharel/fonte` (licence MIT), branche `main`, GitHub Pages par Actions (`.github/workflows/pages.yml` : `npm run check`, construction, publication ; actions épinglées par SHA ; `main` autorisée dans l’environnement `github-pages`). Chaque push sur `main` publie.
 - Ne pas committer `node_modules/`, `dist/`, `.env`, identifiants ni réglages d’IDE. Fins de ligne LF.
 - Pas de `push --force`, de `reset --hard` ni de réécriture d’historique sans demande explicite.
