@@ -1,5 +1,11 @@
 # Journal des versions
 
+## Non publié
+
+- **Fiche ouverte en haut** : après avoir fait défiler la bibliothèque, une fiche ne s’ouvre plus parfois en bas (inertie du défilement coupée sur iPhone, position de la liste jamais notée sous l’ancre de la fiche, ni l’inverse).
+- **Tri de la liste** : par note (comme avant), par numéro ou par nom ; le choix est gardé avec les filtres. La tier list garde son ordre.
+- **D’une fiche à l’autre** : balayage à gauche ou à droite, flèches du clavier ou boutons « Exercice précédent » et « Exercice suivant », dans l’ordre de la liste affichée ; Retour ramène à la liste, à sa position.
+
 ## 0.2.0 : 16 décembre 2026
 
 Première version numérotée ; l’historique antérieur est dans git.

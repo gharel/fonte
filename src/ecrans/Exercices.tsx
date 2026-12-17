@@ -8,31 +8,42 @@ import { ancre } from '../app/routage';
 import { GROUPES_MUSCLES, LIBELLES_MOUVEMENT, LIBELLES_MUSCLE, LIBELLES_TYPE, SENS_TIER } from '../domaine/libelles';
 import { ORDRE_TIERS } from '../domaine/notation';
 import { GROUPES_MATERIEL, LIBELLES_MATERIEL } from '../domaine/materiel';
-import { filtrer, FILTRES_VIDES, parTier, trier, type Filtres, type Portee } from '../domaine/recherche';
+import { filtrer, FILTRES_VIDES, ordonner, ORDRES, parTier, voisins, type Filtres, type Ordre, type Portee } from '../domaine/recherche';
 import { pluriel } from '../domaine/texte';
-import { MOUVEMENTS, TYPES, type Mouvement, type Tier, type TypeExercice } from '../domaine/types';
+import { MOUVEMENTS, TYPES, type Exercice, type Mouvement, type Tier, type TypeExercice } from '../domaine/types';
 import { PROBLEMES } from '../donnees/sante';
 import { FicheExercice } from './Fiche';
 import { FAMILLES } from './Profil';
 
-/** Filtres gardés d’une visite à l’autre de l’onglet, et pendant la session si la page est rechargée. */
+/** Filtres, vue et tri gardés d’une visite à l’autre de l’onglet, et pendant la session si la page est rechargée. */
 const CLE_FILTRES = 'fonte:filtres-exercices';
 
-function filtresGardes(): { filtres: Filtres; vue: 'liste' | 'tiers' } {
+interface Garde {
+  filtres: Filtres;
+  vue: 'liste' | 'tiers';
+  ordre: Ordre;
+}
+
+function filtresGardes(): Garde {
   try {
-    const g = JSON.parse(sessionStorage.getItem(CLE_FILTRES) ?? 'null') as { filtres?: Partial<Filtres>; vue?: string } | null;
-    return { filtres: { ...FILTRES_VIDES, ...(g?.filtres ?? {}) }, vue: g?.vue === 'tiers' ? 'tiers' : 'liste' };
+    const g = JSON.parse(sessionStorage.getItem(CLE_FILTRES) ?? 'null') as { filtres?: Partial<Filtres>; vue?: string; ordre?: string } | null;
+    return {
+      filtres: { ...FILTRES_VIDES, ...(g?.filtres ?? {}) },
+      vue: g?.vue === 'tiers' ? 'tiers' : 'liste',
+      ordre: ORDRES.find((o) => o === g?.ordre) ?? 'note',
+    };
   } catch {
-    return { filtres: { ...FILTRES_VIDES }, vue: 'liste' };
+    return { filtres: { ...FILTRES_VIDES }, vue: 'liste', ordre: 'note' };
   }
 }
 
-const garde = typeof sessionStorage === 'undefined' ? { filtres: { ...FILTRES_VIDES }, vue: 'liste' as const } : filtresGardes();
+const garde: Garde = typeof sessionStorage === 'undefined' ? { filtres: { ...FILTRES_VIDES }, vue: 'liste', ordre: 'note' } : filtresGardes();
 const filtres = signal<Filtres>(garde.filtres);
 const vue = signal<'liste' | 'tiers'>(garde.vue);
+const ordre = signal<Ordre>(garde.ordre);
 effect(() => {
   try {
-    sessionStorage.setItem(CLE_FILTRES, JSON.stringify({ filtres: filtres.value, vue: vue.value }));
+    sessionStorage.setItem(CLE_FILTRES, JSON.stringify({ filtres: filtres.value, vue: vue.value, ordre: ordre.value }));
   } catch {
     // Stockage indisponible : les filtres restent gardés en mémoire.
   }
@@ -398,12 +409,47 @@ function VueTiers({ liste }: { liste: ReturnType<typeof filtrer> }) {
   );
 }
 
+const LIBELLES_ORDRE: Record<Ordre, string> = { note: 'Note', numero: 'Numéro', nom: 'Nom' };
+
+/** Choix du tri de la liste (la tier list garde son ordre). */
+function Tri() {
+  return (
+    <div class="tri" role="group" aria-labelledby="titre-tri">
+      <span id="titre-tri" class="ui-note">
+        Trier par
+      </span>
+      <div class="ui-tabs ui-tabs--serre">
+        {ORDRES.map((o) => (
+          <button key={o} type="button" class="ui-tabs__trigger" aria-pressed={ordre.value === o} onClick={() => (ordre.value = o)}>
+            {LIBELLES_ORDRE[o]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Exercices dans l’ordre où l’écran les montre : liste triée, ou tier list lue de haut en bas. */
+function listeAffichee(): Exercice[] {
+  const ctx = contexte.value;
+  const liste = filtrer(EXERCICES, filtres.value, ctx);
+  if (vue.value === 'tiers') return [...parTier(liste, ctx.notesPerso).values()].flat();
+  return ordonner(liste, ordre.value, ctx.notesPerso);
+}
+
+/** Voisins d’une fiche : ceux de la liste affichée, ou de toute la bibliothèque si la fiche n’y est pas (ouverte d’ailleurs). */
+function voisinsDe(id: string) {
+  let liste = listeAffichee();
+  if (!liste.some((e) => e.id === id)) liste = ordonner(EXERCICES, vue.value === 'tiers' ? 'note' : ordre.value, contexte.value.notesPerso);
+  return voisins(liste, id);
+}
+
 export function Exercices({ id }: { id: string | undefined }) {
   if (id) {
     const ex = PAR_ID.get(id);
-    if (ex) return <FicheExercice ex={ex} />;
+    if (ex) return <FicheExercice key={ex.id} ex={ex} voisins={voisinsDe(ex.id)} />;
   }
-  const liste = trier(filtrer(EXERCICES, filtres.value, contexte.value), contexte.value.notesPerso);
+  const liste = ordonner(filtrer(EXERCICES, filtres.value, contexte.value), ordre.value, contexte.value.notesPerso);
   const notes = liste.filter((e) => e.note).length;
   return (
     <section class="vue">
@@ -442,12 +488,15 @@ export function Exercices({ id }: { id: string | undefined }) {
             </>
           )}
         </p>
-        {modifies(filtres.value) && (
-          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick={() => (filtres.value = { ...FILTRES_VIDES })}>
-            <Icone nom="croix" classe="petite" />
-            Tout effacer
-          </button>
-        )}
+        <div class="ligne-compte__actions">
+          {vue.value === 'liste' && liste.length > 1 && <Tri />}
+          {modifies(filtres.value) && (
+            <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick={() => (filtres.value = { ...FILTRES_VIDES })}>
+              <Icone nom="croix" classe="petite" />
+              Tout effacer
+            </button>
+          )}
+        </div>
       </div>
       {vue.value === 'tiers' ? (
         <VueTiers liste={liste} />

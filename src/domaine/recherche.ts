@@ -114,3 +114,20 @@ export function parTier(exercices: readonly Exercice[], notesPerso: ReadonlyMap<
   }
   return groupes;
 }
+
+/** Ordre de la liste : note (tier puis score, par défaut), numéro de l’exercice ou nom. */
+export type Ordre = 'note' | 'numero' | 'nom';
+export const ORDRES: readonly Ordre[] = ['note', 'numero', 'nom'];
+
+export function ordonner(exercices: readonly Exercice[], ordre: Ordre, notesPerso: ReadonlyMap<string, number>): Exercice[] {
+  if (ordre === 'numero') return [...exercices].sort((a, b) => a.num - b.num || a.nom.localeCompare(b.nom, 'fr'));
+  if (ordre === 'nom') return [...exercices].sort((a, b) => a.nom.localeCompare(b.nom, 'fr') || a.num - b.num);
+  return trier(exercices, notesPerso);
+}
+
+/** Exercices voisins d’une fiche dans la liste affichée (balayage d’une fiche à l’autre). */
+export function voisins<T extends { id: string }>(liste: readonly T[], id: string): { precedent: T | undefined; suivant: T | undefined } {
+  const i = liste.findIndex((x) => x.id === id);
+  if (i < 0) return { precedent: undefined, suivant: undefined };
+  return { precedent: liste[i - 1], suivant: liste[i + 1] };
+}

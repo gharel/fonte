@@ -17,7 +17,7 @@ Application web installable (PWA), en français, hors ligne, sans compte : séan
 ```
 index.html                Page unique (thème avant affichage, darkreader-lock)
 src/main.tsx              Démarrage : styles, thème, service worker, application
-src/app/                  Coque, navigation par ancre, état global (signals), composants communs, icônes ; editeur-schema.ts = copie du maître perso/socle/editeur-schema.ts (code commun des éditeurs d’Acro, Braise et Fonte), ne pas la modifier ici
+src/app/                  Coque, navigation par ancre, état global (signals), composants communs, icônes ; editeur-schema.ts = copie du maître perso/socle/editeur-schema.ts (code commun des éditeurs d’Acro, Braise et Fonte), ne pas la modifier ici ; fiches.ts = copie du maître perso/socle/fiches.ts (haut de page à l’ouverture d’une fiche, balayage d’une fiche à l’autre ; Acro, Braise, Fonte, Motifs), ne pas la modifier ici (vérifier avec cmp)
 src/ecrans/               Un module par écran (Aujourd’hui, Exercices, Fiche, Programmes, Séance, Progrès, Profil, Santé)
 src/domaine/              Logique pure et testée : notation, santé, progression, volume, tonnage, générateur de programme, supersets, séance courte, séries par muscle, échauffement, 1RM, remplacements, minuteur, import
 src/donnees/              Bibliothèque (exercices/), programmes fournis, part du poids du corps par exercice (tonnage.ts), problèmes de santé, carte des muscles, base Dexie

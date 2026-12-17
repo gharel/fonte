@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { chrono } from '../domaine/texte';
 import { restant } from '../domaine/repos';
 import { aLaDemande } from './aLaDemande';
 import { Annonces } from './annonces';
 import { BoutonInstaller, BoutonTheme, LienPerso } from './boutons';
 import { pret, PAR_ID, profil, route, seanceEnCours } from './etat';
+import { allerEnHaut } from './fiches';
 import { Icone, SpriteIcones } from './icones';
 import { BandeauMaj } from './MiseAJour';
 import { ONGLETS, ongletDe, type Route } from './routage';
@@ -93,7 +94,9 @@ function positions(): Record<string, number> {
 }
 
 function noterDefilement() {
-  if (!ancreCourante) return;
+  // Entre le changement d’ancre et l’effet qui le prend en compte, le défilement (inertie, page raccourcie)
+  // appartient déjà au nouvel écran : ne jamais l’inscrire sous l’ancre de l’écran quitté.
+  if (!ancreCourante || (location.hash || '#') !== ancreCourante) return;
   try {
     sessionStorage.setItem(CLE_DEFILEMENT, JSON.stringify({ ...positions(), [ancreCourante]: Math.round(scrollY) }));
   } catch {
@@ -132,13 +135,16 @@ export function Coque() {
 
   // Position de défilement gardée par écran, pour la retrouver au retour arrière.
   useEffect(() => {
+    // Fonte remet elle-même la position : le navigateur ne la restaure pas de son côté.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     const noter = () => noterDefilement();
     addEventListener('scroll', noter, { passive: true });
     return () => removeEventListener('scroll', noter);
   }, []);
 
-  // Après un changement d’écran : haut de page (ou position gardée au retour arrière) et focus sur le titre.
-  useEffect(() => {
+  // Après un changement d’écran, avant l’affichage : haut de page (inertie coupée, voir fiches.ts) ou position
+  // gardée au retour arrière, et focus sur le titre sans défilement.
+  useLayoutEffect(() => {
     const retour = entreeHistorique();
     if (premier.current) {
       premier.current = false;
@@ -146,8 +152,13 @@ export function Coque() {
     }
     const garde = retour ? positionGardee() : undefined;
     document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
-    if (garde) requestAnimationFrame(() => scrollTo(0, garde));
-    else scrollTo(0, 0);
+    if (garde) {
+      scrollTo(0, garde);
+      // Une seconde fois quand la page a fini de se dessiner (images, écran chargé à la demande).
+      requestAnimationFrame(() => {
+        if ((location.hash || '#') === ancreCourante) scrollTo(0, garde);
+      });
+    } else allerEnHaut();
   }, [r]);
 
   // Premier lancement : trois écrans facultatifs.

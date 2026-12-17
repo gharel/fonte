@@ -358,7 +358,7 @@ export default function EditeurMannequin({ depart, reference, nom, retouche, onE
   });
 
   return (
-    <div class="editeur-mannequin" ref={racine} onKeyDown={surToucheEditeur}>
+    <div class="editeur-mannequin" ref={racine} onKeyDown={surToucheEditeur} data-sans-balayage>
       <div class="editeur-mannequin__barre">
         <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" aria-label="Défaire" title="Défaire (Ctrl+Z)" disabled={!h.passe.length} onClick={defaire}>
           <Icone nom="defaire" />

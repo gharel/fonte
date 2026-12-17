@@ -2117,6 +2117,40 @@ body {
   margin: 0;
   font: 600 var(--text-sm) / 1.4 var(--font-sans);
 }
+.ligne-compte__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.ligne-compte__actions:empty {
+  display: none;
+}
+/* Tri de la liste : « Trier par » puis trois choix serrés. */
+.tri {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tri .ui-note {
+  margin: 0;
+  white-space: nowrap;
+}
+.tri .ui-tabs__trigger {
+  padding-inline: 10px;
+}
+
+/* Fiche d’exercice : précédent et suivant dans la liste, à côté de Retour. */
+.fiche-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fiche-nav__fleches {
+  display: inline-flex;
+  gap: 4px;
+}
 
 .proposer-correction {
   margin: 0;

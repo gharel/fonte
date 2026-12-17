@@ -1,7 +1,8 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { CarteMuscles } from '../app/CarteCorps';
 import { BarreDonnee, EncartsSante, Identifiant, ListeSources, PastilleTier, PhotoExercice, Refs } from '../app/composants';
 import { contexte, noter, PAR_ID, profil, series } from '../app/etat';
+import { suivreBalayage } from '../app/fiches';
 import { Icone } from '../app/icones';
 import { SectionMannequin } from '../app/SectionMannequin';
 import { ancre } from '../app/routage';
@@ -30,6 +31,51 @@ function RetourHistorique() {
       <Icone nom="gauche" />
       Retour
     </a>
+  );
+}
+
+export interface VoisinsFiche {
+  precedent: Exercice | undefined;
+  suivant: Exercice | undefined;
+}
+
+/** Fiche voisine : remplace l’entrée d’historique, pour que Retour ramène à la liste à sa position. */
+function allerVoisin(ex: Exercice | undefined): boolean {
+  if (!ex) return false;
+  location.replace(ancre.exercice(ex.id));
+  return true;
+}
+
+/** Retour, puis exercice précédent et suivant de la liste affichée. */
+function NavigationFiche({ voisins }: { voisins: VoisinsFiche | undefined }) {
+  return (
+    <div class="fiche-nav">
+      <RetourHistorique />
+      {voisins && (voisins.precedent || voisins.suivant) && (
+        <div class="fiche-nav__fleches">
+          <button
+            type="button"
+            class="ui-btn ui-btn--ghost ui-btn--icon"
+            aria-label="Exercice précédent"
+            title={voisins.precedent ? voisins.precedent.nom : undefined}
+            disabled={!voisins.precedent}
+            onClick={() => allerVoisin(voisins.precedent)}
+          >
+            <Icone nom="gauche" />
+          </button>
+          <button
+            type="button"
+            class="ui-btn ui-btn--ghost ui-btn--icon"
+            aria-label="Exercice suivant"
+            title={voisins.suivant ? voisins.suivant.nom : undefined}
+            disabled={!voisins.suivant}
+            onClick={() => allerVoisin(voisins.suivant)}
+          >
+            <Icone nom="droite" />
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -185,14 +231,27 @@ function Historique({ ex }: { ex: Exercice }) {
   );
 }
 
-export function FicheExercice({ ex }: { ex: Exercice }) {
+export function FicheExercice({ ex, voisins }: { ex: Exercice; voisins?: VoisinsFiche }) {
+  const racine = useRef<HTMLElement>(null);
+  // Les voisins changent avec la liste : la fonction du balayage lit toujours les derniers.
+  const voisinsCourants = useRef(voisins);
+  voisinsCourants.current = voisins;
+  const avecVoisins = voisins !== undefined;
+  useEffect(() => {
+    const el = racine.current;
+    if (!el || !avecVoisins) return;
+    return suivreBalayage(el, {
+      aller: (sens) => allerVoisin(sens < 0 ? voisinsCourants.current?.precedent : voisinsCourants.current?.suivant),
+      arrivee: '.fiche-exercice',
+    });
+  }, [avecVoisins]);
   const sante = avisSante(ex, profil.value.sante);
   const repos = reposConseille(ex, undefined, profil.value.reglages);
   const possede = faisableOuVariante(ex, contexte.value.materiel);
   const unite = ex.mesure === 'duree' ? 's' : 'répétitions';
   return (
-    <article class="vue">
-      <RetourHistorique />
+    <article class="vue fiche-exercice" ref={racine}>
+      <NavigationFiche voisins={voisins} />
       <header class="entete">
         <p class="surtitre">
           {LIBELLES_TYPE[ex.type]} · {LIBELLES_MOUVEMENT[ex.mouvement]}
