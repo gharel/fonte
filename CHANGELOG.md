@@ -1,6 +1,6 @@
 # Journal des versions
 
-## Non publié
+## 0.3.0 : 18 décembre 2026
 
 - **Fiche ouverte en haut** : après avoir fait défiler la bibliothèque, une fiche ne s’ouvre plus parfois en bas (inertie du défilement coupée sur iPhone, position de la liste jamais notée sous l’ancre de la fiche, ni l’inverse).
 - **Tri de la liste** : par note (comme avant), par numéro ou par nom ; le choix est gardé avec les filtres. La tier list garde son ordre.
