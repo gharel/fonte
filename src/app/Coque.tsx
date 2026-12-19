@@ -145,12 +145,15 @@ export function Coque() {
   // Après un changement d’écran, avant l’affichage : haut de page (inertie coupée, voir fiches.ts) ou position
   // gardée au retour arrière, et focus sur le titre sans défilement.
   useLayoutEffect(() => {
+    const quittee = ancreCourante;
     const retour = entreeHistorique();
     if (premier.current) {
       premier.current = false;
       return;
     }
-    const garde = retour ? positionGardee() : undefined;
+    // Retour d’une fiche à la liste filtrée des exercices par un lien (onglet, menu) : même position qu’au retour arrière.
+    const versListe = ancreCourante === '#exercices' && quittee.startsWith('#exercices/');
+    const garde = retour || versListe ? positionGardee() : undefined;
     document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
     if (garde) {
       scrollTo(0, garde);

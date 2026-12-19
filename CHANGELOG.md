@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.3.1 : 20 décembre 2026
+
+- **Retour à la liste des exercices** : par l’onglet ou le menu aussi, la liste retrouve sa position d’avant l’ouverture de la fiche (comme avec Retour).
+
 ## 0.3.0 : 18 décembre 2026
 
 - **Fiche ouverte en haut** : après avoir fait défiler la bibliothèque, une fiche ne s’ouvre plus parfois en bas (inertie du défilement coupée sur iPhone, position de la liste jamais notée sous l’ancre de la fiche, ni l’inverse).
